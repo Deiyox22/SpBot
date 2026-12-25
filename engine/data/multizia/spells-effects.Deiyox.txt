@@ -1,0 +1,11 @@
+0 Coup de poing g1 [attack] AP3: 6 à 7 (dommages Neutre)
+25100 Colère de Iop g1 [attack] AP5: 26 à 29 (dommages Terre) ; +60 aux dégâts de base du sort 25100 (4 t.)
+25101 Épée de Iop g1 [attack] AP4: 25 à 28 (dommages Terre)
+25102 Épée Céleste g1 [attack] AP4: 27 à 30 (dommages Air) ; -1 PM (1 t.)
+25103 Tempête de Puissance g1 [attack] AP3: 18 à 20 (dommages Feu) ; +3 aux dégâts de base du sort 25103 (1 t.)
+25104 Puissance g1 [boost] AP3: 100 Puissance (3 t.)
+25105 Concentration g1 [attack] AP2: 7 à 8 (vol Air) ; Échange de positions
+25106 Souffle g1 [for bosses: push] AP2: Repousse de 1 case(s)
+25107 Épée Destructrice g1 [attack] AP4: 23 à 26 (dommages Feu) ; +30 aux dégâts de base du sort 25107 (3 t.)
+25108 Bond g1 [not used] AP4: Téléporte sur la case ciblée ; -7% Résistance (2 t.)
+25109 Intimidation g1 [for bosses: push] AP2: Repousse de 2 case(s)

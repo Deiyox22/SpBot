@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c111c">
+<title>Découvrir SpBot</title>
+<meta name="description" content="SpBot en images, sur PC et sur téléphone.">
+<link rel="icon" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="/spbot.css">
+</head>
+<body>
+<!-- The presentation of SpBot, a page of the site only. The captures (apercu/) show the real app with example characters. -->
+<div class="land disc"><div class="wrap">
+  <div class="top"><a href="/" aria-label="Accueil"><img class="wm" src="/spbot-logo.png" alt="SpBot" width="150" height="58"></a><span class="grow"></span><a class="btn flat on" href="/decouvrir" aria-current="page">Découvrir</a><a class="btn flat" href="/tarifs">Tarifs</a><a class="btn flat" href="/#news">Mises à jour</a><a class="btn" href="/#signin">Se connecter</a></div>
+
+  <header class="dhero"><h1>Regarde SpBot jouer.</h1><p class="lead">Tout tient sur un écran : le combat au centre, tes réglages à côté. Les personnages montrés ici portent des noms d'exemple.</p></header>
+
+  <section class="viewer" aria-label="L'app sur PC">
+    <div class="vtabs" role="tablist" aria-label="Écrans de l'app">
+      <button role="tab" id="t-combat" aria-controls="p-combat" aria-selected="true"><b>Combat en direct</b><span>La carte, la vie de chacun, et le sort que le bot lance avec la raison.</span></button>
+      <button role="tab" id="t-equipe" aria-controls="p-equipe" aria-selected="false" tabindex="-1"><b>Personnages</b><span>Tous tes personnages d'un coup d'œil, sur plusieurs serveurs à la fois. Tu les arrêtes ensemble ou un par un.</span></button>
+      <button role="tab" id="t-activite" aria-controls="p-activite" aria-selected="false" tabindex="-1"><b>Activité</b><span>Farm, donjon, récolte ou Songes, selon le serveur. Tu choisis, il s'en occupe.</span></button>
+      <button role="tab" id="t-fiche" aria-controls="p-fiche" aria-selected="false" tabindex="-1"><b>Fiche</b><span>Ses dernières décisions en combat, puis ses kamas et son XP par heure.</span></button>
+      <button role="tab" id="t-equipement" aria-controls="p-equipement" aria-selected="false" tabindex="-1"><b>Équipement</b><span>Ce qu'il porte, et ce que son sac contient de mieux.</span></button>
+      <button role="tab" id="t-journal" aria-controls="p-journal" aria-selected="false" tabindex="-1"><b>Journal</b><span>Combats, clés et donjons, avec l'heure de chacun.</span></button>
+      <button role="tab" id="t-arrets" aria-controls="p-arrets" aria-selected="false" tabindex="-1"><b>Arrêts</b><span>Après ce combat, au bout d'un certain temps, après des défaites ou quand le sac est plein.</span></button>
+    </div>
+    <div class="vscreen">
+      <div role="tabpanel" id="p-combat" aria-labelledby="t-combat"><picture><img src="/apercu/pc-combat.webp" alt="SpBot sur PC : Combat en direct" width="1920" height="1200"></picture><p>La carte, la vie de chacun, et le sort que le bot lance avec la raison.</p></div>
+      <div role="tabpanel" id="p-equipe" aria-labelledby="t-equipe" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-equipe.webp" width="720" height="840"><img src="/apercu/pc-equipe.webp" alt="SpBot sur PC : Personnages" width="1920" height="1200" loading="lazy"></picture><p>Tous tes personnages d'un coup d'œil, sur plusieurs serveurs à la fois. Tu les arrêtes ensemble ou un par un.</p></div>
+      <div role="tabpanel" id="p-activite" aria-labelledby="t-activite" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-activite.webp" width="720" height="840"><img src="/apercu/pc-activite.webp" alt="SpBot sur PC : Activité" width="1920" height="1200" loading="lazy"></picture><p>Farm, donjon, récolte ou Songes, selon le serveur. Tu choisis, il s'en occupe.</p></div>
+      <div role="tabpanel" id="p-fiche" aria-labelledby="t-fiche" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-fiche.webp" width="720" height="840"><img src="/apercu/pc-fiche.webp" alt="SpBot sur PC : Fiche" width="1920" height="1200" loading="lazy"></picture><p>Ses dernières décisions en combat, puis ses kamas et son XP par heure.</p></div>
+      <div role="tabpanel" id="p-equipement" aria-labelledby="t-equipement" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-equipement.webp" width="720" height="840"><img src="/apercu/pc-equipement.webp" alt="SpBot sur PC : Équipement" width="1920" height="1200" loading="lazy"></picture><p>Ce qu'il porte, et ce que son sac contient de mieux.</p></div>
+      <div role="tabpanel" id="p-journal" aria-labelledby="t-journal" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-journal.webp" width="720" height="840"><img src="/apercu/pc-journal.webp" alt="SpBot sur PC : Journal" width="1920" height="1200" loading="lazy"></picture><p>Combats, clés et donjons, avec l'heure de chacun.</p></div>
+      <div role="tabpanel" id="p-arrets" aria-labelledby="t-arrets" hidden><picture><source media="(max-width:820px)" srcset="/apercu/win-arrets.webp" width="720" height="840"><img src="/apercu/pc-arrets.webp" alt="SpBot sur PC : Arrêts" width="1920" height="1200" loading="lazy"></picture><p>Après ce combat, au bout d'un certain temps, après des défaites ou quand le sac est plein.</p></div>
+    </div>
+  </section>
+
+  <section class="mob" id="telephone">
+    <div class="mtxt"><h2>Tu n'es pas sur l'ordinateur ?</h2><p>Ton PC joue à la maison, tu gardes la main depuis ton téléphone. C'est ce même site, rien à télécharger.</p>
+      <ol><li>Ouvre ce site sur ton téléphone.</li><li>Connecte-toi avec le compte relié à ton PC.</li><li>Ajoute-le à ton écran d'accueil pour l'ouvrir comme une appli.</li></ol>
+      <p class="muted">Le PC doit rester allumé, avec SpBot en marche.</p></div>
+    <div class="mphones">
+      <figure><div class="phone"><img src="/apercu/tel-combat.webp" alt="SpBot sur téléphone : Suis le combat" width="780" height="1600" loading="lazy"></div><figcaption><b>Suis le combat</b>La carte et la vie de chacun.</figcaption></figure>
+      <figure><div class="phone"><img src="/apercu/tel-equipe.webp" alt="SpBot sur téléphone : Arrête ou relance" width="780" height="1600" loading="lazy"></div><figcaption><b>Arrête ou relance</b>Un personnage, ou tous.</figcaption></figure>
+      <figure><div class="phone"><img src="/apercu/tel-activite.webp" alt="SpBot sur téléphone : Change d'activité" width="780" height="1600" loading="lazy"></div><figcaption><b>Change d'activité</b>Un autre donjon, du farm.</figcaption></figure>
+    </div>
+  </section>
+
+  <section><h2>Ce qu'il sait faire</h2>
+  <div class="feats">
+    <div class="feat"><div class="k">Combat</div><b>Il joue tes tours</b><p>Sorts, placement, challenges faciles. Il estime le combat avant d'attaquer un groupe et évite ceux qui le battraient.</p></div>
+    <div class="feat"><div class="k">Donjons</div><b>En boucle, clés comprises</b><p>Il farme les clés, va au donjon, parle au PNJ, fait les salles. Sur Zia il apprend ton chemin jusqu'au PNJ et le refait.</p></div>
+    <div class="feat"><div class="k">Déplacements</div><b>Zaaps et chemins</b><p>Il prend les zaaps quand c'est plus court, passe les cases et les portails, et vide son sac à la banque.</p></div>
+    <div class="feat"><div class="k">Récolte</div><b>Tes métiers</b><p>Choisis les métiers et les ressources, il trace sa tournée et récolte.</p></div>
+    <div class="feat"><div class="k">Équipe</div><b>Chef et compagnon</b><p>Deux comptes ensemble : le compagnon suit son chef, ses combats et ses donjons.</p></div>
+    <div class="feat"><div class="k">À distance</div><b>Tout depuis le téléphone</b><p>Démarrer, arrêter, changer de mode ou de donjon, voir le sac, le journal et la carte, en direct.</p></div>
+  </div>
+  </section>
+
+  <section class="dend"><h2>Prêt à l'essayer ?</h2><div class="cta"><a class="btn primary" href="https://github.com/Deiyox22/A2B/releases/latest/download/Installer-SpBot.exe">Télécharger SpBot pour Windows</a><a class="btn" href="/#signin">Créer un compte</a></div><p class="muted" style="margin-top:12px;font-size:13.5px">Windows ou ton antivirus t'avertit ? <a href="/securite" style="color:var(--accent)">Pourquoi, et comment l'installer</a></p></section>
+  <footer>SpBot · <a href="/" style="color:var(--text2)">Accueil</a> · <a href="/decouvrir" style="color:var(--text2)">Découvrir</a> · <a href="/tarifs#faq" style="color:var(--text2)">Questions</a> · <a href="/securite" style="color:var(--text2)">Sécurité</a> · <a href="/#news" style="color:var(--text2)">Mises à jour</a></footer>
+</div></div>
+<script>
+// One screen at a time: click, or the arrow keys, as tabs do.
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(t, focus) {
+  for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }
+  if (focus) t.focus({ preventScroll: true });
+  const bar = t.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - bar.offsetLeft - 20, behavior: 'smooth' });
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => show(t);
+  t.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } };
+});
+</script>
+</body>
+</html>

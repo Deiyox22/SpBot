@@ -1,0 +1,26 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+350 Sort 350 g2 AP2 range 1-8 2/turn 1/target
+369 Foudroiement de Grunob g3 AP3 range 0-0 1/turn every 3 turns no-los
+366 Marteau de Moon g2 AP3 range 3-7 1/turn every 3 turns
+364 Boomerang Perfide g2 AP3 range 4-8 1/turn every 4 turns
+24011 Mantiscroc g3 AP3 range 0-4 1/turn every 3 turns
+24015 Kannibulle g3 AP3 range 2-8+ 1/turn every 3 turns
+32445 Flèche Explosive g3 AP4 range 4-7+ 3/turn
+32450 Flèche Fulminante g1 AP3 range 1-6+ 1/turn
+14273 Gisement g1 AP3 range 0-8 3/turn
+32531 Flèche Évasive g2 AP3 range 1-7+ 2/turn 1/target
+32431 Pluie de Flèches g1 AP3 range 0-6+ 1/turn
+14411 Grenaille g1 AP4 range 0-5 4/turn no-los
+30219 Sort 30219 g3 AP3 range 3-4 1/turn line no-los
+13787 Mâchoire g2 AP3 range 0-9 4/turn
+12741 Sort 12741 g2 AP4 range 1-1 1/turn every 3 turns no-los
+12917 Attaque Mortelle g1 AP4 range 1-2 3/turn 2/target no-los
+13681 Déflagration g2 AP3 range 1-5 2/turn
+30221 Sort 30221 g1 AP4 range 0-9 1/turn
+32428 Flèche de Dispersion g3 AP3 range 2-6+ 1/turn
+12756 Hostilité g3 AP2 range 1-6 3/turn 2/target
+31122 Souffle Draconique g3 AP3 range 1-7 2/turn line
+13144 Tumulte g1 AP4 range 0-6 1/turn
+13124 Colère de Iop g1 AP7 range 1-1 1/turn every 3 turns
+13425 Brincadeira g3 AP2 range 1-8+ 4/turn 4/target
+30514 Sort 30514 g5 AP4 range 4-9+ 1/turn every 6 turns

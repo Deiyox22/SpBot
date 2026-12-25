@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.bonus;
+
+option csharp_namespace = "Dofus.Game";
+
+message Bonus {
+  enum Type {
+    TYPE_VALUE_0 = 0;
+    TYPE_VALUE_1 = 1;
+    TYPE_VALUE_2 = 2;
+    TYPE_VALUE_3 = 3;
+    TYPE_VALUE_4 = 4;
+    TYPE_VALUE_5 = 5;
+    TYPE_VALUE_6 = 6;
+    TYPE_VALUE_7 = 7;
+    TYPE_VALUE_8 = 8;
+    TYPE_VALUE_9 = 9;
+    TYPE_VALUE_10 = 10;
+    TYPE_VALUE_11 = 11;
+    TYPE_VALUE_12 = 12;
+    TYPE_VALUE_13 = 13;
+    TYPE_VALUE_14 = 14;
+    TYPE_VALUE_15 = 15;
+    TYPE_VALUE_16 = 16;
+    TYPE_VALUE_17 = 17;
+    TYPE_VALUE_18 = 18;
+    TYPE_VALUE_19 = 19;
+    TYPE_VALUE_20 = 20;
+    TYPE_VALUE_21 = 21;
+    TYPE_VALUE_22 = 22;
+    TYPE_VALUE_23 = 23;
+    TYPE_VALUE_24 = 24;
+    TYPE_VALUE_25 = 25;
+    TYPE_FEED_XP = 26;
+    TYPE_VALUE_27 = 27;
+    TYPE_VALUE_28 = 28;
+    TYPE_VALUE_29 = 29;
+    TYPE_VALUE_30 = 30;
+    TYPE_VALUE_31 = 31;
+    TYPE_VALUE_32 = 32;
+    TYPE_VALUE_33 = 33;
+    TYPE_BREEDING_TARGET_GENERATION_CHANCE = 34;
+    TYPE_VALUE_35 = 35;
+    TYPE_VALUE_36 = 36;
+  }
+  int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.bonus.Bonus.Type unknown2 = 2;
+}
+
+message BonusesEvent {
+  repeated .com.ankama.dofus.server.game.protocol.bonus.Bonus bonuses = 1;
+}

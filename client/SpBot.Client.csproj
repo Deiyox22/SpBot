@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SpBot's own test client: the fights the bot recorded, set up again from its own data and played by the real bot (the engine's FightBot).
+       It connects to no game: everything stays on this computer. The engine's sources are compiled in, its folder is never written to. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Windows only: without this, 280 MB of files for other systems come along. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SpBot.Client</AssemblyName>
+    <NoWarn>$(NoWarn);CA1416;CS9113</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\engine\src\A2B.Relay\**\*.cs" Exclude="..\engine\src\A2B.Relay\Program.cs;..\engine\src\A2B.Relay\bin\**;..\engine\src\A2B.Relay\obj\**" LinkBase="Engine" />
+    <ProjectReference Include="..\engine\src\A2B.Protocol\A2B.Protocol.csproj" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
+    <EmbeddedResource Include="client.html" LogicalName="client.html" />
+    <EmbeddedResource Include="..\engine\data\alea-schema.json" LogicalName="schema.json" />
+  </ItemGroup>
+</Project>

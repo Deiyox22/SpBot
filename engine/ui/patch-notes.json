@@ -1,0 +1,111 @@
+[
+  {
+    "id": "2026-12-20",
+    "title": "Mise à jour du 20 décembre 2026",
+    "lines": [
+      "Site : une page d'accueil présente A2B avec le téléchargement de l'app pour Windows. Connecté sans PC relié, une carte propose d'installer l'app.",
+      "Site : bouton de profil en haut à droite (Mon compte, Mes PC, Télécharger l'app, Se déconnecter), page Mon compte (nom affiché, e-mail, offre, mot de passe, PC reliés) et « Mot de passe oublié ? » à la connexion.",
+      "Site : « Signaler un bug » dans le menu du profil et sur Mon compte (bug, idée ou question, avec le serveur concerné : Alea, RetroZia ou MultiZia) ; le joueur voit le statut et la réponse. Page Admin pour l'administrateur : chiffres clés, signalements à traiter, comptes, PC et personnages.",
+      "Site : la page d'accueil précise qu'A2B est uniquement pour les serveurs privés, avec un aperçu animé de l'app et les images d'Alea, RetroZia et MultiZia avec ce qu'A2B fait sur chacun.",
+      "Site : une case « Ton serveur n'est pas dans la liste ? » sur l'accueil et sur Mon compte pour demander un nouveau serveur ; la page Admin compte les demandes par serveur.",
+      "A2B devient SpBot, le bot des serveurs privés : nouveau logo et nouvelle icône dans l'app (fenêtre, barre de côté, écran de mise à jour) et sur le site.",
+      "Nouveautés : la fenêtre « Quoi de neuf » se parcourt version par version avec Précédent et Suivant, et le bouton « Nouveautés » (en bas de la barre de côté) la rouvre quand tu veux. Sur le site, une page Mises à jour (menu du profil, et en haut de l'accueil)."
+    ]
+  },
+  {
+    "id": "2026-12-19",
+    "title": "Mise à jour du 19 décembre 2026",
+    "lines": [
+      "Choix du serveur : au lancement, A2B demande si tu joues sur Alea ou sur MultiZia / RetroZia. Entre ces deux-là, il reconnaît ton serveur tout seul.",
+      "MultiZia et RetroZia : A2B joue tout seul en mode Farm (déplacements et combats). Il se repose quand il manque de vie et laisse les groupes trop forts. Mode Récolte à l'essai.",
+      "MultiZia et RetroZia : après un level up, le bot met tout seul les points de caractéristiques (choix dans Réglages). Les combats commencent aussi plus vite.",
+      "Mode Farm : choisis une zone, des monstres, ou les deux. Le bot va dans la zone et n'attaque que les groupes qui contiennent tes monstres. Sur MultiZia et RetroZia, il y va à pied ou par zaap.",
+      "MultiZia : tes compagnons jouent chacun leur tour avec leurs propres sorts. Garde le jeu visible. Si le jeu pose une question anti-bot, A2B attend : réponds toi-même, il reprend ensuite.",
+      "RetroZia : après un Tout ou rien, le bot ne croit plus le monstre mort quand il regagne de la vie. Il continue de frapper au lieu de se booster puis de passer son tour.",
+      "Mode Farm, sur Alea comme sur RetroZia et MultiZia : nouveau choix « Équipement à obtenir ». Le bot farme les monstres qui lâchent l'objet choisi, puis le met dès qu'il l'a s'il est meilleur.",
+      "RetroZia et MultiZia : le stuff auto choisit l'équipement sur les caractéristiques seulement (Force, Intelligence, Chance, Agilité, Vitalité, Sagesse).",
+      "Le site a2b-online marche aussi quand A2B joue sur RetroZia ou MultiZia.",
+      "Site a2b-online : le pilotage de RetroZia et MultiZia (modes Farm et Récolte, zone, monstres, équipement à obtenir, caractéristique à monter) et le choix des ressources en Récolte.",
+      "RetroZia et MultiZia : Tout ou rien soigne parfois le monstre visé. Le bot compte maintenant ces soins dans ses estimations, pour ne plus surestimer ce sort.",
+      "Site a2b-online : nouveau design. Quatre onglets en bas (Persos, Piloter, Combat, Journal), les commandes du bot toujours en haut de Piloter, ce que fait le bot en combat écrit en phrases, et un journal « Résumé » lisible.",
+      "Site : les objets du Sac et du Stuff ont maintenant leur image.",
+      "Site : le Sac a des filtres (Équipements, Ressources, Consommables, Quête) et une recherche.",
+      "Site et bot : l'onglet Stuff liste tes panoplies ; « Équiper » fait mettre la panoplie au bot hors combat (le stuff auto est coupé pour qu'il ne l'enlève pas).",
+      "Site : sur téléphone, le clavier ne se ferme plus à chaque lettre dans les recherches.",
+      "Mode Farm : « Panoplie à obtenir puis porter ». Le bot farme les monstres qui lâchent les pièces qui manquent, puis met la panoplie quand il les a toutes.",
+      "Site : la liste ne remonte plus en haut toute seule quand tu fais défiler le Stuff ou le Sac.",
+      "Mode Farm : choisir un équipement ou une panoplie à obtenir garde ta zone et tes monstres ; les monstres qui la lâchent s'ajoutent à côté.",
+      "« Équiper la panoplie » : le bot la met entre deux combats (il ne l'oubliait plus qu'en enchaînant), et réessaie une pièce restée sans réponse.",
+      "Site : nouvelle carte. Elle prend toute la largeur et sa grille est fine. Les monstres ont leur image du jeu, recadrée à la même taille et posée sur leur case, et ton perso a sa tête de classe dans un médaillon. Un anneau au sol montre la vie : vert pour toi, bleu pour les alliés, rouge pour les ennemis.",
+      "Site : nouvel onglet « Carac. ». Il montre les caractéristiques du perso (principales, secondaires, dommages, résistances), avec ce qui vient de la base et du stuff, et les points à répartir.",
+      "Site : l'onglet Sorts montre l'icône, le niveau, le coût, la portée et la description de chaque sort. L'interrupteur dit si le bot a le droit de l'utiliser.",
+      "MultiZia / RetroZia : avant d'attaquer un groupe, le bot estime s'il peut gagner. Il prend la vie et les résistances de chaque monstre dans les données du jeu, et ses propres sorts et caractéristiques. Il laisse le groupe s'il ne peut pas blesser un des monstres (ex. Scarafeuille Bleu, 100 % Eau, contre un perso Chance) ou s'il y perdrait trop de vie. Ce que chaque monstre inflige est appris au fil des combats.",
+      "Site : la page ne déborde plus sur le côté sur téléphone.",
+      "MultiZia / RetroZia : en combat, le bot connaît les résistances des monstres d'après les données du jeu. Contre une Flammèche Eau (100 % Eau), il prend un sort Feu au lieu de taper Tout ou Rien dans le vide.",
+      "MultiZia / RetroZia : quand la zone est loin, le bot marche jusqu'au zaap le plus proche, clique dessus comme un joueur et se téléporte vers le zaap connu le plus près de la zone. S'il ne connaît encore aucun zaap, il en ouvre un une fois pour lire la liste.",
+      "MultiZia / RetroZia : quand le bot passe sur une map avec un zaap pas encore enregistré, il va cliquer dessus pour l'enregistrer, puis ferme la fenêtre.",
+      "MultiZia / RetroZia : le bot compte la vie que Tout ou Rien rend ensuite aux monstres (environ 60 % de ses dégâts). Il ne croit plus pouvoir tuer un groupe qui se soigne aussi vite qu'il tape, choisit mieux ses sorts.",
+      "Site, Piloter › Comportement (MultiZia / RetroZia) : réglage « Risque avant d'attaquer ». Prudent (40 % de sa vie), Normal (60 %), Audacieux (80 %) ou Sans limite (attaque sans estimer le combat).",
+      "MultiZia / RetroZia : l'estimation avant combat compte les sorts de zone (Tout ou Rien touche presque tout le groupe) et simule le combat tour par tour. Le bot attaque davantage de groupes moyens et laisse toujours les plus dangereux.",
+      "MultiZia / RetroZia : l'estimation avant combat mesure les vrais dégâts de chaque sort au fil des combats, au lieu de reprendre le facteur du combat qui la rendait beaucoup trop optimiste.",
+      "MultiZia / RetroZia : le bot se sert enfin de tous les zaaps que tu connais (il en ignorait plus de la moitié, dont Astrub). Si un zaap est inaccessible, il en cherche un autre ou continue à pied.",
+      "Nouveau choix au démarrage : « Les deux à la fois ». L'app lance un relais pour Alea et un second pour MultiZia / RetroZia, et montre les personnages des deux jeux côte à côte : chacun se pilote dans l'app, avec les donjons, zones et monstres de son propre jeu. La question anti-bot de Zia y est signalée aussi.",
+      "Site : chaque PC a son propre catalogue (zones, monstres, panoplies), donc un bot Zia ne voit plus les zones d'Alea, et inversement.",
+      "MultiZia / RetroZia : nouveau mode « Donjon ». Choisis le donjon : le bot va jusqu'à son PNJ (à pied ou par zaap), lui donne la clé, puis enchaîne les salles, en boucle. Le PNJ et la bonne réponse viennent des fichiers du client (117 donjons sur 137). Pour les autres, entre une fois toi-même : le bot retient comment faire.",
+      "App, sur MultiZia / RetroZia : seuls les modes Farm, Donjon et Récolte s'affichent. « Donjon » y lance le donjon par le PNJ ; les lignes de clé et de Tourment, propres à Alea, sont cachées.",
+      "Les deux jeux à la fois : chaque personnage porte l'étiquette de son jeu (Alea en bleu, Zia en violet), sur sa fiche et sur son onglet. Les onglets sont rangés par jeu, Alea d'abord, et le logo indique « Bot Alea + Zia ».",
+      "MultiZia / RetroZia : reconnecté en plein combat, le bot joue tout de suite. Avant, il attendait une phase de placement déjà finie et laissait passer son tour.",
+      "Combat gagné en plein tour (le dernier monstre tué) : le bot passe tout de suite au combat suivant. Avant, il finissait son tour dans le vide et perdait une à deux minutes.",
+      "Les deux jeux à la fois : le perso choisi dans la Tour de contrôle est celui que montrent toutes les pages de gauche (Réglages, Combat, Carte, Inventaire…), avec les données de son jeu. Dofus et Défaites suivent aussi le jeu du perso, et les onglets de persos portent l'étiquette Alea ou Zia.",
+      "Compagnon : il suit son chef. Il est actif quand le chef l'est et en pause quand le chef l'est, sans avoir à l'activer à part. Avant, il fallait l'activer en plus, et il restait en pause après chaque relance de l'app.",
+      "Donjon Zia (Pyramide d'Ombre et autres entrées par une case) : le bot apprend le chemin que tu fais jusqu'au PNJ (cases de passage, labyrinthe), sans tes détours, et le refait tout seul. Le chemin de la Pyramide d'Ombre est déjà appris. Si une case l'envoie ailleurs (la grotte au portail), il reprend le portail que tu as utilisé ou une case de passage, puis rejoint le chemin.",
+      "Sorts : les sorts de boost (Roue de la Fortune…) sont aussi dans la liste des sorts, et tu peux les couper comme les attaques.",
+      "Donjon Zia : quand le PNJ propose « Reprendre le donjon où vous l'avez quitté » ou le trousseau de clefs, le bot l'accepte et continue au lieu de s'arrêter (123 donjons reconnus au lieu de 117). Sur le chemin, une case d'où l'on clique un portail fait cliquer ce portail.",
+      "Zia : le repos entre deux combats se règle (« Repartir à (%) de vie », dans l'app et sur le site). 80 % par défaut, 0 = ne se repose jamais.",
+      "App : bouton « Notifications : ON / OFF » en haut, pour tous les bots. Coupées, seuls les problèmes (personnage déconnecté…) s'affichent encore. Une même notification ne s'empile plus : la nouvelle remplace l'ancienne.",
+      "Site : en mode Donjon sur RetroZia / MultiZia, la carte Donjon permet de choisir le donjon (nom ou niveau).",
+      "RetroZia / MultiZia : le bot vide son sac à la banque, de n'importe où, comme le bouton banque du jeu (la commande .banque), quand le sac atteint le seuil choisi, ou avec « Banque maintenant »."
+    ]
+  },
+  {
+    "id": "2026-12-18-3",
+    "title": "Mise à jour du 18 décembre 2026 (3)",
+    "lines": [
+      "Songes : le bot met ton compagnon avant de lancer un Songe, même juste après la connexion.",
+      "Songes : si un Songe est déjà commencé sans lui, le bot le finit puis remet le compagnon avant le suivant."
+    ]
+  },
+  {
+    "id": "2026-12-18-2",
+    "title": "Mise à jour du 18 décembre 2026 (2)",
+    "lines": [
+      "Dramak : le bot ne se fait plus déconnecter au tour du Pantin.",
+      "Dramak : il bat le Pantin, le contrôle, l'amène au boss pour lever son invulnérabilité, puis frappe le boss.",
+      "Reconnexion en combat : les monstres déjà morts ne sont plus attaqués."
+    ]
+  },
+  {
+    "id": "2026-12-18",
+    "title": "Mise à jour du 18 décembre 2026",
+    "lines": [
+      "Donjons à vagues : le bot voit les monstres de chaque nouvelle vague et ne passe plus ses tours.",
+      "Boucle de donjon : « Après ce donjon » arrête bien la boucle, et un changement de donjon est pris en compte.",
+      "Reprise : après une pause, un abandon ou une défaite, le bot repart tout seul (donjon ou nouveau Songe).",
+      "Boss : plusieurs boss crus invulnérables sont maintenant joués, et chaque abandon donne sa raison.",
+      "Récolte : les ressources manquantes sont ajoutées (Bar Rikain, poissons, Manganèse, Tulipe en papier).",
+      "Récolte : le bot change de zone pendant la repousse au lieu d'attendre, et se défend s'il est attaqué."
+    ]
+  },
+  {
+    "id": "2026-12-16",
+    "title": "Mise à jour du 16 décembre 2026",
+    "lines": [
+      "Compagnon : après une déconnexion, le bot le remet tout seul avant de reprendre les combats.",
+      "Compagnon : tu choisis quel personnage du compte est mis (Réglages > Comportement > Compagnon).",
+      "Boss : cinq corrections, dont les zones au sol à quitter et les boss qu'on ne peut pas toucher.",
+      "Dégâts : le bot compte maintenant la vraie résistance de chaque élément du monstre.",
+      "Sorts : tous les sorts du personnage et leurs effets sont lus dans le jeu, et les bons boosts sont lancés.",
+      "Nouveau : ce petit résumé s'affiche à la première ouverture après chaque mise à jour."
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ladder.achievement;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/ladder.proto";
+
+message LadderAchievementTopRequest {
+  int32 server_id = 1;
+}
+
+message LadderAchievementCurrentResponse {
+  .com.ankama.dofus.server.game.protocol.ladder.achievement.LadderAchievementEntry ladder_achievement_entry = 1;
+}
+
+message LadderAchievementCurrentRequest {
+  int32 server_id = 1;
+  int32 unknown2 = 2;
+}
+
+message LadderAchievementSearchResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.achievement.LadderAchievementEntry entries = 1;
+  string unknown2 = 2;
+}
+
+message LadderAchievementSearchRequest {
+  string search_name = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+  int32 server_id = 4;
+}
+
+message LadderAchievementTopResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.achievement.LadderAchievementEntry entries = 1;
+}
+
+message LadderAchievementEntry {
+  .com.ankama.dofus.server.game.protocol.ladder.LadderCharacterInformation ladder_character_information = 1;
+  int64 rank = 2;
+  int64 points = 4;
+}

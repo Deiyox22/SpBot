@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.character.management;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum NameCompliance {
+  NAME_COMPLIANCE_NAME_OK = 0;
+  NAME_COMPLIANCE_NAME_ERROR_SERVICE_UNAVAILABLE = 1;
+  NAME_COMPLIANCE_NAME_ERROR_ALREADY_EXISTS = 2;
+  NAME_COMPLIANCE_NAME_ERROR_BAD_ALPHABET = 3;
+  NAME_COMPLIANCE_NAME_ERROR_BAD_LENGTH = 4;
+  NAME_COMPLIANCE_NAME_ERROR_BAD_CHAR = 5;
+  NAME_COMPLIANCE_NAME_ERROR_INVALID_DASH_POSITION = 6;
+  NAME_COMPLIANCE_NAME_ERROR_NAME_WITH_BAD_CASE = 7;
+  NAME_COMPLIANCE_NAME_ERROR_TOO_MANY_CONSECUTIVE_IDENTICAL = 8;
+  NAME_COMPLIANCE_NAME_ERROR_TOO_MANY_SPECIAL = 9;
+  NAME_COMPLIANCE_NAME_ERROR_FORBIDDEN = 10;
+  NAME_COMPLIANCE_NAME_ERROR_RESERVED = 11;
+}
+
+enum CharacterCreationResult {
+  CHARACTER_CREATION_RESULT_CREATE_OK = 0;
+  CHARACTER_CREATION_RESULT_CREATE_ERROR_NO_REASON = 1;
+  CHARACTER_CREATION_RESULT_CREATE_ERROR_INVALID_NAME = 2;
+  CHARACTER_CREATION_RESULT_CREATE_ERROR_TOO_MANY_CHARACTERS = 3;
+  CHARACTER_CREATION_RESULT_CREATE_ERROR_NOT_ALLOWED = 4;
+  CHARACTER_CREATION_RESULT_CREATE_ERROR_NEW_PLAYER_NOT_ALLOWED = 5;
+  CHARACTER_CREATION_RESULT_VALUE_6 = 6;
+  CHARACTER_CREATION_RESULT_VALUE_7 = 7;
+  CHARACTER_CREATION_RESULT_VALUE_8 = 8;
+  CHARACTER_CREATION_RESULT_VALUE_9 = 9;
+}
+
+message CharacterListErrorEvent {
+}
+
+message CharacterForceSelectionReadyRequest {
+}
+
+message CharacterForceSelectionEvent {
+}
+
+message CharacterDeletionRequest {
+  int64 character_id = 1;
+  string secret_answer_hash = 2;
+}
+
+message CharacterLoadingCompleteEvent {
+}
+
+message CharacterListRequest {
+}
+
+message CharacterSelectionEvent {
+  message Error {
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.common.Character character = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.character.management.CharacterSelectionEvent.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.character.management.CharacterSelectionEvent.Error error = 2;
+  }
+}
+
+message CharacterFirstSelectionRequest {
+  bool do_tutorial = 1;
+  int64 character_id = 2;
+}
+
+message CanCreateCharacterRequest {
+}
+
+message CharacterNameSuggestionEvent {
+  string suggestion = 1;
+}
+
+message CharacterCreationRequest {
+  .com.ankama.dofus.server.game.protocol.common.CharacterRemodelingInformation modeling_information = 1;
+}
+
+message PrepareCharacterDeletionRequest {
+  int64 character_id = 1;
+  int64 unknown3 = 3;
+}
+
+message CanCharacterBeCreatedResultEvent {
+  .com.ankama.dofus.server.game.protocol.character.management.CharacterCreationResult unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.character.management.CharacterCreationResult result = 2;
+}
+
+message CharacterCreationResultEvent {
+  .com.ankama.dofus.server.game.protocol.character.management.NameCompliance reason = 2;
+  .com.ankama.dofus.server.game.protocol.character.management.CharacterCreationResult result = 4;
+}
+
+message CharacterReplayRequest {
+  int64 character_id = 1;
+}
+
+message CharacterDeletionErrorEvent {
+  enum CharacterDeletionError {
+    CHARACTER_DELETION_ERROR_DELETE_ERROR_NO_REASON = 0;
+    CHARACTER_DELETION_ERROR_DELETE_ERROR_TOO_MANY_CHAR_DELETED = 1;
+    CHARACTER_DELETION_ERROR_DELETE_ERROR_BAD_SECRET_ANSWER = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.character.management.CharacterDeletionErrorEvent.CharacterDeletionError reason = 1;
+}
+
+message CharacterListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Character characters = 1;
+}
+
+message CharacterReplayWithRemodelRequest {
+  .com.ankama.dofus.server.game.protocol.common.Character remodeling_information = 1;
+  int64 character_id = 2;
+}
+
+message CharacterNameGenerationFailedEvent {
+  enum NameGenerationFailureReason {
+    NAME_GENERATION_FAILURE_REASON_NAME_GENERATOR_RETRY_TOO_SHORT = 0;
+    NAME_GENERATION_FAILURE_REASON_NAME_GENERATOR_UNAVAILABLE = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.character.management.CharacterNameGenerationFailedEvent.NameGenerationFailureReason reason = 3;
+}
+
+message CharacterSelectionWithRemodelRequest {
+  int64 character_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Character remodeling_information = 2;
+}
+
+message CharacterCapabilitiesEvent {
+  int32 guild_emblem_symbol_category = 1;
+}
+
+message CharacterDeletionPrepareEvent {
+  bool need_secret_answer = 1;
+  string name = 2;
+  string secret_question = 3;
+}
+
+message CharacterListWithRemodelingEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Character characters = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character characters_to_remodel = 2;
+}
+
+message CharacterSelectionRequest {
+  int64 character_id = 1;
+}
+
+message CharacterNameSuggestionRequest {
+}

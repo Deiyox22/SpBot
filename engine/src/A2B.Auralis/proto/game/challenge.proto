@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.challenge;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message ChallengeAddEvent {
+  .com.ankama.dofus.server.game.protocol.common.Challenge challenge = 1;
+}
+
+message ChallengeBonusChoiceRequest {
+  .com.ankama.dofus.server.game.protocol.common.ChallengeBonus challenge_bonus = 1;
+}
+
+message ChallengeTargetsRequest {
+  int32 challenge_id = 1;
+}
+
+message ChallengeModSelectedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ChallengeMod challenge_mod = 2;
+}
+
+message ChallengeProposalEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Challenge challenge_proposals = 2;
+  int64 timer = 3;
+}
+
+message ChallengeNumberEvent {
+  int32 challenge_number = 1;
+  int64 unknown2 = 2;
+}
+
+message ChallengeReadyRequest {
+  .com.ankama.dofus.server.game.protocol.common.ChallengeMod challenge_mod = 1;
+}
+
+message ChallengeValidateRequest {
+  int32 challenge_id = 2;
+}
+
+message ChallengeTargetsEvent {
+  .com.ankama.dofus.server.game.protocol.common.Challenge challenge = 1;
+}
+
+message ChallengeModSelectRequest {
+  enum Unnamed_cthl {
+    UNNAMED_CTHL_VALUE_0 = 0;
+    UNNAMED_CTHL_VALUE_1 = 1;
+    UNNAMED_CTHL_VALUE_2 = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.common.ChallengeMod challenge_mod = 1;
+  .com.ankama.dofus.server.game.protocol.challenge.ChallengeModSelectRequest.Unnamed_cthl unknown3 = 3;
+}
+
+message ChallengeBonusChoiceSelectedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ChallengeBonus challenge_bonus = 2;
+}
+
+message ChallengeSelectionRequest {
+  int32 challenge_id = 1;
+}
+
+message ChallengeResultEvent {
+  int32 challenge_id = 1;
+  bool success = 2;
+}
+
+message ChallengeListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Challenge challenges = 1;
+}
+
+message ChallengeSelectedEvent {
+  .com.ankama.dofus.server.game.protocol.common.Challenge challenge = 1;
+}

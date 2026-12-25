@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.suggestion;
+
+option csharp_namespace = "Dofus.Game";
+
+message ActivityLockRequest {
+  enum Unnamed_cpih {
+    UNNAMED_CPIH_VALUE_0 = 0;
+    UNNAMED_CPIH_VALUE_1 = 1;
+    UNNAMED_CPIH_VALUE_2 = 2;
+    UNNAMED_CPIH_VALUE_3 = 3;
+    UNNAMED_CPIH_VALUE_4 = 4;
+    UNNAMED_CPIH_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.suggestion.ActivityLockRequest.Unnamed_cpih unknown1 = 1;
+  int32 activity_id = 3;
+}
+
+message ActivitySuggestionsRequest {
+  enum Unnamed_cpil {
+    UNNAMED_CPIL_VALUE_0 = 0;
+  }
+  int32 min_level = 1;
+  int32 category_id = 2;
+  string unknown3 = 3;
+  int32 cards_number = 4;
+  int32 max_level = 5;
+  int32 area_id = 6;
+  .com.ankama.dofus.server.game.protocol.suggestion.ActivitySuggestionsRequest.Unnamed_cpil unknown7 = 7;
+}
+
+message ActivitySuggestionsEvent {
+  repeated int32 unknown1 = 1;
+  repeated int32 locked_suggestion_ids = 2;
+  repeated int32 unlocked_suggestion_ids = 3;
+}
+
+message ActivityHideRequest {
+  int32 suggestion_id = 1;
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.haapi;
+
+option csharp_namespace = "Dofus.Game";
+
+message HaapiTokenRequest {
+}
+
+message HaapiSessionEvent {
+  string session_uid = 1;
+}
+
+message HaapiTokenEvent {
+  string token = 3;
+}
+
+message HaapiAuthenticationErrorEvent {
+}

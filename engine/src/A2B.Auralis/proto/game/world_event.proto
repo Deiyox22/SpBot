@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.world.event;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum WorldEventLadderModifier {
+  WORLD_EVENT_LADDER_MODIFIER_VALUE_0 = 0;
+  WORLD_EVENT_LADDER_MODIFIER_VALUE_1 = 1;
+  WORLD_EVENT_LADDER_MODIFIER_VALUE_2 = 2;
+  WORLD_EVENT_LADDER_MODIFIER_VALUE_3 = 3;
+}
+
+message WorldEventLadderRequest {
+}
+
+message WorldEventLadderEntry {
+  int32 rank = 4;
+  int32 score = 6;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamGuild world_event_team_guild = 1;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamAlliance world_event_team_alliance = 2;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamEmpty world_event_team_empty = 3;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamAlteration world_event_team_alteration = 5;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamPlayer world_event_team_player = 8;
+  }
+}
+
+message WorldEventLadderSearchEvent {
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderEntry unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderEntry search_results = 2;
+}
+
+message WorldEventDetailsResponse {
+  int32 player_score = 1;
+  int32 server_score = 2;
+  int32 unknown3 = 3;
+}
+
+message WorldEventRewardObject {
+  message Items {
+    repeated .com.ankama.dofus.server.game.protocol.common.ObjectGidWithQuantity object_gid_with_quantities = 3;
+  }
+  message Emotes {
+    repeated int32 emote_ids = 2;
+  }
+  message Ornaments {
+    repeated int32 ornament_ids = 2;
+  }
+  message Spells {
+    repeated int32 spell_ids = 1;
+  }
+  message Titles {
+    repeated int32 title_ids = 1;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Titles titles = 1;
+    int32 guild_xp = 2;
+    int64 kamas = 3;
+    int64 experience = 4;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Ornaments ornaments = 5;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Spells spells = 6;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Emotes emotes = 7;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Items items = 8;
+    int32 field_9 = 9;
+  }
+}
+
+message WorldEventEndEvent {
+  int32 model_id = 1;
+  string uuid = 2;
+}
+
+message WorldEventLadderDetailsEvent {
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderEntry ladder_entries = 1;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderEntry ladder_entry = 2;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderModifier modifier = 3;
+    int32 total_entries = 4;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderDetailsEvent.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderDetailsEvent.Error error = 2;
+  }
+}
+
+message WorldEventDetailsRequest {
+  int32 model_id = 1;
+}
+
+message WorldEventLadderDetailsRequest {
+  string uuid = 1;
+}
+
+message WorldEventRewardList {
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject unknown1 = 1;
+  string unknown2 = 2;
+  int32 unknown4 = 4;
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject unknown5 = 5;
+}
+
+message WorldEventTeamAlteration {
+  int32 alteration_id = 1;
+}
+
+message WorldEventInfo {
+  string uuid = 1;
+  int32 model_id = 2;
+  string end_date = 3;
+}
+
+message WorldEventTeamGuild {
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 1;
+  string name = 2;
+  int32 level = 3;
+}
+
+message WorldEventRewardsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardList reward_lists = 1;
+}
+
+message WorldEventRewardsStopListeningRequest {
+}
+
+message WorldEventLadderSearchRequest {
+  string uuid = 1;
+  string search_name = 2;
+}
+
+message WorldEventTeamPlayer {
+  string name = 1;
+  int32 breed_id = 2;
+  int32 level = 4;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
+  int32 unknown6 = 6;
+}
+
+message WorldEventTeamAlliance {
+  string name = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 3;
+}
+
+message WorldEventRewardsStartListeningRequest {
+}
+
+message WorldEventRewardsClaimRequest {
+  string reward_id = 1;
+  map<bool, int64> unknown2 = 2;
+}
+
+message WorldEventTeamEmpty {
+}
+
+message WorldEventLadderResponse {
+  repeated .com.ankama.dofus.server.game.protocol.world.event.WorldEventInfo infos = 1;
+}

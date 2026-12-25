@@ -1,0 +1,22 @@
+0 Coup de poing g1 [attack] AP3: 6 à 7 (dommages Neutre)
+373 Invocation de Chaferfu g1 [for bosses: summon] AP4: Invoque : 262 ; Invoque : 1108
+7453 Destin d'Ecaflip g3 [attack] AP4: 13 à 37 (dommages Terre)
+7454 Rekop g3 [attack] AP4: 11 à 30 (dommages BestElem) ; 23701
+7455 Griffe de Ceangal g3 [attack] AP3: 21 à 30 (dommages Terre) ; Repousse de 2 case(s) ; Avance de 4 case(s)
+7456 Griffe Joueuse g3 [attack] AP4: 25 à 30 (dommages Terre)
+7457 Réflexes g3 [attack] AP4: 30 à 34 (dommages BestElem)
+7458 Odorat g3 [not used] AP3: -3 PA (1 t.) ; 3 PM (1 t.) ; -3 PM (1 t.) ; 3 PA (1 t.) ; 3 PA (1 t.)
+7459 Trèfle g3 [boost] AP2: 10% Critique (5 t.) ; 20 Dommage (5 t.)
+7461 Roue de la Fortune g3 [boost] AP2: 200 Puissance (2 t.)
+7462 Langue Râpeuse g3 [attack] AP4: 16 à 25 (dommages Feu)
+7463 Topkaj g3 [attack] AP3: 21 à 33 (dommages Feu) ; 4% Critique (99 t.)
+7464 Roulette g3 [not used] AP1: 2 PA (1 t.) ; 2 PM (1 t.) ; 200 Agilité (1 t.) ; 200 Chance (1 t.) ; 200 Force (1 t.) ; 200 Intelligence (1 t.) ; 35% Critique (1 t.) ; 4 Portée (1 t.) ; 30 Dommage (1 t.) ; 60 Soin (1 t.) ; 1 PA (1 t.)
+7465 Tout ou Rien g3 [attack] AP3: 36 à 40 (dommages Eau) ; 18 à 20 (PV rendus)
+7466 Griffe Invocatrice g3 [for bosses: summon] AP3: Invoque : 45
+7467 Contrecoup g3 [not used] AP2: 12% Vitalité (20 t.)
+7468 Perception g3 [boost] AP2: Dévoile tous les objets invisibles ; 12 à 17 Dommage (2 t.)
+7469 Pile ou Face g3 [attack] AP3: 7 à 19 (dommages Terre) ; 8 à 22 (PV rendus) ; +8 aux dégâts de base du sort 7469 (2 t.)
+7470 Bond du Félin g3 [not used] AP1: Téléporte sur la case ciblée
+7471 Bluff g3 [attack] AP3: 1 à 50 (dommages Eau) ; 1 à 50 (dommages Air)
+7472 Chance d'Ecaflip g3 [not used] AP2: 50% soigné de x1, sinon dégâts subis x2 (3 t.)
+7815 Esprit Félin g3 [attack] AP3: 33 à 47 (dommages Terre)

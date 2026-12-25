@@ -1,0 +1,363 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.game.action;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum SpellCastCritical {
+  SPELL_CAST_CRITICAL_NORMAL = 0;
+  SPELL_CAST_CRITICAL_CRITICAL_HIT = 1;
+  SPELL_CAST_CRITICAL_CRITICAL_FAILURE = 2;
+}
+
+enum SequenceType {
+  SEQUENCE_TYPE_SPELL = 0;
+  SEQUENCE_TYPE_WEAPON = 1;
+  SEQUENCE_TYPE_GLYPH_TRAP = 2;
+  SEQUENCE_TYPE_TRIGGERED = 3;
+  SEQUENCE_TYPE_MOVE = 4;
+  SEQUENCE_TYPE_CHARACTER_DEATH = 5;
+  SEQUENCE_TYPE_TURN_START = 6;
+  SEQUENCE_TYPE_TURN_END = 7;
+  SEQUENCE_TYPE_FIGHT_START = 8;
+  SEQUENCE_TYPE_VALUE_9 = 9;
+  SEQUENCE_TYPE_VALUE_10 = 10;
+}
+
+message GameActionFightCastRequest {
+  int32 cell_id = 2;
+  int32 spell_id = 3;
+}
+
+message GameActionSpamEvent {
+  repeated int32 cells = 1;
+}
+
+message GameActionItemConsumeRequest {
+  int32 action_id = 1;
+  int64 player_id = 2;
+}
+
+message GameActionFightEvent {
+  message Staging {
+    int32 intensity_multiplier = 1;
+    bool wait_for_end = 2;
+    int32 sequence_id = 3;
+  }
+  message CarryCharacter {
+    int32 cell = 1;
+    int64 target_id = 2;
+  }
+  message ThrowCharacter {
+    int32 cell = 1;
+    int64 target_id = 2;
+  }
+  message DropCharacter {
+    int64 target_id = 2;
+    int32 cell = 4;
+  }
+  message ExecuteScript {
+    bool critical = 1;
+    int32 cell_id = 2;
+    int32 rank = 3;
+    int32 spell_id = 5;
+    int32 bound_script_usage_id = 6;
+  }
+  message UnmarkCells {
+    int32 mark_id = 1;
+  }
+  message TriggerGlyphTrap {
+    int32 impact_cell = 1;
+    int32 mark_id = 2;
+    int64 triggering_character_id = 3;
+  }
+  message ActivateGlyphTrap {
+    int32 mark_id = 1;
+    bool active = 2;
+  }
+  message Invisibility {
+    int64 target_id = 1;
+    .com.ankama.dofus.server.game.protocol.common.FightInvisibilityState invisibility_state = 2;
+  }
+  message Summons {
+    message SummonsByActor {
+      repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation summons = 1;
+    }
+    message SummonsByContextInformation {
+      message SummonContextInformation {
+        int64 field_1 = 1;
+        repeated .com.ankama.dofus.server.game.protocol.common.SpawnInformation summons = 3;
+        .com.ankama.dofus.server.game.protocol.common.FightCharacteristics characteristics = 4;
+        int32 wave = 5;
+        .com.ankama.dofus.server.game.protocol.common.EntityLook look = 6;
+        .com.ankama.dofus.server.game.protocol.game.action.EntitySpawnInformation spawn_information = 7;
+      }
+      repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Summons.SummonsByContextInformation.SummonContextInformation summons = 1;
+    }
+    oneof summons {
+      .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Summons.SummonsByContextInformation summons_by_context_information = 1;
+      .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Summons.SummonsByActor summons_by_actor = 2;
+    }
+  }
+  message MarkCells {
+    .com.ankama.dofus.server.game.protocol.common.FightMark mark = 2;
+  }
+  message ModifyEffectsDuration {
+    int64 target_id = 2;
+    int32 delta = 3;
+  }
+  message StealKama {
+    int64 victim_id = 2;
+    int64 amount = 3;
+  }
+  message ChangeLook {
+    .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+    int64 target_id = 2;
+  }
+  message TeleportOnSameMap {
+    int64 target_id = 1;
+    int32 cell = 3;
+    .com.ankama.dofus.server.game.protocol.common.Direction direction = 4;
+  }
+  message ExchangePositions {
+    int32 target_cell_id = 1;
+    int64 target_id = 2;
+    int32 caster_cell_id = 3;
+  }
+  message SpellRemove {
+    int32 spell_id = 1;
+    bool verbose_cast = 2;
+    int32 spell_rank = 3;
+    int64 target_id = 4;
+  }
+  message EffectRemove {
+    int64 entity_id = 1;
+    bool unknown3 = 3;
+    bool unknown6 = 6;
+    oneof content {
+      int32 effect_id = 2;
+      int32 buff_id = 4;
+    }
+  }
+  message OverrideMapBehavior {
+    repeated int32 cells = 1;
+    bool sight = 2;
+    bool enabled = 3;
+  }
+  message Tackled {
+    repeated int64 unknown1 = 1;
+    repeated int64 unknown2 = 2;
+  }
+  message PointsVariation {
+    int32 delta = 2;
+    int64 target_id = 3;
+  }
+  message InvisibleDetected {
+    int64 target_id = 1;
+    int32 cell = 2;
+  }
+  message TargetedAbility {
+    message SpellCast {
+      int32 spell_level_id = 1;
+      repeated int32 portals_ids = 3;
+      int32 spell_id = 4;
+    }
+    message AbilityRefreshInfo {
+      repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounterTarget spell_cast_counter_targets = 1;
+      int32 unknown2 = 2;
+      int64 unknown4 = 4;
+      int32 unknown6 = 6;
+    }
+    message AbilityRefreshInfoTeam {
+      int32 global_cast_count = 1;
+      repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounterTarget spell_cast_counter_targets = 3;
+    }
+    bool silent_cast = 1;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfoTeam ability_refresh_info_team = 2;
+    repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfo ability_refresh_infos = 3;
+    .com.ankama.dofus.server.game.protocol.game.action.SpellCastCritical critical = 6;
+    int32 destination_cell = 7;
+    bool is_verbose = 8;
+    int64 target_id = 9;
+    oneof fight {
+      int32 weapon_generic_id = 4;
+      .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.SpellCast spell_cast = 5;
+    }
+  }
+  message Vanish {
+    int64 target_id = 1;
+  }
+  message Kill {
+    int64 target_id = 1;
+  }
+  message Death {
+    int64 target_id = 1;
+  }
+  message SpellImmunity {
+    int32 spell_id = 1;
+    int64 target_id = 3;
+  }
+  message LifePointsLost {
+    int32 shield_loss = 1;
+    int32 permanent_loss = 3;
+    int32 loss = 4;
+    int64 target_id = 5;
+    int32 element = 6;
+  }
+  message LifePointsGain {
+    int64 target_id = 1;
+    int32 delta = 2;
+  }
+  message Slide {
+    int32 to_cell = 3;
+    int64 target_id = 4;
+    int32 from_cell = 5;
+  }
+  message DodgePointLoss {
+    int32 amount = 1;
+    int64 target_id = 2;
+  }
+  message ReflectDamages {
+    int64 target_id = 2;
+  }
+  message ReduceDamages {
+    int32 amount = 1;
+    int64 target_id = 2;
+  }
+  message ReflectSpell {
+    int64 target_id = 1;
+  }
+  message AddHitBox {
+    int32 cell_id = 2;
+  }
+  message RemoveHitBox {
+    int32 cell_id = 1;
+  }
+  message ChangeTeam {
+    .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+  }
+  int64 source_id = 9;
+  int32 action_id = 38;
+  oneof action {
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.LifePointsLost life_points_lost = 1;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.LifePointsGain life_points_gain = 2;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.SpellRemove spell_remove = 3;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Invisibility invisibility = 4;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Summons summons = 5;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Death death = 6;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.InvisibleDetected invisible_detected = 7;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ExchangePositions exchange_positions = 10;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ChangeLook change_look = 11;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Slide slide = 12;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Tackled tackled = 13;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.RemoveHitBox remove_hit_box = 14;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ActivateGlyphTrap activate_glyph_trap = 15;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ThrowCharacter throw_character = 16;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.AddHitBox add_hit_box = 17;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ChangeTeam change_team = 18;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility targeted_ability = 19;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ExecuteScript execute_script = 20;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.MarkCells mark_cells = 21;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Vanish vanish = 22;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Staging staging = 23;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ReduceDamages reduce_damages = 25;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.PointsVariation points_variation = 26;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.UnmarkCells unmark_cells = 27;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.EffectRemove effect_remove = 28;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ModifyEffectsDuration modify_effects_duration = 29;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.CarryCharacter carry_character = 30;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.OverrideMapBehavior override_map_behavior = 31;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Kill kill = 32;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TriggerGlyphTrap trigger_glyph_trap = 33;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TeleportOnSameMap teleport_on_same_map = 34;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.DodgePointLoss dodge_point_loss = 35;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.StealKama steal_kama = 36;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ReflectDamages reflect_damages = 37;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.DropCharacter drop_character = 39;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ReflectSpell reflect_spell = 40;
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.SpellImmunity spell_immunity = 41;
+  }
+}
+
+message SequenceStartEvent {
+  .com.ankama.dofus.server.game.protocol.game.action.SequenceType sequence_type = 1;
+  int64 unknown2 = 2;
+  int64 unknown4 = 4;
+}
+
+message GameActionItemConsumeAllRequest {
+  int64 player_id = 1;
+}
+
+message SequenceEndEvent {
+  .com.ankama.dofus.server.game.protocol.game.action.SequenceType sequence_type = 1;
+  int32 action_id = 2;
+  int64 author_id = 3;
+}
+
+message GameActionUpdateEffectTriggerCountEvent {
+  message FightEffectTriggerCount {
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+    int64 target_id = 4;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionUpdateEffectTriggerCountEvent.FightEffectTriggerCount effects_count_on_targets = 1;
+}
+
+message EntitySpawnInformation {
+  message Monster {
+    int32 monster_gid = 1;
+    oneof invocation_information {
+      int32 grade = 2;
+      int32 level = 3;
+    }
+  }
+  message Character {
+    string name = 1;
+    int32 level = 3;
+  }
+  message Companion {
+    int64 unknown1 = 1;
+    int32 level = 2;
+    int32 companion_id = 3;
+    int64 master_id = 4;
+  }
+  oneof spawn_information {
+    .com.ankama.dofus.server.game.protocol.game.action.EntitySpawnInformation.Character character = 1;
+    .com.ankama.dofus.server.game.protocol.game.action.EntitySpawnInformation.Monster monster = 3;
+    .com.ankama.dofus.server.game.protocol.game.action.EntitySpawnInformation.Companion companion = 5;
+  }
+}
+
+message GameActionItemListEvent {
+  message GroupedGameActionItems {
+    .com.ankama.dofus.server.game.protocol.game.action.GameActionItemListEvent.GameActionItem game_action_item = 1;
+    repeated int64 unknown2 = 2;
+  }
+  message GameActionItem {
+    string unknown1 = 1;
+    repeated .com.ankama.dofus.server.game.protocol.common.ItemModel items = 2;
+    string unknown3 = 3;
+    string unknown4 = 4;
+    string unknown5 = 5;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionItemListEvent.GroupedGameActionItems actions = 1;
+}
+
+message GameActionAcknowledgementRequest {
+  bool valid = 1;
+  int32 action_id = 2;
+}
+
+message GameActionItemConsumedEvent {
+  bool unknown1 = 1;
+  bool unknown2 = 2;
+  int32 action_id = 3;
+}
+
+message GameActionFightCastOnTargetRequest {
+  int64 target_id = 1;
+  int32 spell_id = 2;
+}

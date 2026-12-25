@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built with artifacts-path set (see make.py): A2B/serveur-dofus3 is only read. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\..\..\A2B\serveur-dofus3\Tiers\D3B.Data\D3B.Data.csproj" /></ItemGroup>
+</Project>

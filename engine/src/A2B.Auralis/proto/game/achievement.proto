@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.achievement;
+
+option csharp_namespace = "Dofus.Game";
+
+message AchievementRewardRequest {
+  int32 achievement_id = 2;
+}
+
+message AchievementRewardResultEvent {
+  int32 achievement_id = 2;
+  bool success = 3;
+}
+
+message AchievementsDetailedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.achievement.Achievement achievements = 1;
+}
+
+message AchievementDetailsEvent {
+  .com.ankama.dofus.server.game.protocol.achievement.Achievement achievement = 1;
+}
+
+message AchievementFinishedEvent {
+  .com.ankama.dofus.server.game.protocol.achievement.AchievedAchievement achievement = 1;
+}
+
+message AchievementFinishedInformationEvent {
+  int64 player_id = 1;
+  string player_name = 2;
+  .com.ankama.dofus.server.game.protocol.achievement.AchievedAchievement achievement = 3;
+}
+
+message AchievementsAlmostFinishedDetailedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.achievement.Achievement almost_finished_achievements = 3;
+}
+
+message AchievementsPioneerRanksResponse {
+  message AchievementPioneerRank {
+    int32 rank = 1;
+    int32 achievement_id = 3;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.achievement.AchievementsPioneerRanksResponse.AchievementPioneerRank achievements_pioneer_ranks = 2;
+}
+
+message AchievementDetailsRequest {
+  int32 achievement_id = 1;
+}
+
+message AchievementsPioneerRanksRequest {
+}
+
+message AchievementsAlmostFinishedDetailedRequest {
+}
+
+message Achievement {
+  message AchievementObjective {
+    int64 progress = 1;
+    int64 max_value = 2;
+    int32 objective_id = 3;
+  }
+  int32 achievement_id = 1;
+  repeated .com.ankama.dofus.server.game.protocol.achievement.Achievement.AchievementObjective achievement_objectives = 2;
+}
+
+message AchievedAchievement {
+  int32 pioneer_rank = 1;
+  int64 achieved_by = 2;
+  int32 achievement_id = 3;
+  int32 finished_level = 4;
+}
+
+message AchievementsDetailedRequest {
+  int32 category_id = 1;
+}
+
+message AchievementsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.achievement.AchievedAchievement achieved_achievements = 1;
+}

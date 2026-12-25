@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alliance.information;
+
+option csharp_namespace = "Dofus.Game";
+
+message CalendarSummaryResponse {
+  repeated .com.ankama.dofus.server.game.protocol.alliance.information.CalendarWorldEvent world_events = 1;
+  repeated .com.ankama.dofus.server.game.protocol.alliance.information.CalendarEvent calendar_events = 2;
+}
+
+message CalendarWorldEvent {
+  string unknown1 = 1;
+  int32 unknown2 = 2;
+  string unknown3 = 3;
+  string end_date = 4;
+}
+
+message CalendarSummaryRequest {
+  string end_date = 1;
+  string start_date = 2;
+  string unknown3 = 3;
+}
+
+message CalendarEvent {
+  string unknown1 = 1;
+  string unknown2 = 2;
+  int32 unknown3 = 3;
+}

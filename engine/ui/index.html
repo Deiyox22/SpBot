@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141833">
+<title>A2B Bot</title>
+<style>
+:root{
+  --bg:#141833;--surface:#1c2140;--surface2:#252a4a;--surface3:#33395e;--line:#2f3557;
+  --text:#f2f4fa;--text2:#b6bbd2;--text3:#8e94b2;
+  --gold:#d7e83b;--accent:#d7e83b;--ok:#5ccb7f;--bad:#ff6f61;--warn:#f2c14e;--info:#6ab0ff;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2a3164 0%,transparent 60%),var(--bg);color:var(--text);font:14px/1.4 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+a{color:var(--info)}
+button,input,select{font:inherit;color:inherit}
+img{display:block}
+.hidden{display:none!important}
+/* ---------- top ---------- */
+header{position:sticky;top:0;z-index:20;background:#141833ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.logo{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#1a1406;background:radial-gradient(circle at 35% 30%,#f4ff9a,#b9c61e)}
+.top h1{margin:0;font-size:17px;white-space:nowrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:#00000040;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#4fd18b55}.pill.bad{color:var(--bad);border-color:#ff6b6b55}.pill.warn{color:var(--warn);border-color:#f0a05055}.pill.info{color:var(--info);border-color:#58b6ff55}.pill.gold{color:var(--gold);border-color:#d7e83b55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:34px}
+.btn:hover{background:var(--surface3)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1e05}.btn.primary:hover{background:#e6f26a}
+.btn.danger{background:#ff6f6126;border-color:#ff6f614d;color:#ff8b7f}.btn.danger:hover{background:#ff6f613d}
+.btn.gold{background:var(--gold);border-color:#9aa61a;color:#1a1406}
+.btn.small{padding:4px 10px;min-height:28px;font-size:12.5px}
+.btn.on{background:var(--gold);color:#1a1e05;border-color:var(--gold)}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn:disabled{opacity:.45;cursor:default}
+.chars{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:thin}
+.char{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap;flex:none}
+.char.on{border-color:var(--gold);background:var(--surface3)}
+.char .face{width:26px;height:26px;border-radius:50%;background:#1c2142 center/cover;display:grid;place-items:center;font-weight:800;color:var(--gold);font-size:12px;overflow:hidden}
+.char b{font-size:13px}.char small{color:var(--text3);font-size:11px;display:block;line-height:1.1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--text3);flex:none}
+.dot.run{background:var(--ok);box-shadow:0 0 6px var(--ok)}.dot.fight{background:var(--bad);box-shadow:0 0 6px var(--bad)}.dot.warn{background:var(--warn)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 14px;border-top:1px solid #ffffff10;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:9px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--text3);font-weight:600;cursor:pointer}
+nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
+/* ---------- patch notes ---------- */
+#news{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#000000b0}
+#news .card{width:min(520px,100%);max-height:85vh;overflow:auto;padding:20px}
+#news ul{margin:6px 0 14px;padding-left:18px;color:var(--text2,var(--text))}#news li{margin:6px 0}
+/* ---------- layout ---------- */
+main{padding:14px;max-width:1700px;margin:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
+.card>h2,.h2{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:8px}
+.h2 .r,.card>h2 .r{margin-left:auto;text-transform:none;letter-spacing:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--text3)}.small{font-size:12.5px}.tiny{font-size:11.5px}
+.note{color:var(--text3);font-size:12.5px}
+.dash{display:grid;gap:14px;grid-template-columns:minmax(330px,400px) minmax(0,1fr) minmax(280px,360px);align-items:start}
+@media (max-width:1250px){.dash{grid-template-columns:minmax(320px,400px) minmax(0,1fr)}.dash>.side{grid-column:1/-1}}
+@media (max-width:820px){.dash{grid-template-columns:1fr}main{padding:10px}}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.figs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fig small{display:block;color:var(--text3);font-size:12px}.fig b{font-size:22px}.fig i{display:block;font-style:normal;color:var(--text3);font-size:12px}
+/* character card */
+.banner{position:relative;margin:-12px -14px 0;height:110px;border-radius:var(--r) var(--r) 0 0;background:#2a3050 right top/cover no-repeat;overflow:hidden}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120d08f0 0%,#120d08b0 45%,#120d0810 85%)}
+.banner .in{position:absolute;inset:auto 12px 10px 12px;z-index:1;display:flex;align-items:flex-end;gap:10px}
+.head{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#1c2142 center/cover;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--gold);flex:none}
+.banner .who{flex:1;min-width:0}.banner .who b{font-size:17px;display:block}.banner .who span{font-size:12px;color:#c6cbe0}
+.xp{height:6px;background:#00000080;margin:0 -14px;overflow:hidden}.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c87a1a,#f3c25a);transition:width .5s}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (max-width:380px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--surface2);border-radius:9px;padding:6px 8px;min-width:0}
+.tile small{display:block;color:var(--text3);font-size:11px}.tile b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile i{display:block;font-style:normal;color:var(--text3);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:5px;border-radius:3px;background:#00000066;overflow:hidden;margin-top:3px;position:relative}.meter i{display:block;height:100%;width:0;transition:width .4s}
+.meter em{position:absolute;top:0;bottom:0;width:2px;background:#e8ecf8}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.modes button{padding:7px 4px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:600;font-size:12.5px}
+.modes button{color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:2px}.modes button svg.i{width:16px;height:16px}
+.modes button:hover{background:var(--surface3);color:var(--text)}.modes button.on{background:var(--surface3);color:var(--gold);border-color:var(--gold)}
+.panel{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.seg button{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:600;font-size:12.5px}
+.seg button.on{background:var(--gold);color:#1a1406;border-color:#9aa61a}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:99px;border:1px solid var(--gold);font-size:12.5px}
+.chip button{border:0;background:#ffffff14;border-radius:99px;width:22px;height:22px;cursor:pointer;color:var(--text)}
+.chip.done{opacity:.5}.chip.now{background:#d7e83b22}
+.toggle{padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-size:12.5px;font-weight:600}
+.toggle.on{background:#d7e83b26;border-color:var(--gold);color:var(--gold)}
+input[type=text],input[type=number],input[type=search],select{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#0f1229;color:var(--text);min-height:34px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+input[type=number]{max-width:130px}
+.pick{position:relative}
+.dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;max-height:320px;overflow:auto;background:var(--surface2);border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 30px #0009}
+.dd div{padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff0c}
+.dd div:hover,.dd div.sel{background:var(--surface3)}
+.dd small{color:var(--text3);white-space:nowrap}
+.keyrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.icon{width:34px;height:34px;border-radius:8px;background:radial-gradient(#3a2d20,#21190f);border:1px solid #4a5280;display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
+.icon img{width:88%;height:88%;object-fit:contain}
+.icon.rare{border-color:var(--accent);border-width:1.5px}
+.icon em{position:absolute;right:2px;bottom:0;font-style:normal;font-size:10.5px;font-weight:700;text-shadow:0 1px 2px #000}
+.step{display:flex;align-items:center;gap:4px}.step button{width:30px;height:32px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:800}
+.step input{text-align:center;width:80px}
+/* live */
+.now{background:linear-gradient(90deg,#d7e83b22,transparent);border-left:3px solid var(--gold);padding:8px 12px;border-radius:8px}
+.now b{font-size:15px;display:block}.now span{color:var(--text2);font-size:12.5px}
+canvas{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.plan .s{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:4px 0}
+.plan .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#2a3563;color:var(--text3)}
+.plan .done .n{background:#1f4a35;color:var(--ok)}.plan .now .n{background:var(--gold);color:#1a1406}.plan .done b{color:var(--text3);font-weight:400}
+.plan b{font-weight:400}.plan .now b{font-weight:700}
+.fighter{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12.5px;padding:3px 0}
+.fighter .meter{grid-column:1/-1}
+/* side + journal */
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text2)}
+.tabs button.on{background:var(--surface3);color:var(--gold);border-color:var(--gold)}
+.log{display:flex;flex-direction:column;gap:1px;overflow:auto;font-size:12.5px;max-height:62vh}
+.log.full{max-height:none;height:calc(100vh - 230px);min-height:300px}
+.log .l{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:3px 6px;border-radius:5px}
+.log .l:nth-child(odd){background:#ffffff06}
+.log time{color:var(--text3);font-family:Consolas,ui-monospace,monospace;font-size:12px}
+.log .raw{font-family:Consolas,ui-monospace,monospace;font-size:12px;color:var(--text2);word-break:break-word}
+.k-bad{color:var(--bad)}.k-win{color:var(--ok)}.k-dofus{color:var(--accent)}.k-key{color:var(--warn)}.k-gear{color:var(--info)}.k-fight{color:var(--text)}.k-move{color:var(--text2)}
+.alert{border:1px solid var(--warn);background:#f0a05014;border-radius:9px;padding:8px 10px;font-size:12.5px}
+.alert b{display:block}
+.facts div{padding:3px 0;font-size:12.5px;color:var(--text3)}.facts b{color:var(--text);font-weight:600}
+.drops{display:flex;flex-wrap:wrap;gap:6px}.drops .icon{width:40px;height:40px}
+/* lists */
+.list>div{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.list>div:first-child{border-top:0}
+.list .grow{flex:1;min-width:0}.list .grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.list .grow span{color:var(--text3);font-size:12px}
+.list .num{text-align:right;white-space:nowrap}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.setting:first-of-type{border-top:0}
+.setting .t{flex:1;min-width:0}.setting .t b{display:block;font-weight:600}.setting .t span{color:var(--text3);font-size:12.5px}
+.setting>:last-child{flex:none}
+@media (max-width:560px){.setting{flex-wrap:wrap}.setting>:last-child{flex:1 1 100%}input[type=number]{max-width:none}}
+.switch{position:relative;width:46px;height:26px;border-radius:99px;background:#0f1229;border:1px solid var(--line);cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--text3);transition:.2s}
+.switch.on{background:#4fd18b40;border-color:var(--ok)}.switch.on::after{left:22px;background:var(--ok)}
+.spell{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.spell label{font-size:11.5px;color:var(--text3);display:block}
+.spell input{width:80px}
+@media (max-width:560px){.spell{grid-template-columns:auto 1fr}.spell>div:nth-child(n+3){grid-column:auto}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px}
+.chart div{flex:1;min-width:3px;background:linear-gradient(#f3c25a,#c87a1a);border-radius:3px 3px 0 0;position:relative}
+.chart-labels{display:flex;gap:3px;font-size:10.5px;color:var(--text3)}.chart-labels span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.dtile{background:var(--surface2);border-radius:10px;padding:10px 6px;text-align:center;font-size:12px}
+.dtile.got{background:#f3c25a1c;border:1px solid #f3c25a55}
+.dtile .icon{width:52px;height:52px;margin:0 auto 6px}.dtile:not(.got) .icon{opacity:.35}
+.dtile b{display:block;height:32px;overflow:hidden;font-weight:600}
+.empty{padding:24px;text-align:center;color:var(--text3)}
+.empty h3{margin:0 0 6px;color:var(--text)}
+.none{max-width:560px;margin:60px auto;text-align:center;color:var(--text3)}
+.none h2{color:var(--gold)}
+.none code{background:#00000066;padding:2px 8px;border-radius:6px;color:var(--text)}
+#toasts{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 24px))}
+.toast{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;box-shadow:0 8px 24px #000a}
+.toast b{display:block}.toast span{font-size:12px;color:var(--text2)}
+.toast button{background:none;border:0;color:var(--text3);cursor:pointer;font-size:16px}
+.gate{max-width:420px;margin:40px auto}
+.gate .card{display:flex;flex-direction:column;gap:10px}
+.gate input{width:100%}
+textarea.code{width:100%;min-height:90px;border-radius:8px;border:1px solid var(--line);background:#0f1229;color:var(--text);font:12px Consolas,ui-monospace,monospace;padding:8px;word-break:break-all;resize:vertical}
+.err{color:var(--bad);font-size:12.5px;min-height:1em}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--text3);font-weight:600;border-top:0}
+.piece{display:flex;align-items:center;gap:8px;min-width:0}.piece span{font-size:12px;color:var(--text3);display:block}
+@media (max-width:640px){.gear-table thead{display:none}.gear-table tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:1px solid var(--line);padding:6px 0}.gear-table td{border:0;padding:2px}.gear-table td:first-child{grid-column:1/-1;color:var(--gold)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">A2B</div><h1>Bot Alea</h1>
+    <span id="conn" class="pill">…</span>
+    <span class="spacer"></span>
+    <button class="btn small primary" id="allStart" title="Démarre tous les personnages arrêtés" data-ic="play">Tout démarrer</button>
+    <button class="btn small danger" id="allStop" title="Arrête tous les personnages tout de suite" data-ic="stop">Tout arrêter</button>
+    <a class="btn small" id="harvestLink" href="/harvest" target="_blank" rel="noopener" title="La carte du jeu avec les ressources, la tournée du bot, et un trajet à tracer" data-ic="map">Carte des ressources</a>
+  </div>
+  <div class="chars" id="chars"></div>
+  <nav id="nav">
+    <button data-p="dash" class="on">Tour de contrôle</button>
+    <button data-p="settings">Réglages</button>
+    <button data-p="combat">Combat</button>
+    <button data-p="bag">Inventaire</button>
+    <button data-p="gear">Équipement</button>
+    <button data-p="stats">Statistiques</button>
+    <button data-p="dofus">Dofus</button>
+    <button data-p="journal">Journal</button>
+    <button data-p="cloud" id="navCloud">Site en ligne</button>
+  </nav>
+</header>
+
+<main>
+<div id="nobody" class="none hidden"><h2>Aucun personnage connecté</h2>Ouvre le client Alea et entre en jeu (le fichier hosts doit pointer <code>game.aleaonline.com</code> vers <code>127.0.0.1</code>) : chaque personnage apparaît ici tout seul, avec ses propres réglages.</div>
+<div id="offline" class="none hidden"><h2>Relais injoignable</h2>Le relais A2B ne répond pas. Lance-le depuis l'app A2B (bouton en bas à gauche), puis recharge cette page.</div>
+
+<div id="login" class="gate hidden"><div class="card">
+  <h2 style="margin:0;color:var(--gold);font-size:18px;text-transform:none;letter-spacing:0">Connexion</h2>
+  <div class="note">Connecte-toi pour piloter tes bots depuis n'importe où. Le premier passage : « Créer un compte ».</div>
+  <input type="email" id="lEmail" placeholder="E-mail" autocomplete="username" style="padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0f1229;color:var(--text)">
+  <input type="password" id="lPass" placeholder="Mot de passe (8 caractères au moins)" autocomplete="current-password" style="padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0f1229;color:var(--text)">
+  <div class="err" id="lErr"></div>
+  <div class="row"><button class="btn primary" id="lIn" style="flex:1">Se connecter</button><button class="btn" id="lUp" style="flex:1">Créer un compte</button></div>
+</div></div>
+
+<!-- ======================= TOUR DE CONTRÔLE ======================= -->
+<section id="p-dash" class="page">
+ <div class="dash">
+  <div class="stack">
+   <div class="card stack" style="gap:10px">
+    <div class="banner" id="banner"><div class="in"><div class="head" id="head"></div><div class="who"><b id="cName">—</b><span id="cSub"></span></div><span class="pill" id="cState">—</span></div></div>
+    <div class="xp" id="xpTrack" title=""><i id="xpFill"></i></div>
+    <div class="tiny muted" id="xpText"></div>
+    <div class="tiles">
+      <div class="tile"><small>Vie</small><b id="tLife">–</b><i id="tLife2"></i><div class="meter"><i id="mLife" style="background:#e0553d"></i></div></div>
+      <div class="tile"><small>PA · PM</small><b id="tApMp">–</b><i id="tApMp2"></i></div>
+      <div class="tile" id="podsTile"><small>Pods</small><b id="tPods">–</b><i id="tPods2"></i><div class="meter"><i id="mPods" style="background:var(--gold)"></i><em id="mBank"></em></div></div>
+      <div class="tile"><small>Kamas</small><b id="tKamas">–</b><i id="tKamas2"></i></div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="start" style="flex:1" data-ic="play">Démarrer</button>
+      <button class="btn danger" id="stop" style="flex:1" title="S'arrête tout de suite, même en plein combat" data-ic="stop">Arrêter</button>
+      <button class="btn" id="afterFight" title="Finit le combat en cours, puis s'arrête" data-ic="sword">Après ce combat</button>
+      <button class="btn" id="afterDungeon" title="Finit le donjon (jusqu'au boss), sort, puis s'arrête" data-ic="exit">Après ce donjon</button>
+    </div>
+    <div class="row">
+      <button class="btn small" id="bankNow" title="Dépose les ressources dès que le personnage est hors combat" data-ic="bag">Banque maintenant</button>
+      <button class="toggle" id="autoGearBtn" title="Met le meilleur équipement sagesse / prospection du sac avant le combat" data-ic="shield">Stuff sagesse</button>
+    </div>
+    <div class="modes" id="modes"></div>
+    <div class="panel" id="activity">
+      <!-- leader -->
+      <div id="leaderPart" class="stack" style="gap:8px">
+        <div id="farmNote" class="note"></div>
+        <div id="harvestPart" class="stack" style="gap:8px">
+          <div class="h2" style="margin:0">Métiers</div>
+          <div class="row" id="jobs"></div>
+          <div class="pick"><input type="search" id="resSearch" placeholder="Ajouter une ressource à farmer (nom ou métier)…" autocomplete="off"><div class="dd hidden" id="resDd"></div></div>
+          <div class="row" id="resChips"></div>
+          <div class="between"><div id="harvestStatus" class="small"></div><a class="btn small" id="harvestMapBtn" target="_blank" rel="noopener" data-ic="map">Carte des ressources</a></div>
+          <div id="harvestNote" class="note" style="white-space:pre-line"></div>
+        </div>
+        <div id="keyRow" class="keyrow">
+          <div class="icon" id="keyIcon"></div>
+          <div><div class="small" id="keyName"></div><div class="meter"><i id="keyBar" style="background:var(--accent)"></i></div></div>
+          <b id="keyCount"></b>
+        </div>
+        <div id="wantedRow" class="between"><span class="small muted">Clés voulues avant le donjon</span><div class="step"><button data-d="-1">−</button><input type="number" id="dWanted" min="0" max="10000"><button data-d="1">+</button></div></div>
+        <div class="pick" id="dungeonPick"><input type="search" id="dSearch" placeholder="Chercher un donjon (nom ou niveau)" autocomplete="off"><div class="dd hidden" id="dDd"></div></div>
+        <div class="row" id="route"></div>
+        <div class="row" id="routeThenRow"><span class="small muted">Ensuite :</span><div class="seg" id="routeThen"></div></div>
+        <div id="tourmentRow" class="stack" style="gap:4px"><span class="small muted" title="Monstres plus durs, mise en kamas à chaque entrée, butin en plus. Normal = donjon classique.">Tourment</span><div class="seg" id="tourment"></div></div>
+        <div id="pushRow" class="between"><span class="small muted" title="Au Tourment 5 seulement : chaque niveau rend les monstres encore plus forts">Poussée (Tourment 5)</span><input type="number" id="tPush" min="0" max="100"></div>
+      </div>
+      <!-- companion -->
+      <div id="companionPart" class="stack" style="gap:8px">
+        <div id="follow" class="note"></div>
+        <div class="seg" id="role"><button data-v="fighter">Combattant</button><button data-v="mule">Mule</button></div>
+        <div class="between"><span class="small muted">Nouvelle Main automatique au niveau (0 = jamais)</span><input type="number" id="handLevel" min="0" max="200"></div>
+        <div id="ascension" class="note"></div>
+      </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stack">
+   <div class="now" id="now"><b id="doing">—</b><span id="why"></span></div>
+   <div class="card">
+     <div class="between" style="margin-bottom:6px"><div><b id="mapTitle">—</b><div class="tiny muted" id="mapSub"></div></div><span class="pill" id="mapState">—</span></div>
+     <canvas id="map" height="300"></canvas>
+     <div class="legend" style="margin-top:6px"><span><i style="background:var(--accent)"></i>Personnage</span><span><i style="background:var(--info)"></i>Allié</span><span><i style="background:var(--bad)"></i>Monstre ou groupe</span><span><i style="background:#6b6224;border-radius:2px"></i>Chemin</span></div>
+   </div>
+   <div class="card" id="planCard"><h2>Plan du tour</h2><div class="plan" id="plan"></div></div>
+   <div class="card" id="fightersCard"><h2 id="fightersTitle">Sur la carte</h2><div id="fighters"></div></div>
+  </div>
+
+  <div class="card stack side" style="gap:10px">
+   <div class="tabs" id="sideTabs"><button data-s="journal" class="on">Journal</button><button data-s="facts">Infos</button><button data-s="drops">Drops</button></div>
+   <div id="alerts" class="stack" style="gap:6px"></div>
+   <div id="s-journal" class="stack" style="gap:8px">
+     <div class="tabs" id="dLogKinds"></div>
+     <div class="log" id="dLog"></div>
+   </div>
+   <div id="s-facts" class="facts hidden"></div>
+   <div id="s-drops" class="hidden"><div class="note" style="margin-bottom:8px">Butin de la session (les 8 derniers objets).</div><div class="drops" id="drops"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= RÉGLAGES ======================= -->
+<section id="p-settings" class="page hidden">
+ <div class="grid g2">
+  <div class="card"><h2>Activité</h2>
+    <div class="setting"><div class="t"><b>Mode</b><span id="sModeNote"></span></div><select id="sMode" style="width:220px"></select></div>
+    <div class="setting"><div class="t"><b>Donjon</b><span>Tape une partie du nom ou le niveau, puis choisis dans la liste.</span></div><div class="pick" style="width:min(320px,100%)"><input type="search" id="sDungeon" autocomplete="off"><div class="dd hidden" id="sDd"></div></div></div>
+    <div class="setting"><div class="t"><b>Clé à récolter</b><span>Celle du donjon choisi.</span></div><b id="sKey">—</b></div>
+    <div class="setting"><div class="t"><b>Clés voulues</b><span>Nombre de clés à avoir avant de lancer le donjon.</span></div><input type="number" data-n="keysWanted" min="0" max="10000"></div>
+    <div class="setting" id="sHandRow"><div class="t"><b>Nouvelle Main automatique au niveau</b><span>Compagnon : hors combat, il fait sa Nouvelle Main avec les mêmes choix que la dernière fois. 0 = jamais.</span></div><input type="number" data-n="newHandLevel" min="0" max="200"></div>
+  </div>
+  <div class="card"><h2>Comportement</h2>
+    <div class="setting"><div class="t"><b>Démarrage automatique</b><span>Le bot démarre dès que ce personnage entre en jeu.</span></div><div class="switch" data-b="autoStart"></div></div>
+    <div class="setting" id="sPartnerRow"><div class="t"><b>Compagnon</b><span>Le personnage de ce compte qui combat avec lui. S'il manque (après une déconnexion par exemple), le bot le remet tout seul ; si un autre est là, il le remplace.</span><span id="sPartnerNote"></span></div><select id="sPartner" style="width:220px"></select></div>
+    <div class="setting" id="sFollowRow"><div class="t"><b>Suivre</b><span>Un autre compte connecté sur ce PC : ce personnage entre dans son groupe, le suit et rejoint ses combats, ses donjons (avec ses propres clés) et ses Songes. Son mode est suspendu pendant ce temps. Pas en Tourment.</span><span id="sFollowNote"></span></div><select id="sFollow" style="width:220px"></select></div>
+    <div class="setting"><div class="t"><b>Mule</b><span>Passe ses tours en combat et ne chasse jamais. Pour qu'elle accompagne un autre compte, choisis aussi « Suivre ».</span></div><div class="switch" data-b="mule"></div></div>
+    <div class="setting"><div class="t"><b>Stuff sagesse / prospection</b><span>Met le meilleur équipement du sac avant le combat. Coupé, l'ancien stuff revient.</span></div><div class="switch" data-b="autoGear"></div></div>
+    <div class="setting"><div class="t"><b>Délai humain en combat</b><span>Une pause avant chaque action, un peu différente à chaque fois, comme un joueur.</span></div><div class="switch" data-b="humanPace"></div></div>
+    <div class="setting"><div class="t"><b>Délai moyen (ms)</b><span>Autour de cette durée entre deux actions. 600 par défaut.</span></div><input type="number" data-n="paceMs" min="0" max="3000" step="100"></div>
+    <div class="setting"><div class="t"><b>Challenges</b><span>Respecte les challenges faciles (Statue, Premier, Dernier, Élitiste…). Gagner passe toujours avant.</span></div><div class="switch" data-b="challenges"></div></div>
+  </div>
+  <div class="card"><h2>Banque</h2>
+    <div class="note" style="margin-bottom:6px">Dépose les ressources et les consommables entre deux combats. Les clés, les Dofus et les objets de la barre de raccourcis restent dans le sac.</div>
+    <div class="setting"><div class="t"><b>Déposer quand le sac est rempli à (%)</b><span>0 = jamais.</span></div><input type="number" data-n="bankPods" min="0" max="100" step="5"></div>
+    <div class="setting"><div class="t"><b>Déposer aussi les équipements</b><span>Ceux qui ne sont pas portés (le stuff sagesse choisi et l'ancien stuff restent).</span></div><div class="switch" data-b="bankGear"></div></div>
+    <div class="setting"><div class="t"><b>Déposer tout de suite</b><span>Dès que le personnage est hors combat, même si le bot est arrêté.</span></div><button class="btn small" id="sBankNow">Déposer</button></div>
+  </div>
+  <div class="card"><h2>Arrêts automatiques</h2>
+    <div class="note" style="margin-bottom:6px">0 = jamais. Le bot finit son combat avant de s'arrêter.</div>
+    <div class="setting"><div class="t"><b>Après un nombre de combats</b></div><input type="number" data-n="stopFights" min="0" max="100000" step="10"></div>
+    <div class="setting"><div class="t"><b>Après une durée (minutes)</b></div><input type="number" data-n="stopMinutes" min="0" max="10000" step="30"></div>
+    <div class="setting"><div class="t"><b>Après des défaites de suite</b></div><input type="number" data-n="stopLosses" min="0" max="100"></div>
+    <div class="setting"><div class="t"><b>Quand le sac est rempli à (%)</b></div><input type="number" data-n="stopPods" min="0" max="100" step="5"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= COMBAT ======================= -->
+<section id="p-combat" class="page hidden">
+ <div class="grid g2">
+  <div class="card"><h2>Sorts de l'IA</h2><div class="note">Coupe un sort pour que l'IA ne le lance plus. Max par tour : 0 garde la limite du jeu. Le coût en PA est appris en combat, tu peux le corriger.</div><div id="spells"></div></div>
+  <div class="card"><h2>Groupes perdus <span class="r"><button class="btn small hidden" id="forget">Oublier les défaites</button></span></h2><div class="note" id="groupNote"></div><div class="list" id="groups"></div></div>
+ </div>
+</section>
+
+<!-- ======================= INVENTAIRE ======================= -->
+<section id="p-bag" class="page hidden">
+ <div class="stack">
+  <div class="card figs"><div class="fig"><small>Piles</small><b id="bPiles">–</b></div><div class="fig"><small>Objets</small><b id="bObjects">–</b></div><div class="fig"><small>Poids du sac</small><b id="bPods">–</b></div><div class="fig"><small>Kamas</small><b id="bKamas" style="color:var(--warn)">–</b></div></div>
+  <div class="row"><div class="seg" id="bFilter"></div><input type="search" id="bSearch" placeholder="Chercher un objet ou un type" style="flex:1;min-width:180px"><select id="bSort" style="width:auto"><option value="weight">Plus lourds</option><option value="qty">Plus nombreux</option><option value="name">Nom</option><option value="level">Niveau</option></select></div>
+  <div class="card list" id="bag"></div>
+ </div>
+</section>
+
+<!-- ======================= ÉQUIPEMENT ======================= -->
+<section id="p-gear" class="page hidden">
+ <div class="stack">
+  <div class="card figs"><div class="fig"><small>Sagesse totale</small><b id="gWis">–</b></div><div class="fig"><small>Prospection totale</small><b id="gPP">–</b></div><div class="fig"><small>Sasa + PP porté</small><b id="gWorn">–</b></div><div class="fig"><small>Meilleur possible</small><b id="gBest" style="color:var(--accent)">–</b></div></div>
+  <div class="card setting"><div class="t"><b>Équiper le meilleur stuff sagesse / prospection</b><span>Le changement se fait pendant la préparation du prochain combat. Coupé, l'ancien stuff revient.</span></div><div class="switch" data-b="autoGear"></div></div>
+  <div class="card" id="gear"></div>
+ </div>
+</section>
+
+<!-- ======================= STATISTIQUES ======================= -->
+<section id="p-stats" class="page hidden">
+ <div class="stack">
+  <div class="row"><div class="seg" id="stPeriod"></div></div>
+  <div id="stNone" class="card empty hidden"><h3>Aucun combat sur cette période</h3>Les combats du bot sont comptés ici dès qu'ils se terminent, et gardés 30 jours.</div>
+  <div id="stBody" class="stack">
+   <div class="card figs" id="stFigs"></div>
+   <div class="card"><h2>Évolution <span class="r"><span class="seg" id="stMetric"></span></span></h2><div class="chart" id="chart"></div><div class="chart-labels" id="chartLabels"></div></div>
+   <div class="grid g2"><div class="card"><h2>Butin</h2><div class="list" id="stDrops"></div></div><div class="card"><h2>Derniers combats</h2><div class="list" id="stLast"></div></div></div>
+  </div>
+  <div class="card"><h2>Combats que le bot perd (tous les personnages) <span class="r"><span class="seg" id="wkPeriod"></span></span></h2><div class="muted small" id="wkSum"></div><div class="list" id="wkList" style="max-height:520px"></div></div>
+ </div>
+</section>
+
+<!-- ======================= DOFUS ======================= -->
+<section id="p-dofus" class="page hidden">
+ <div class="stack">
+  <div class="card figs"><div class="fig"><small>Dofus droppés</small><b id="dfTotal" style="color:var(--accent)">–</b></div><div class="fig"><small>Aujourd'hui</small><b id="dfToday">–</b></div><div class="fig"><small>Sortes différentes</small><b id="dfKinds">–</b></div><div class="fig"><small>Dernier</small><b id="dfLast" style="font-size:16px">–</b></div></div>
+  <div class="grid g2">
+   <div class="card"><h2>Collection</h2><div class="seg" id="dfFilter" style="margin-bottom:10px"></div><div class="dtiles" id="dfTiles"></div></div>
+   <div class="card"><h2>Derniers drops</h2><div class="list" id="dfDrops"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= SITE EN LIGNE ======================= -->
+<section id="p-cloud" class="page hidden">
+ <div class="grid g2">
+  <div class="card" id="cloudLocal"><h2>Lier ce PC au site</h2>
+    <div class="note">Entre l'e-mail et le mot de passe de ton compte du site A2B (<b>a2b-online.vercel.app</b>) : ce PC s'y relie tout seul. Le bot envoie alors ses personnages au site et y prend tes ordres ; rien n'est ouvert sur ce PC.</div>
+    <div class="setting"><div class="t"><b>État</b><span id="clState">–</span></div></div>
+    <div class="row"><input type="email" id="clEmail" placeholder="E-mail du site" style="flex:1"><input type="password" id="clPass" placeholder="Mot de passe" style="flex:1"></div>
+    <div class="row"><button class="btn primary" id="clLogin">Se connecter et relier ce PC</button></div>
+    <div class="note">Ou, avec un code de liaison donné par le site (« Ajouter un PC ») :</div>
+    <textarea class="code" id="clCode" placeholder="Code de liaison"></textarea>
+    <div class="err" id="clErr"></div>
+    <div class="row"><button class="btn primary" id="clLink">Lier</button><button class="btn danger" id="clUnlink">Délier ce PC</button></div>
+  </div>
+  <div class="card" id="cloudSite"><h2>Mes PC <span class="r"><button class="btn small" id="csOut">Se déconnecter</button></span></h2>
+    <div class="note" id="csWho"></div>
+    <div class="list" id="csAgents"></div>
+    <div class="row" style="margin-top:10px"><input type="text" id="csName" placeholder="Nom du PC (ex. PC salon)" style="flex:1"><button class="btn primary" id="csAdd">Ajouter un PC</button></div>
+    <div id="csCodeBox" class="stack hidden" style="gap:8px;margin-top:10px">
+      <div class="note">Code de liaison (montré une seule fois). Sur le PC : ouvre <b>http://localhost:5050</b>, onglet « Site en ligne », colle le code, puis « Lier ».</div>
+      <textarea class="code" id="csCode" readonly></textarea>
+      <button class="btn small" id="csCopy">Copier le code</button>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= JOURNAL ======================= -->
+<section id="p-journal" class="page hidden">
+ <div class="stack">
+  <div class="row"><div class="tabs" id="jKinds"></div><input type="search" id="jSearch" placeholder="Chercher" style="flex:1;min-width:160px"><button class="toggle" id="jRaw" title="Toutes les lignes, telles que le bot les écrit">Détails</button><button class="toggle on" id="jFollow">Suivre</button></div>
+  <div class="card"><div class="log full" id="jLog"></div></div>
+ </div>
+</section>
+</main>
+<div id="toasts"></div>
+
+<script src="config.js"></script>
+<script>
+/* ---------------- the bot's lines in French (same rules as the app, LogText.cs) ---------------- */
+const RULES=[
+[/^DOFUS dropped: (.+) x(\d+)$/,"Dofus droppé : $1 (x$2)","dofus"],
+[/^FARM group .*: won \(/,"Combat gagné","win"],
+[/^FARM group .*: lost \(/,"Combat perdu","bad"],
+[/^the character died$/,"Le personnage est mort","bad"],
+[/^fight begins/,"Début du combat","fight"],
+[/^plan: win this turn in (\d+) casts?$/,"Victoire prévue ce tour en $1 sort(s)","fight"],
+[/^plan: (\d+) casts, (\d+) of (\d+) monsters left$/,"$1 sort(s) prévus, il restera $2 monstre(s) sur $3","fight"],
+[/^casting (.+)$/,"Lance $1","fight"],
+[/^mule: passing the turn$/,"La mule passe son tour","fight"],
+[/^SQUAD inviting (.+) to the party$/,"Invite $1 dans le groupe","move"],
+[/^SQUAD a follower is far/,"Un suiveur est loin : téléporte le groupe ici","move"],
+[/^SQUAD not waiting any longer: (.+)$/,"N'attend plus : $1","bad"],
+[/^SQUAD starting without (.+)$/,"Commence le combat sans $1","bad"],
+[/^SQUAD stop: (.+)$/,"Entrée avec le groupe impossible : $1","bad"],
+[/^SQUAD the party refuses/,"Le groupe refuse ce personnage","bad"],
+[/^SQUAD the dungeon (.+) did not take/,"Le donjon $1 ne l'a pas laissé entrer","bad"],
+[/^SQUAD fight \d+ not joined/,"Combat du chef pas rejoint","bad"],
+[/^SQUAD ([A-ZÀ].+)$/,"$1","move"],
+[/^nothing can be cast from cell/,"Aucun sort possible depuis cette case","fight"],
+[/^attacking monster group \S+ \(try 1\)$/,"Attaque un groupe","move"],
+[/^attacking monster group \S+ \(try (\d+)\)$/,"Attaque un groupe (essai $1)","move"],
+[/^monster group \S+ is out of reach$/,"Groupe inaccessible","move"],
+[/^no fight started$/,"Le combat n'a pas commencé","bad"],
+[/^changing map: (.+) to (.+)$/,"Va vers $2","move"],
+[/^map .* did not open from here/,"Passage fermé, chemin mis de côté","bad"],
+[/^no way to the/,"Pas de chemin vers ce bord, mis de côté","bad"],
+[/^nowhere else to go in this zone/,"Zone vide : attend le retour des monstres","move"],
+[/^TRAVEL (.+) drops in (.+): going there$/,"$1 tombe dans : $2. Le bot s'y rend","move"],
+[/^TRAVEL arrived where/,"Arrivé dans la zone de la clé : farm","win"],
+[/^TRAVEL zaap to map \S+ \((.+)\), then (\d+) map/,"Zaap vers $1, puis $2 map(s) à pied","move"],
+[/^TRAVEL to the entrance of (.+) \(dungeon \d+\), then (\d+) map/,"Téléporté à l'entrée de $1, puis $2 map(s) à pied","move"],
+[/^TRAVEL the entrance of (.+) did not open/,"Entrée de $1 refusée : autre chemin","bad"],
+[/^TRAVEL far from the zone/,"Zone lointaine : passe par le zaap du havre-sac","move"],
+[/^TRAVEL .*: walking instead$/,"Zaap impossible : continue à pied","bad"],
+[/^TRAVEL no way found to (.+) from map/,"Aucun chemin vers $1 : rapproche le personnage à la main","bad"],
+[/^the server refuses every walk/,"Le serveur refuse les déplacements : courte attente","bad"],
+[/^KEYS (.+): (\d+) \(([+-]\d+)\)/,"$1 : $2 ($3)","key"],
+[/^(?:AUTO|DUNGEON) (\d+) keys held: starting the dungeon loop \((.+)\)$/,"$1 clé(s) : lance la boucle $2","key"],
+[/^entering the dungeon again \(run (\d+), keys held (\d+)\)$/,"Entre dans le donjon (passage $1, $2 clé(s))","key"],
+[/^dungeon complete$/,"Donjon terminé","win"],
+[/^AUTO no key left/,"Plus de clé : retour au farm","key"],
+[/^no exit door found/,"Sortie du donjon inconnue : sors une fois à la main, le bot la retiendra","bad"],
+[/^the exit door did not take/,"La sortie du donjon n'a pas marché","bad"],
+[/^gear: (\d+) piece\(s\) put on, wisdom \+ prospecting from gear (\S+) -> (\S+)$/,"$1 pièce(s) équipée(s), sagesse + prospection : $2 → $3","gear"],
+[/^gear: the former gear is back on$/,"Ancien équipement remis","gear"],
+[/^gear: (.+) put on$/,"Équipe $1","gear"],
+[/^gear: (.+) taken off$/,"Retire $1","gear"],
+[/^gear: (.+) refused/,"$1 : refusé par le jeu","gear"],
+[/^gear: (?:auto-equip stopped|no answer|data)/,"Auto-équipement arrêté jusqu'à la prochaine connexion","bad"],
+[/^BOT auto-equip wisdom\/prospecting on/,"Auto-équipement activé, dès le prochain combat","gear"],
+[/^BOT auto-equip wisdom\/prospecting off/,"Auto-équipement coupé, l'ancien stuff revient au prochain combat","gear"],
+[/^BANK opening the bank/,"Ouvre la banque","key"],
+[/^BANK (\d+) pile\(s\) put in the bank, bag (\d+) -> (\d+)\/(\d+)$/,"$1 pile(s) déposée(s) en banque, sac : $2 → $3 / $4 pods","key"],
+[/^BANK the bag is still (\d+) % full/,"Sac encore rempli à $1 %","bad"],
+[/^BANK the bank did not/,"La banque n'a pas répondu, nouvel essai dans 5 minutes","bad"],
+[/^BANK nothing to put/,"Rien à déposer en banque","key"],
+[/^monsters showed up here/,"Des monstres arrivent : reste sur la map","move"],
+[/^stopped by itself: (.+)$/,"Arrêt automatique : $1","key"],
+[/^started by itself/,"Démarrage automatique","win"],
+[/^defeats forgotten/,"Défaites oubliées","key"],
+[/^COMPANION bringing (.+) \(\d+\) back, try \d+$/,"Remet $1 en compagnon","move"],
+[/^COMPANION (.+) is back$/,"$1 est de retour comme compagnon","win"],
+[/^COMPANION (.+) not back yet: (.+)$/,"$1 n'est pas encore là : $2","move"],
+[/^COMPANION (.+) not back, playing alone for now: (.+)$/,"$1 n'est pas revenu ($2) : continue sans lui, nouvel essai dans 3 minutes","bad"],
+[/^COMPANION sent away by the player/,"Compagnon renvoyé par toi : le bot ne le remet pas","move"],
+[/^companion mode on$/,"Mode compagnon activé","move"],
+[/^companion mode off$/,"Mode compagnon coupé","move"],
+[/^error while handling (.+)$/,"Erreur : $1","bad"]];
+function readLine(line){
+  const time=line.length>9?line.slice(0,8):'',text=line.length>9?line.slice(9):line;
+  for(const [re,plain,kind] of RULES){const m=text.match(re);if(m)return {time,raw:text,plain:plain.replace(/\$(\d)/g,(_,i)=>m[+i]??''),kind}}
+  return {time,raw:text,plain:'',kind:''};
+}
+
+/* ---------------- the app's own icons (Ui.cs) ---------------- */
+const IC={play:"M8 5l11 7-11 7V5z",stop:"M7 7h10v10H7V7z",sword:"M20 4l-9.5 9.5M20 4h-4l-8 8 4 4 8-8V4zM6 12l6 6M4 20l4-4",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  bag:"M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 016 0v2",shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z",exit:"M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10"};
+const svg=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+/* ---------------- helpers ---------------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plainText=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const matches=(label,typed)=>{const p=plainText(label);return plainText(typed).split(/[\s'’]+/).filter(Boolean).every(w=>p.includes(w))};
+const fr=new Intl.NumberFormat('fr-FR');
+const num=v=>fr.format(Math.round(v||0));
+const short=v=>{const a=Math.abs(v||0);return a>=1e9?(v/1e9).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Md':a>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M':a>=1e4?(v/1e3).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k':num(v)};
+const dur=s=>s>=3600?`${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')}`:s>=60?`${Math.floor(s/60)} min`:`${s} s`;
+const perHour=(t,gain)=>t.active<300?'–':short(gain*3600/t.active);
+const icon=(id,cls='',count='')=>`<div class="icon ${cls}">${id>0?`<img loading="lazy" src="/icon/${id}" alt="" onerror="this.remove()">`:''}${count?`<em>${esc(count)}</em>`:''}</div>`;
+function html(el,text){if(el&&el._h!==text){el._h=text;el.innerHTML=text}}
+function txt(el,text){if(el&&el.textContent!==String(text))el.textContent=text}
+const show=(el,on)=>el.classList.toggle('hidden',!on);
+const editing=el=>document.activeElement===el;
+const localApi=(path,bot)=>fetch(path+(bot?(path.includes('?')?'&':'?')+'bot='+encodeURIComponent(bot):''),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+
+/* ---------------- online mode: the page served by the web site reads the server (Supabase) the relay pushes to ---------------- */
+const CFG=window.A2B_CLOUD||null,CLOUD=!!(CFG&&CFG.url&&CFG.anonKey);
+const FREE_PAGES=['dofus','cloud'];
+const Cloud={
+  sess:JSON.parse(localStorage.getItem('a2b.sess')||'null'),agents:[],rows:[],email:localStorage.getItem('a2b.email')||'',
+  async auth(kind,email,password){
+    const r=await fetch(CFG.url+'/auth/v1/'+(kind==='signup'?'signup':'token?grant_type=password'),{method:'POST',headers:{apikey:CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Refusé');
+    localStorage.setItem('a2b.email',this.email=email);
+    if(!j.access_token)return 'confirm';
+    this.save(j);return 'ok';
+  },
+  save(j){this.sess={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()/1000+(j.expires_in||3600)};localStorage.setItem('a2b.sess',JSON.stringify(this.sess))},
+  out(){this.sess=null;localStorage.removeItem('a2b.sess');location.reload()},
+  async fresh(){
+    if(!this.sess||this.sess.expires_at-120>Date.now()/1000)return;
+    const r=await fetch(CFG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:this.sess.refresh_token})});
+    if(r.ok)this.save(await r.json());else this.out();
+  },
+  async rest(path,opt={}){
+    await this.fresh();
+    const r=await fetch(CFG.url+'/rest/v1/'+path,{...opt,cache:'no-store',headers:{apikey:CFG.anonKey,Authorization:'Bearer '+this.sess?.access_token,'Content-Type':'application/json',...(opt.headers||{})}});
+    if(r.status===401){this.out();throw new Error('401')}
+    if(!r.ok)throw new Error(await r.text());
+    const t=await r.text();return t?JSON.parse(t):null;
+  },
+  async refresh(){[this.agents,this.rows]=await Promise.all([this.rest('a2b_agents?select=id,name,seen_at,created_at&order=created_at'),this.rest('a2b_bots?select=agent,bot_id,data,map,log,extra,updated_at')])},
+  online:a=>a&&a.seen_at&&Date.now()-new Date(a.seen_at)<15000,
+  row(bot){return this.rows.find(r=>r.bot_id===bot)},
+  async get(path,bot){
+    const [p,q]=path.split('?'),qs=new URLSearchParams(q||''),r=this.row(bot);
+    switch(p){
+      case '/api/bots':return this.rows.filter(r=>this.online(this.agents.find(a=>a.id===r.agent))).map(r=>r.data);
+      case '/api/catalog':{const a=await this.rest('a2b_agents?select=catalog&catalog=not.is.null&limit=1');return a?.[0]?.catalog||{keys:[],dungeons:[],resources:[]}}
+      case '/api/dofus':{const a=await this.rest('a2b_agents?select=dofus&dofus=not.is.null&order=seen_at.desc&limit=1');return a?.[0]?.dofus||{total:0,today:0,items:[],last:[]}}
+      case '/api/map':return r?.map||null;
+      case '/api/log':{const l=r?.log||{last:0,lines:[]},since=+qs.get('since')||0;if(since>l.last)return {last:l.last,lines:l.lines};return {last:l.last,lines:l.lines.slice(l.lines.length-Math.min(l.lines.length,l.last-since))}}
+      case '/api/spells':return r?.extra?.spells||[];
+      case '/api/groups':return r?.extra?.groups||[];
+      case '/api/bag':return r?.extra?.bag||[];
+      case '/api/gear':return r?.extra?.gear||null;
+      case '/api/stats':return r?.extra?.stats?.[qs.get('period')||'session']||null;
+    }
+    return null;
+  },
+  async command(path,bot,body){
+    const targets=path==='/api/all'?this.agents.filter(a=>this.online(a)).map(a=>a.id):[this.row(bot)?.agent];
+    if(!targets.filter(Boolean).length)throw new Error('no agent');
+    for(const a of targets.filter(Boolean))await this.rest('a2b_commands',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({agent:a,bot_id:path==='/api/all'?null:bot,path,body})});
+  },
+  code(key){return btoa(JSON.stringify({url:CFG.url,anonKey:CFG.anonKey,key}))},
+};
+const api=(path,bot)=>CLOUD?Cloud.get(path,bot):localApi(path,bot);
+/** An order: on the relay's page directly, or through the server for the relay to take (one or two seconds later). */
+async function send(path,bot,body){
+  if(CLOUD)return Cloud.command(path,bot,body);
+  const r=await fetch(path+(bot?'?bot='+encodeURIComponent(bot):''),{method:'POST',body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);
+}
+
+const BREEDS=["","Féca","Osamodas","Enutrof","Sram","Xélor","Ecaflip","Eniripsa","Iop","Crâ","Sadida","Sacrieur","Pandawa","Roublard","Zobal","Steamer","Eliotrope","Huppermage","Ouginak","Classe 19","Forgelance"];
+const MODES=[["farm","Farm",IC.sword,"Reste autour de la map actuelle et enchaîne les combats."],["dungeon","Donjon","M4 21V9l3-2v3h3V7l2-2 2 2v3h3V7l3 2v12M10 21v-4a2 2 0 014 0v4","Fait le donjon choisi en boucle tant qu'il a des clés (ou le Trousseau)."],["auto","Auto","M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15M20 4v5h-5M4 20v-5h5","Farme les clés du donjon, puis le fait en boucle."],["route","Parcours",IC.map,"Fait une liste de donjons dans l'ordre, une fois chacun."],["table","La Table","M8 4h8v5a4 4 0 01-8 0V4zM8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3M12 13v4M8 20h8","Fait les donjons de la Table d'Ascension au palier demandé."],["harvest","Récolte","M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7","Récolte les ressources des métiers choisis."]];
+const JOBS=[[28,"Paysan"],[36,"Pêcheur"],[2,"Bûcheron"],[24,"Mineur"],[26,"Alchimiste"]];
+const ROUTE_THEN=[["stop","S'arrêter"],["loop","Recommencer"],["farm","Farm"],["auto","Auto"]];
+const TIERS=[[0,"Normal"],[1,"T1"],[2,"T2"],[3,"T3"],[4,"T4"],[5,"T5"]];
+const LOG_KINDS=[["all","Tout"],["fight","Combats"],["key","Clés"],["dofus","Dofus"],["bad","Problèmes"]];
+const J_KINDS=[["all","Tout"],["bad","Problèmes"],["fight","Combats"],["key","Clés"],["gear","Équipement"],["dofus","Dofus"]];
+const SLOT_NAMES={0:"Amulette",1:"Arme",2:"Anneau",4:"Anneau",3:"Ceinture",5:"Bottes",6:"Coiffe",7:"Cape",8:"Familier",15:"Bouclier"};
+
+const S={bots:[],cur:localStorage.getItem('a2b.bot'),page:localStorage.getItem('a2b.page')||'dash',catalog:{keys:[],dungeons:[],resources:[]},
+  side:'journal',kind:'all',jKind:'all',raw:false,follow:true,logs:{},period:'session',metric:'fights',bFilter:'all',dfFamily:'dropped',online:true,
+  map:null,stats:null,dofus:null,bag:[],lastSlow:0,dofusAt:0};
+const bot=()=>S.bots.find(b=>b.id===S.cur);
+const set=()=>bot()?.settings||{};
+
+async function post(body,id=S.cur){
+  try{await send('/api/settings',id,body)}
+  catch(e){toast('Réglage non envoyé',CLOUD?'Le site n\'a pas pris l\'ordre.':'Le relais n\'a pas répondu.','bad')}
+  await tick();
+}
+
+/* ---------------- toasts ---------------- */
+function toast(title,text,tone='warn',stays=false,ic=0){
+  const t=document.createElement('div');t.className='toast';
+  t.style.borderLeftColor=`var(--${tone==='dofus'?'accent':tone})`;
+  t.innerHTML=(ic?icon(ic):'<span></span>')+`<div><b>${esc(title)}</b><span>${esc(text)}</span></div><button title="Fermer">✕</button>`;
+  t.querySelector('button').onclick=()=>t.remove();
+  $('toasts').appendChild(t);while($('toasts').children.length>5)$('toasts').firstChild.remove();
+  if(!stays)setTimeout(()=>t.remove(),10000);
+}
+function compare(before,now){
+  for(const old of before){
+    const b=now.find(x=>x.id===old.id);
+    if(!b){if(!old.companion&&now.every(x=>x.name!==old.name))toast(old.name+' est déconnecté','La connexion au jeu est fermée.','bad',true);continue}
+    if(b.stopReason&&!old.stopReason)toast(b.name+' s\'est arrêté','Raison : '+b.stopReason+'.','warn',true);
+  }
+}
+
+/* ---------------- dropdown search (dungeons, resources) ---------------- */
+function picker(input,dd,items,onPick){
+  // items(): [{label, sub, value}]
+  let list=[],sel=-1;
+  // Those whose name has a word starting with what is typed come first (« blé » before « Bois d'Érable »).
+  const rank=(label,q)=>{const p=plainText(label),w=plainText(q).split(/[\s'’]+/)[0]||'';return p.startsWith(w)?0:new RegExp('(^|[\\s\'’-])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(p)?1:2};
+  const draw=()=>{const q=input.value.trim();list=items().filter(i=>!q||matches(i.label+' '+(i.sub||''),q));if(q)list=list.map((i,n)=>[rank(i.label,q),n,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);list=list.slice(0,80);sel=-1;
+    dd.innerHTML=list.length?list.map((i,n)=>`<div data-n="${n}"><span>${esc(i.label)}</span><small>${esc(i.sub||'')}</small></div>`).join(''):'<div class="muted">Rien ne correspond.</div>';show(dd,true)};
+  input.addEventListener('focus',()=>{input.select();draw()});
+  input.addEventListener('input',draw);
+  input.addEventListener('blur',()=>setTimeout(()=>{show(dd,false);input.dispatchEvent(new Event('restore'))},180));
+  input.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(list.length-1,sel+(e.key==='ArrowDown'?1:-1)));[...dd.children].forEach((c,n)=>c.classList.toggle('sel',n===sel));dd.children[sel]?.scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){const i=list[sel>=0?sel:0];if(i){onPick(i.value);input.blur()}}
+    else if(e.key==='Escape')input.blur();
+  });
+  dd.addEventListener('pointerdown',e=>{const r=e.target.closest('[data-n]');if(r){e.preventDefault();onPick(list[+r.dataset.n].value);input.blur()}});
+}
+const dungeonItems=()=>S.catalog.dungeons.slice().sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name,'fr')).map(d=>({label:d.name,sub:'niv. '+d.level,value:d.id}));
+const dungeonLabel=id=>{const d=S.catalog.dungeons.find(x=>x.id===id);return d?`${d.name} (niv. ${d.level})`:(id?'Donjon '+id:'')};
+const chosenItems=s=>s.harvestItems?.length?s.harvestItems:(s.harvestItem?[s.harvestItem]:[]);
+
+/* ---------------- static wiring ---------------- */
+function segs(el,pairs,onPick){el.innerHTML=pairs.map(([v,l])=>`<button data-v="${v}">${esc(l)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)onPick(b.dataset.v)}}
+const segOn=(el,v)=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+function wire(){
+  document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',svg(IC[e.dataset.ic])));
+  $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};
+  $('chars').onclick=e=>{const c=e.target.closest('.char');if(c){S.cur=c.dataset.id;localStorage.setItem('a2b.bot',S.cur);S.map=null;tick()}};
+  $('allStart').onclick=()=>all(false);
+  $('allStop').onclick=()=>all(true);
+  // dashboard
+  $('modes').innerHTML=MODES.map(([v,l,i,t])=>`<button data-v="${v}" title="${esc(t)}">${svg(i)}${esc(l)}</button>`).join('');
+  $('modes').onclick=e=>{const b=e.target.closest('button');if(b)post({mode:b.dataset.v})};
+  $('start').onclick=()=>post({paused:false});$('stop').onclick=()=>post({paused:true});
+  $('afterFight').onclick=()=>post({stopAfterFight:!set().stopAfterFight});
+  $('afterDungeon').onclick=()=>post({stopAfterDungeon:!set().stopAfterDungeon});
+  $('bankNow').onclick=()=>{post({bankNow:true});toast('Banque demandée','Le dépôt se fait dès que le personnage est hors combat.','info')};
+  $('sBankNow').onclick=$('bankNow').onclick;
+  $('autoGearBtn').onclick=()=>post({autoGear:!bot()?.autoGear});
+  $('jobs').innerHTML=JOBS.map(([id,l])=>`<button class="toggle" data-j="${id}">${l}</button>`).join('');
+  $('jobs').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');post({harvestJobs:[...$('jobs').querySelectorAll('.on')].map(x=>+x.dataset.j)})};
+  picker($('resSearch'),$('resDd'),()=>{const c=chosenItems(set());return (S.catalog.resources||[]).filter(r=>!c.includes(r.item)).map(r=>({label:r.name,sub:`${r.jobName} niv. ${r.level}`,value:r.item}))},
+    item=>{post({harvestItems:[...chosenItems(set()),item],harvestRoute:[]});$('resSearch').value=''});
+  $('resSearch').addEventListener('restore',()=>$('resSearch').value='');
+  $('resChips').onclick=e=>{const b=e.target.closest('[data-x]');if(b)post({harvestItems:chosenItems(set()).filter(i=>i!==+b.dataset.x)})};
+  picker($('dSearch'),$('dDd'),dungeonItems,id=>{
+    const s=set();if(s.mode==='route'){post({route:[...(s.route||[]),id]});$('dSearch').value=''}else post({dungeonId:id})});
+  $('dSearch').addEventListener('restore',()=>{const s=set();$('dSearch').value=s.mode==='route'?'':dungeonLabel(s.dungeonId)});
+  $('route').onclick=e=>{const s=set(),b=e.target.closest('[data-x]');if(b){const at=+b.dataset.x,step=s.routeStep||0;post({route:(s.route||[]).filter((_,n)=>n!==at),routeStep:at<step?step-1:step})}else if(e.target.closest('#routeAgain'))post({routeStep:0})};
+  segs($('routeThen'),ROUTE_THEN,v=>post({routeThen:v}));
+  segs($('tourment'),TIERS,v=>post({tourment:+v}));
+  $('tPush').onchange=e=>post({tourmentPush:Math.max(0,Math.min(100,+e.target.value||0))});
+  $('wantedRow').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const w=$('dWanted');w.value=Math.max(0,(+w.value||0)+ +b.dataset.d);w.onchange()}};
+  $('dWanted').onchange=e=>post({keysWanted:Math.max(0,+$('dWanted').value||0)});
+  segOn($('role'),'');$('role').onclick=e=>{const b=e.target.closest('button');if(b)post({mule:b.dataset.v==='mule'})};
+  $('handLevel').onchange=e=>post({newHandLevel:Math.max(0,Math.min(200,+e.target.value||0))});
+  $('sideTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.side=b.dataset.s;segOnAttr($('sideTabs'),'s',S.side);['journal','facts','drops'].forEach(x=>show($('s-'+x),x===S.side))};
+  $('dLogKinds').innerHTML=LOG_KINDS.map(([v,l])=>`<button data-v="${v}" class="${v==='all'?'on':''}">${l}</button>`).join('');
+  $('dLogKinds').onclick=e=>{const b=e.target.closest('button');if(b){S.kind=b.dataset.v;segOn($('dLogKinds'),S.kind);drawLogs()}};
+  // settings
+  $('sMode').innerHTML=MODES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  $('sMode').onchange=e=>post({mode:e.target.value});
+  $('sPartner').onchange=e=>post({companionId:+e.target.value});
+  $('sFollow').onchange=e=>post({follow:e.target.value});
+  picker($('sDungeon'),$('sDd'),dungeonItems,id=>post({dungeonId:id}));
+  $('sDungeon').addEventListener('restore',()=>$('sDungeon').value=dungeonLabel(set().dungeonId));
+  document.querySelectorAll('#p-settings [data-n]').forEach(i=>i.onchange=()=>{const v=Math.max(+i.min||0,Math.min(+i.max||1e9,Math.round(+i.value||0)));i.value=v;post({[i.dataset.n]:v})});
+  document.querySelectorAll('.switch[data-b]').forEach(s=>s.onclick=()=>{const k=s.dataset.b,on=!s.classList.contains('on');s.classList.toggle('on',on);post({[k]:on})});
+  // combat
+  $('forget').onclick=async()=>{if(!confirm('Oublier les défaites ?\nLe bot pourra de nouveau attaquer tous les groupes contre lesquels ce personnage a perdu.'))return;try{await send('/api/groups',S.cur,{})}catch(e){}slow(true)};
+  $('spells').onchange=e=>{const r=e.target.closest('[data-spell]');if(!r)return;const id=+r.dataset.spell,k=e.target.dataset.k;spellPost({spellId:id,[k]:Math.round(+e.target.value||0)})};
+  $('spells').onclick=e=>{const s=e.target.closest('.switch');const r=e.target.closest('[data-spell]');if(s&&r){const on=!s.classList.contains('on');s.classList.toggle('on',on);spellPost({spellId:+r.dataset.spell,enabled:on})}};
+  // bag
+  segs($('bFilter'),[["all","Tout"],["0","Équipements"],["1","Consommables"],["2","Ressources"],["other","Autres"]],v=>{S.bFilter=v;segOn($('bFilter'),v);drawBag()});segOn($('bFilter'),'all');
+  $('bSearch').oninput=drawBag;$('bSort').onchange=drawBag;
+  // stats
+  segs($('stPeriod'),[["session","Session"],["today","Aujourd'hui"],["week","7 jours"],["month","30 jours"]],v=>{S.period=v;segOn($('stPeriod'),v);loadStats()});segOn($('stPeriod'),'session');
+  segs($('wkPeriod'),[["today","Aujourd'hui"],["yesterday","Depuis hier"],["week","7 jours"],["month","30 jours"]],v=>{S.weakPeriod=v;segOn($('wkPeriod'),v);drawWeak()});segOn($('wkPeriod'),'week');
+  segs($('stMetric'),[["fights","Combats"],["xp","XP"],["kamas","Kamas"]],v=>{S.metric=v;segOn($('stMetric'),v);drawChart()});segOn($('stMetric'),'fights');
+  // dofus
+  segs($('dfFilter'),[["all","Tous"],["dropped","Droppés"],["","Normaux"],["Réserve","Réserve"],["Réserve II","II"],["Réserve III","III"],["toc","En toc"]],v=>{S.dfFamily=v;segOn($('dfFilter'),v);drawDofus()});segOn($('dfFilter'),'dropped');
+  // journal
+  $('jKinds').innerHTML=J_KINDS.map(([v,l])=>`<button data-v="${v}" class="${v==='all'?'on':''}">${l}</button>`).join('');
+  $('jKinds').onclick=e=>{const b=e.target.closest('button');if(b){S.jKind=b.dataset.v;segOn($('jKinds'),S.jKind);drawJournal(true)}};
+  $('jSearch').oninput=()=>drawJournal(true);
+  $('jRaw').onclick=()=>{S.raw=!S.raw;$('jRaw').classList.toggle('on',S.raw);drawJournal(true)};
+  $('jFollow').onclick=()=>{S.follow=!S.follow;$('jFollow').classList.toggle('on',S.follow);drawJournal(true)};
+  window.addEventListener('resize',()=>drawMap());
+}
+const segOnAttr=(el,attr,v)=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===v));
+async function all(paused){
+  const label=paused?'Arrêter tous les personnages ?':'Démarrer tous les personnages arrêtés ?';
+  if(!confirm(label))return;
+  try{await send('/api/all',null,{paused})}catch(e){toast('Ordre non envoyé',CLOUD?'Aucun PC en ligne.':'Le relais n\'a pas répondu.','bad')}
+  tick();
+}
+async function spellPost(body){try{await send('/api/spells',S.cur,body)}catch(e){}slow(true)}
+function go(p){S.page=p;localStorage.setItem('a2b.page',p);segOnAttr($('nav'),'p',p);document.querySelectorAll('.page').forEach(x=>show(x,x.id==='p-'+p&&(FREE_PAGES.includes(p)||!!bot())));slow(true);if(p==='cloud')drawCloud();if(p==='dash')drawMap();if(p==='journal')drawJournal(true)}
+
+/* ---------------- characters ---------------- */
+function drawChars(){
+  html($('chars'),S.bots.map(b=>{const st=b.settings||{};const dot=st.paused?(b.stopReason?'warn':''):b.inFight?'fight':'run';
+    return `<div class="char ${b.id===S.cur?'on':''}" data-id="${esc(b.id)}"><div class="face" ${b.breed?`style="background-image:url(/art/head/${b.breed}/${b.female?1:0})"`:''}>${b.breed?'':esc((b.name||'?')[0])}</div><div><b>${esc(b.name)}</b><small>${b.level?'niv. '+b.level:''}${b.companion?' · compagnon':''}</small></div><span class="dot ${dot}"></span></div>`}).join(''));
+  const c=$('conn');
+  if(!S.online){c.textContent='Relais injoignable';c.className='pill bad'}
+  else if(CLOUD&&!Cloud.agents.some(a=>Cloud.online(a))){c.textContent=Cloud.agents.length?'PC hors ligne':'Aucun PC lié';c.className='pill warn'}
+  else{const n=S.bots.length,run=S.bots.filter(b=>!b.settings?.paused).length;c.textContent=n?`${n} personnage${n>1?'s':''} · ${run} en marche`:'En attente d\'Alea';c.className='pill '+(n?'ok':'info')}
+  $('allStart').disabled=!S.bots.some(b=>b.settings?.paused);$('allStop').disabled=!S.bots.some(b=>!b.settings?.paused);
+  $('harvestLink').href='/harvest'+(S.cur?'?bot='+encodeURIComponent(S.cur):'');show($('harvestLink'),!CLOUD);
+}
+
+/* ---------------- dashboard ---------------- */
+function drawDash(){
+  const b=bot();if(!b)return;const n=b.state||{},s=b.settings||{},t=b.session||{};
+  // banner
+  $('banner').style.backgroundImage=b.breed?`url(/art/banner/${b.breed}/${b.female?1:0})`:'';
+  const h=$('head');h.style.backgroundImage=b.breed?`url(/art/head/${b.breed}/${b.female?1:0})`:'';txt(h,b.breed?'':(b.name||'?')[0].toUpperCase());
+  txt($('cName'),b.name);
+  const leader=S.bots.find(x=>!x.companion&&x.id!==b.id);
+  const role=b.companion?'compagnon'+(leader?' de '+leader.name:''):s.follow?'suit '+s.follow+(s.mule?' (mule)':''):s.mule?'mule':S.bots.some(x=>x.companion)?'chef de groupe':'';
+  txt($('cSub'),[BREEDS[b.breed]||'',b.level?`niveau ${b.level}`+(n.xpLeft>0?` (${Math.round(n.xpPercent)} %)`:''):'',b.prestige?'Prestige '+b.prestige:'',role].filter(Boolean).join(' · '));
+  let state,tone;
+  if(s.paused){state=b.stopReason?'Arrêt auto':'Arrêté';tone=b.stopReason?'warn':''}
+  else{state=s.stopAfterFight?'Dernier combat':s.stopAfterDungeon?'Dernier donjon':n.inFight?'En combat':b.companion?'Suit le groupe':s.follow?'Suit '+s.follow:'En marche';tone=s.stopAfterFight||s.stopAfterDungeon?'warn':n.inFight?'bad':'ok'}
+  $('cState').textContent=state;$('cState').className='pill '+tone;
+  const xp=n.xpLeft>0?`${Math.round(n.xpPercent)} % vers le niveau ${b.level+1} · encore ${short(n.xpLeft)} XP`:b.level>0?'Niveau maximum':'';
+  $('xpFill').style.width=(n.xpPercent||0)+'%';txt($('xpText'),xp);
+  // tiles
+  txt($('tLife'),n.lifeMax>0?num(n.life):'–');txt($('tLife2'),n.lifeMax>0?'sur '+num(n.lifeMax):'');$('mLife').style.width=(n.lifeMax>0?100*n.life/n.lifeMax:0)+'%';
+  txt($('tApMp'),n.ap>0?`${n.ap} · ${n.mp}`:'–');txt($('tApMp2'),n.inFight?'ce tour':'');
+  const pods=n.podsMax>0?n.pods/n.podsMax:0;
+  txt($('tPods'),n.podsMax>0?Math.round(pods*100)+' %':'–');txt($('tPods2'),n.podsMax>0?`${short(n.pods)} / ${short(n.podsMax)}`:'');$('mPods').style.width=pods*100+'%';
+  $('mBank').style.left=(s.bankPods||0)+'%';show($('mBank'),s.bankPods>0);$('podsTile').title=s.bankPods>0?`Dépôt en banque à ${s.bankPods} % (trait clair)`:'Dépôt en banque automatique coupé';
+  txt($('tKamas'),n.kamas>0?short(n.kamas):'–');txt($('tKamas2'),t.kamas>0?`+${short(t.kamas)} en session`:'');
+  // buttons
+  show($('start'),!!s.paused);show($('stop'),!s.paused);
+  show($('afterFight'),!s.paused&&!b.companion);$('afterFight').classList.toggle('on',!!s.stopAfterFight);
+  show($('afterDungeon'),!s.paused&&!b.companion&&(['dungeon','route','table'].includes(s.mode)||n.looping));$('afterDungeon').classList.toggle('on',!!s.stopAfterDungeon);
+  show($('bankNow'),!b.companion);
+  $('autoGearBtn').classList.toggle('on',!!b.autoGear);html($('autoGearBtn'),svg(IC.shield)+(b.autoGear?'Stuff sagesse : allumé':'Stuff sagesse : éteint'));
+  // activity
+  show($('modes'),!b.companion);show($('leaderPart'),!b.companion);show($('companionPart'),!!b.companion);
+  segOn($('modes'),s.mode);
+  if(b.companion){
+    const chief=leader?leader.name:'son chef de groupe';
+    txt($('follow'),s.mule?`Mule : suit ${chief} et rejoint ses combats, mais ne tape pas — il dit « prêt » et passe son tour.`:`Combattant : suit ${chief} et combat à ses côtés ; c'est ${chief} qui choisit la zone.`);
+    segOn($('role'),s.mule?'mule':'fighter');
+    if(!editing($('handLevel')))$('handLevel').value=s.newHandLevel??200;
+    txt($('ascension'),(b.prestige?`Prestige ${b.prestige}. `:'')+(b.newHand||(s.newHandLevel<=0?'Nouvelle Main automatique coupée.':b.level>=s.newHandLevel?'Nouvelle Main dès la fin du combat.':`Nouvelle Main dans ${s.newHandLevel-b.level} niveau(x).`)));
+  }else drawActivity(b,n,s,t);
+  drawFacts(b,n,s,t);drawDrops(b);
+  // alerts
+  const al=[];if(s.paused&&b.stopReason)al.push(`<div class="alert"><b>${esc(b.name)} s'est arrêté</b>${esc(b.stopReason)}</div>`);
+  if(!n.connected&&n.connected!==undefined)al.push(`<div class="alert"><b>Pas connecté au jeu</b>Le client Alea de ce personnage n'est pas en jeu.</div>`);
+  html($('alerts'),al.join(''));
+}
+function drawActivity(b,n,s,t){
+  const mode=s.mode,farming=mode==='farm',harvesting=mode==='harvest',routing=mode==='route';
+  show($('farmNote'),farming);txt($('farmNote'),`Farme autour de la carte actuelle${n.mapName?' ('+n.mapName+')':''}, sans changer de zone. Pour aller farmer les clés d'un donjon puis le faire, choisis Auto.`);
+  show($('harvestPart'),harvesting);
+  show($('keyRow'),!farming&&!harvesting);show($('dungeonPick'),!farming&&!harvesting);
+  show($('wantedRow'),mode==='auto');
+  if(harvesting){
+    const jobs=s.harvestJobs??[28,36],items=chosenItems(s),res=S.catalog.resources||[];
+    $('jobs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',jobs.includes(+x.dataset.j)));
+    html($('resChips'),items.map(i=>{const r=res.find(x=>x.item===i);return `<span class="chip" title="Ressource choisie : le bot ne récolte que celles-ci">${esc(r?`${r.name} · ${r.jobName} ${r.level}`:'Ressource '+i)}<button data-x="${i}" title="Retirer">✕</button></span>`}).join(''));
+    const zone=b.harvestZone||'choisie au démarrage',spotted=b.harvestKnown>0?`, ${b.harvestKnown} ressource(s) repérée(s)`:'',drawn=s.harvestRoute?.length||0,nothing=!jobs.length&&!items.length;
+    const what=items.length?`${items.length} ressource(s) choisie(s)`:'les métiers cochés';
+    txt($('harvestStatus'),nothing?'Choisis au moins un métier ou une ressource.':drawn?`Suit ton trajet : ${drawn} map(s) en boucle`:b.harvestTour>0?`Trajet auto pour ${what} : ${b.harvestTour} map(s) autour de ${zone}`:`Trajet auto pour ${what} · zone : ${zone}${spotted}`);
+    $('harvestStatus').style.color=nothing?'var(--gold)':'';
+    $('harvestMapBtn').href='/harvest?bot='+encodeURIComponent(b.id);
+    txt($('harvestNote'),[b.jobs?'Niveaux : '+b.jobs:'',b.harvested>0?`${b.harvested} ressource(s) récoltée(s) depuis la connexion${' · '+perHour(t,b.harvested)+' / h'}`:'',
+      drawn?'Pour revenir au trajet auto : « Tournée automatique » sur la carte.':items.length?'Il va dans la zone la plus riche en ces ressources (à ton niveau de métier) et en fait le tour. Retire toutes les ressources pour farmer les métiers entiers.':'Ajoute des ressources pour ne farmer qu\'elles. Sinon il fait le tour des maps riches pour tes métiers à ton niveau.'].filter(Boolean).join('\n'));
+  }
+  // key + dungeon
+  html($('keyIcon'),b.keyIcon>0?`<img src="/icon/${b.keyIcon}" alt="" onerror="this.remove()">`:'');
+  txt($('keyName'),n.keyName||'Aucune clé choisie');$('keyName').title=`${n.keysGained>=0?'+':''}${n.keysGained||0} depuis la connexion`;
+  txt($('keyCount'),s.keysWanted>0?`${n.keysHeld} / ${s.keysWanted}`:String(n.keysHeld??0));
+  $('keyBar').style.width=Math.min(100,s.keysWanted>0?100*n.keysHeld/s.keysWanted:0)+'%';
+  if(!editing($('dWanted')))$('dWanted').value=s.keysWanted??0;
+  $('dSearch').placeholder=routing?'Ajouter un donjon au parcours (nom ou niveau)':'Chercher un donjon (nom ou niveau)';
+  if(!editing($('dSearch')))$('dSearch').value=routing?'':dungeonLabel(s.dungeonId);
+  // route
+  const route=routing?(s.route||[]):[],step=s.routeStep||0;
+  show($('route'),route.length>0);
+  html($('route'),route.map((id,i)=>{const d=S.catalog.dungeons.find(x=>x.id===id);return `<span class="chip ${i<step?'done':i===step?'now':''}" title="${i<step?'Fait. ':i===step?'En cours. ':''}">${i+1}. ${esc(d?d.name:'Donjon '+id)}<button data-x="${i}" title="Retirer du parcours">✕</button></span>`}).join('')+(route.length?'<button class="btn small" id="routeAgain" title="Reprend le parcours au premier donjon">'+svg(IC.play)+'Recommencer</button>':''));
+  show($('routeThenRow'),routing);segOn($('routeThen'),s.routeThen||'stop');
+  const tm=['dungeon','auto','route'].includes(mode);show($('tourmentRow'),tm);show($('pushRow'),tm&&s.tourment===5);segOn($('tourment'),s.tourment||0);
+  if(!editing($('tPush')))$('tPush').value=s.tourmentPush||0;
+}
+function drawFacts(b,n,s,t){
+  const f=[['Carte',n.mapName||'Lieu inconnu']];
+  if(n.inFight)f.push(['Combat',`${n.monsters} monstre(s) en face`]);else if(!b.companion)f.push(['Groupes visibles',n.groups]);
+  if(n.looping)f.push(['Donjon',`${n.dungeonName}, passage ${n.runs}`]);
+  if(b.keyRing&&!b.companion)f.push(['Trousseau de clefs',b.keyRing]);
+  if(b.route&&!b.companion&&s.mode==='route')f.push(['Parcours',b.route]);
+  if(b.table&&!b.companion)f.push(['La Table',b.table]);
+  if(b.tourment&&!b.companion)f.push(['Tourment',b.tourment]);
+  if(b.jobs)f.push(['Métiers',b.jobs]);
+  f.push(['Combats',`${t.wins||0} gagnés, ${t.losses||0} perdus`+(t.deaths?`, ${t.deaths} mort(s)`:'')]);
+  if(t.active>=300)f.push(['Rythme',`${perHour(t,t.xp)} XP / h · ${perHour(t,t.kamas)} kamas / h`]);
+  const stops=[];if(s.stopAfterDungeon)stops.push('après ce donjon');if(s.stopFights>0)stops.push(`après ${s.stopFights} combats`);
+  if(s.stopMinutes>0&&!s.paused&&b.runningSince){const left=s.stopMinutes*60-Math.floor((Date.now()-new Date(b.runningSince))/1000);stops.push(left>0?'dans '+dur(left):'bientôt')}
+  if(s.stopLosses>0)stops.push(`à ${s.stopLosses} défaites de suite`);if(s.stopPods>0)stops.push(`sac à ${s.stopPods} %`);
+  if(!b.companion)f.push(['Arrêt prévu',stops.length?stops.join(', '):'aucun']);
+  html($('s-facts'),f.map(([k,v])=>`<div>${esc(k)} <b>${esc(v)}</b></div>`).join(''));
+}
+function drawDrops(b){const l=b.drops||[];html($('drops'),l.length?l.map(d=>`<span title="${esc(d.name)} x${num(d.quantity)}">${icon(d.icon,d.rare?'rare':'',d.quantity>1?short(d.quantity):'')}</span>`).join(''):'<div class="muted small">Aucun drop pendant cette session.</div>')}
+
+/* ---------------- live map ---------------- */
+async function loadMap(){
+  const b=bot();if(!b)return;
+  try{S.map=await api('/api/map',b.id)}catch(e){return}
+  const r=S.map,s=b.settings||{};if(!r)return;
+  const monsters=r.actors.filter(a=>a.kind==='monster').length,groups=r.actors.filter(a=>a.kind==='group').length;
+  txt($('mapTitle'),r.mapName||'Carte inconnue');txt($('mapSub'),r.inFight?`${b.name} · combat contre ${monsters} monstre(s)`:`${b.name} · ${groups} groupe(s) visible(s)`);
+  $('mapState').textContent=s.paused?'Arrêté':r.inFight?'En combat':'Exploration';$('mapState').className='pill '+(s.paused?'':r.inFight?'bad':'ok');
+  txt($('doing'),s.paused?(b.stopReason?'Arrêté tout seul':'Arrêté'):r.doing||(r.inFight?'En combat':'Cherche quoi faire'));
+  txt($('why'),s.paused?(b.stopReason||'Il attend que tu le démarres.'):r.why||'');
+  const plan=r.inFight?r.plan||[]:[];show($('planCard'),plan.length>0);
+  html($('plan'),plan.map((p,i)=>`<div class="s ${p.state}"><div class="n">${p.state==='done'?'✓':i+1}</div><div><b>${esc(p.text)}</b><div class="tiny muted">${esc(p.detail)}</div></div></div>`).join(''));
+  const shown=r.actors.filter(a=>a.kind!=='group'||!r.inFight).sort((a,c)=>({me:0,ally:1}[a.kind]??2)-({me:0,ally:1}[c.kind]??2)).slice(0,12);
+  show($('fightersCard'),shown.length>0);txt($('fightersTitle'),r.inFight?'Combattants':'Sur la carte');
+  html($('fighters'),shown.map(a=>{const tone=a.kind==='me'?'var(--accent)':a.kind==='ally'?'var(--info)':'var(--bad)';
+    return a.lifeMax>0?`<div class="fighter"><span style="color:${tone}">${esc(a.name)}</span><span class="muted">${short(a.life)} / ${short(a.lifeMax)}</span><div class="meter"><i style="width:${100*a.life/a.lifeMax}%;background:${tone}"></i></div></div>`
+      :`<div class="fighter"><span style="color:${tone}">${esc(a.kind==='group'?'Groupe : '+(a.name||'monstres'):a.name)}</span></div>`}).join(''));
+  drawMap();
+}
+const PICS={};
+function mapPic(id){if(!id)return null;const p=PICS[id];if(p)return p.ok?p.img:null;const img=new Image();PICS[id]={img,ok:false};img.onload=()=>{PICS[id].ok=true;drawMap()};img.src='/mappic/'+id+'.jpg';return null}
+function drawMap(){
+  const c=$('map'),r=S.map;if(!c||!r||c.offsetParent===null)return;
+  const W=c.clientWidth,H=Math.round(W*20.5/14.5/2),dpr=window.devicePixelRatio||1;
+  c.style.height=H+'px';c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const w=Math.min(W/14.5,H/20.5*2),left=(W-w*14.5)/2;
+  const mid=cell=>[left+((cell%14)+(Math.floor(cell/14)%2===1?1:.5))*w,(Math.floor(cell/14)+1)*w/4];
+  if((r.floor||'').length!==560){g.fillStyle='#8b93b8';g.font='13px Segoe UI';g.fillText('Plan de cette carte inconnu',8,18)}
+  const walk=new Set(r.path||[]);
+  // The map as the game draws it (/mappic, drawn by the relay from the Alea client); the plain grid while it loads or when it is missing.
+  const pic=mapPic(r.map),s=w/86;
+  if(pic){g.drawImage(pic,left,0,1276*s,876*s)}
+  for(let cell=0;cell<(r.floor||'').length;cell++){
+    if(pic&&cell!==r.aim&&!walk.has(cell))continue;
+    const [x,y]=mid(cell),hw=w/2-.75,hh=w/4-.4;
+    g.fillStyle=cell===r.aim?(pic?'#ff4f7bb0':'#8a3550'):walk.has(cell)?(pic?'#ffe15a90':'#6b6224'):r.floor[cell]==='1'?'#3a4160':r.floor[cell]==='2'?'#23303c':'#10132a';
+    g.beginPath();g.moveTo(x,y-hh);g.lineTo(x+hw,y);g.lineTo(x,y+hh);g.lineTo(x-hw,y);g.closePath();g.fill();
+  }
+  const tone=k=>k==='me'?'#f3c25a':k==='ally'?'#58b6ff':'#ff6b6b';
+  const actors=r.actors.filter(a=>a.cell>=0&&a.cell<560).sort((a,b)=>(a.kind==='me')-(b.kind==='me'));
+  for(const a of actors){const [x,y]=mid(a.cell);g.beginPath();g.arc(x,y,w/4,0,Math.PI*2);g.fillStyle=tone(a.kind);g.fill();g.lineWidth=2;g.strokeStyle='#10132a';g.stroke()}
+  if(r.inFight&&w>=16){g.font=`600 ${Math.max(9,Math.min(12,w/3.4))}px Segoe UI`;
+    for(const a of actors.filter(a=>a.kind!=='group'&&a.name)){const [x,y]=mid(a.cell),t=a.name.length>18?a.name.slice(0,17)+'…':a.name,tw=g.measureText(t).width;
+      g.fillStyle='#0e1428d0';g.fillRect(x-tw/2-4,y-w/4-18,tw+8,15);g.fillStyle='#e8ecf8';g.fillText(t,x-tw/2,y-w/4-7)}}
+}
+
+/* ---------------- journals ---------------- */
+async function loadLogs(ids){
+  for(const id of ids){
+    const L=S.logs[id]||(S.logs[id]={last:0,lines:[]});
+    try{const r=await api('/api/log?since='+L.last,id);if(r.last<L.last){L.lines=[]}if(r.last!==L.last){L.last=r.last;L.lines.push(...r.lines.map(readLine));if(L.lines.length>2000)L.lines.splice(0,L.lines.length-2000);L.dirty=true}}catch(e){}
+  }
+}
+function lineHtml(e,raw,who){
+  const text=raw||!e.plain?e.raw:e.plain;
+  return `<div class="l"><time>${esc(e.time)}</time><span class="${raw?'raw':'k-'+e.kind}">${who?`<b>${esc(who)}</b> `:''}${esc(text)}</span></div>`;
+}
+function drawLogs(){
+  const L=S.logs[S.cur];const el=$('dLog');if(!L)return html(el,'<div class="muted small">Rien pour l\'instant.</div>');
+  const k=S.kind,list=L.lines.filter(e=>e.plain&&(e.kind!=='fight'||e.plain.startsWith('Début'))&&(k==='all'||e.kind===k||(k==='key'&&e.kind==='win'&&/Donjon|clé/i.test(e.plain)))).slice(-150);
+  const atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-30;
+  html(el,list.length?list.map(e=>lineHtml(e,false)).join(''):'<div class="muted small">Rien pour l\'instant.</div>');
+  if(atEnd)el.scrollTop=el.scrollHeight;
+}
+function drawJournal(force){
+  const L=S.logs[S.cur],el=$('jLog');if(!L||(!force&&!L.dirty))return;L.dirty=false;
+  const q=$('jSearch').value.trim(),k=S.jKind;
+  const list=L.lines.filter(e=>(S.raw||e.plain)&&(k==='all'||e.kind===k)&&(!q||matches(e.raw+' '+e.plain,q))).slice(-800);
+  const keep=el.scrollTop;
+  html(el,list.length?list.map(e=>lineHtml(e,S.raw)).join(''):'<div class="empty">Rien pour l\'instant.</div>');
+  if(S.follow)el.scrollTop=el.scrollHeight;else el.scrollTop=keep;
+}
+
+/* ---------------- settings page ---------------- */
+function drawSettings(){
+  const b=bot();if(!b)return;const s=b.settings||{};
+  if(!editing($('sMode')))$('sMode').value=s.mode;
+  const m=MODES.find(x=>x[0]===s.mode);txt($('sModeNote'),m?m[3]:'');
+  if(!editing($('sDungeon')))$('sDungeon').value=dungeonLabel(s.dungeonId);
+  const k=S.catalog.keys.find(x=>x.gid===s.keyGid);txt($('sKey'),b.state?.keyName||(k?k.name:'—'));
+  document.querySelectorAll('#p-settings [data-n]').forEach(i=>{if(!editing(i))i.value=s[i.dataset.n]??0});
+  document.querySelectorAll('.switch[data-b]').forEach(x=>x.classList.toggle('on',x.dataset.b==='autoGear'?!!b.autoGear:!!s[x.dataset.b]));
+  const leaders=[...new Set(S.bots.filter(x=>!x.companion&&x.id!==b.id&&!(x.settings||{}).follow).map(x=>x.name).concat(s.follow||[]))];
+  if(!editing($('sFollow'))){html($('sFollow'),'<option value="">Personne</option>'+leaders.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''));$('sFollow').value=s.follow||''}
+  const mates=(b.partners||[]).slice(),cid=s.companionId||0;if(cid>0&&!mates.some(p=>p.id===cid))mates.push({id:cid,name:'Personnage choisi'});
+  if(!editing($('sPartner'))){html($('sPartner'),'<option value="0">Le dernier utilisé</option><option value="-1">Aucun (ne pas en remettre)</option>'+mates.map(p=>`<option value="${p.id}">${esc(p.name)}${p.level?` (niv. ${p.level})`:''}</option>`).join(''));$('sPartner').value=String(cid)}
+  txt($('sPartnerNote'),b.partner||'');show($('sPartnerRow'),!b.companion&&!!b.partners);
+  txt($('sFollowNote'),b.following||'');show($('sFollowRow'),!b.companion);
+  show($('sHandRow'),!!b.companion);
+}
+
+/* ---------------- slow pages (fetched every few seconds) ---------------- */
+async function slow(force){
+  const now=Date.now();if(!force&&now-S.lastSlow<3000)return;S.lastSlow=now;
+  const b=bot();
+  try{
+    if(S.page==='combat'&&b){const [sp,gr]=await Promise.all([api('/api/spells',b.id),api('/api/groups',b.id)]);drawSpells(sp);drawGroups(gr)}
+    if(S.page==='bag'&&b){S.bag=await api('/api/bag',b.id);drawBag()}
+    if(S.page==='gear'&&b){drawGear(await api('/api/gear',b.id))}
+    if(S.page==='stats'&&b)await loadStats();
+    if(S.page==='stats')await loadWeak();
+    if(S.page==='dofus'){S.dofus=await api('/api/dofus');drawDofus()}
+  }catch(e){}
+}
+function drawSpells(list){
+  const el=$('spells');if(el.contains(document.activeElement))return;
+  html(el,list.length?list.map(s=>{const detail=`Portée ${s.minRange} à ${s.range}`+(s.line?' · en ligne':'')+(s.los?'':' · sans ligne de vue')+(s.gameMax>0?` · ${s.gameMax} par tour dans le jeu`:'');
+    const src=s.apOverride>0?'réglé par toi':s.apLearned>0?'appris en combat':'des données du jeu';
+    return `<div class="spell" data-spell="${s.id}"><div class="switch ${s.enabled?'on':''}" title="Utilisé par l'IA"></div><div><b>${esc(s.name)}</b><div class="tiny muted">${esc(detail)}</div></div><div><label>Coût en PA</label><input type="number" data-k="ap" min="1" max="12" value="${s.ap}" title="Coût ${src}. Le jeu dit ${s.apData} PA."></div><div><label>Max par tour</label><input type="number" data-k="max" min="0" max="20" value="${s.max}"></div></div>`}).join('')
+    :'<div class="empty"><h3>Aucun sort connu pour l\'instant</h3>La liste arrive quand le personnage entre en jeu.</div>');
+}
+function drawGroups(list){
+  txt($('groupNote'),list.length?'Un groupe est évité après deux défaites, s\'il a perdu contre lui plus souvent que gagné.':'Aucune défaite retenue pour ce personnage.');
+  show($('forget'),list.length>0);
+  html($('groups'),list.map(g=>`<div><div class="grow"><b>${esc(g.names)}</b><span>Victoires ${g.wins} · Défaites ${g.losses}</span></div><span class="pill ${g.avoided?'bad':'ok'}">${g.avoided?'Évité':'Attaqué'}</span></div>`).join(''));
+}
+function drawBag(){
+  const b=bot();if(!b)return;const n=b.state||{},items=S.bag||[];
+  txt($('bKamas'),num(n.kamas));txt($('bPods'),n.podsMax>0?`${num(n.pods)} / ${num(n.podsMax)}`:'–');txt($('bPiles'),num(items.length));txt($('bObjects'),num(items.reduce((a,i)=>a+i.quantity,0)));
+  const q=$('bSearch').value.trim(),f=S.bFilter;
+  let list=items.filter(i=>(f==='all'||(f==='other'?(i.category<0||i.category>2):String(i.category)===f))&&(!q||matches(i.name+' '+i.type,q)));
+  const so=$('bSort').value;list.sort(so==='qty'?(a,c)=>c.quantity-a.quantity:so==='name'?(a,c)=>a.name.localeCompare(c.name,'fr'):so==='level'?(a,c)=>c.level-a.level:(a,c)=>c.weight-a.weight);
+  html($('bag'),list.length?list.slice(0,400).map(i=>`<div>${icon(i.icon)}<div class="grow"><b>${esc(i.name)}</b><span>${esc(i.type)}${i.level?' · niv. '+i.level:''}</span></div>${i.position!==63?'<span class="pill ok">Équipé</span>':''}<div class="num"><b>x${num(i.quantity)}</b><div class="tiny muted">${num(i.weight)} pods</div></div></div>`).join(''):'<div class="empty">Rien à montrer (le sac arrive quand le personnage entre en jeu).</div>');
+}
+function drawGear(r){
+  const b=bot();if(!b)return;const n=b.state||{};
+  txt($('gWis'),n.wisdom>0?num(n.wisdom):'–');txt($('gPP'),n.prospecting>0?num(n.prospecting):'–');
+  txt($('gWorn'),r?num(r.wornTotal):'–');txt($('gBest'),r?num(r.bestTotal):'–');
+  document.querySelectorAll('#p-gear .switch').forEach(x=>x.classList.toggle('on',!!b.autoGear));
+  const piece=p=>p?`<div class="piece">${icon(p.icon)}<div><b>${esc(p.name)}</b><span>niv. ${p.level} · sagesse ${p.wisdom} · prospection ${p.prospecting}</span></div></div>`:'<span class="muted">Vide</span>';
+  html($('gear'),r?`<table class="gear-table"><thead><tr><th></th><th>Porté</th><th>Meilleur sasa / PP</th><th></th></tr></thead><tbody>${r.slots.map(s=>`<tr><td>${SLOT_NAMES[s.position]||'Objet'}</td><td>${piece(s.worn)}</td><td>${piece(s.best)}</td><td>${!s.best||s.best.gid===s.worn?.gid?'<span class="pill ok">À jour</span>':'<span class="pill warn">À changer</span>'}</td></tr>`).join('')}</tbody></table>`
+    :'<div class="empty"><h3>Équipement pas encore reçu</h3>Il arrive quand le personnage entre en jeu.</div>');
+}
+async function loadStats(){
+  const b=bot();if(!b)return;try{S.stats=await api('/api/stats?period='+S.period,b.id)}catch(e){return}
+  const r=S.stats;if(!r)return;const t=r.totals;
+  show($('stNone'),!t.fights);show($('stBody'),t.fights>0);if(!t.fights)return;
+  const fig=(l,v,sub,c)=>`<div class="fig"><small>${l}</small><b ${c?`style="color:${c}"`:''}>${v}</b><i>${sub}</i></div>`;
+  html($('stFigs'),fig('Combats',num(t.fights),perHour(t,t.fights)+' / h')+fig('Victoires',(100*t.wins/t.fights).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %',dur(t.active)+' de jeu')
+    +fig('En un tour',t.wins?(100*t.oneTurn/t.wins).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'–',(t.averageMs/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' s par combat')
+    +fig('Morts',num(t.deaths),t.bosses+' boss battu(s)')+fig('XP',short(t.xp),perHour(t,t.xp)+' / h')+fig('Kamas',short(t.kamas),perHour(t,t.kamas)+' / h','var(--warn)'));
+  html($('stDrops'),(r.drops||[]).length?r.drops.slice(0,60).map(d=>`<div>${icon(d.icon)}<div class="grow"><b>${esc(d.name)}</b><span>${esc(d.type)}</span></div><b class="num">x${num(d.quantity)}</b></div>`).join(''):'<div class="muted small">Aucun butin.</div>');
+  html($('stLast'),(r.last||[]).map(f=>`<div><span class="tiny muted" style="width:52px">${esc(f.at)}</span><div class="grow"><b>${esc(f.group||f.map)}</b><span>${f.rounds} tour(s) · ${short(f.xp)} XP · ${short(f.kamas)} kamas</span></div>${f.boss?'<span class="pill gold">Boss</span>':''}<span class="pill ${f.won?'ok':'bad'}">${f.won?'Gagné':'Perdu'}</span></div>`).join(''));
+  drawChart();
+}
+async function loadWeak(){try{S.weak=await api('/api/weak')}catch(e){return}drawWeak()}
+function drawWeak(){
+  const w=S.weak?.[S.weakPeriod||'week'];if(!w){html($('wkList'),'<div class="muted small">Le bilan arrive avec la dernière version du relais.</div>');return}
+  const names={manual:['Pas géré','bad'],never:['Jamais battu','bad'],loses:['Perd encore','warn'],better:['Battu depuis','ok']};
+  txt($('wkSum'),`${num(w.losses)} défaites sur ${num(w.fights)} combats, dont ${num(w.bossLosses)} sur ${num(w.bossFights)} combats de boss. V = gagné, D = perdu, le plus récent à droite.`);
+  html($('wkList'),w.enemies.map(e=>`<div title="${esc(e.lastGroup)}"><div class="grow"><b>${esc(e.name)}</b><span>${esc(e.hint)}</span></div><span class="tiny muted">${num(e.losses)} / ${num(e.fights)} · ${e.results}</span><span class="pill ${names[e.verdict]?.[1]}">${names[e.verdict]?.[0]||e.verdict}</span></div>`).join('')||'<div class="muted small">Aucune défaite sur cette période.</div>');
+}
+function drawChart(){
+  const bk=S.stats?.buckets||[],v=bk.map(b=>S.metric==='xp'?b.xp:S.metric==='kamas'?b.kamas:b.fights),max=Math.max(1,...v);
+  const every=Math.ceil(bk.length/12)||1;
+  html($('chart'),bk.map((b,i)=>`<div style="height:${Math.max(1,100*v[i]/max)}%" title="${esc(b.label)} : ${num(v[i])}"></div>`).join(''));
+  html($('chartLabels'),bk.map((b,i)=>`<span>${i%every===0?esc(b.label):''}</span>`).join(''));
+}
+const familyOf=n=>n.endsWith('en toc')?'toc':n.includes(' - ')?n.slice(n.indexOf(' - ')+3):'';
+function drawDofus(){
+  const r=S.dofus;if(!r)return;
+  txt($('dfTotal'),num(r.total));txt($('dfToday'),num(r.today));txt($('dfKinds'),`${r.items.filter(i=>i.dropped>0).length} / ${r.items.length}`);txt($('dfLast'),r.last.length?r.last[0].name:'–');
+  const f=S.dfFamily,shown=r.items.filter(i=>f==='all'||(f==='dropped'?i.dropped>0:familyOf(i.name)===f)).sort((a,b)=>b.dropped-a.dropped||b.held-a.held);
+  html($('dfTiles'),shown.length?shown.map(i=>`<div class="dtile ${i.dropped>0?'got':''}" title="${esc(i.name)}&#10;Droppés par le bot : ${i.dropped}&#10;Dans l'inventaire : ${i.held}">${icon(i.icon)}<b>${esc(i.name)}</b><div style="color:${i.dropped>0?'var(--accent)':'var(--text3)'}">${i.dropped>0?`${i.dropped} droppé${i.dropped>1?'s':''}`:'pas droppé'}</div>${i.held>0?`<div class="tiny muted">${i.held} dans l'inventaire</div>`:''}</div>`).join(''):'<div class="muted small">Aucun Dofus droppé pour l\'instant.</div>');
+  const when=at=>{const d=new Date(at),today=new Date().toDateString()===d.toDateString();return today?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  html($('dfDrops'),r.last.length?r.last.map(d=>`<div>${icon(d.icon)}<div class="grow"><b>${esc(d.name)}${d.quantity>1?' x'+d.quantity:''}</b><span>${esc(d.character)} · ${esc(d.map)}${d.boss?' · boss':''}</span></div><span class="tiny muted">${when(d.at)}</span></div>`).join(''):'<div class="empty"><h3>Pas encore de Dofus</h3>Chaque Dofus droppé en combat s\'ajoutera ici, avec sa date et son lieu.</div>');
+}
+async function watchDofus(){
+  if(Date.now()-S.dofusAt<5000)return;S.dofusAt=Date.now();
+  let r;try{r=await api('/api/dofus')}catch(e){return}
+  if(S.page==='dofus'){S.dofus=r;drawDofus()}
+}
+
+/* ---------------- main loop ---------------- */
+let busy=false;
+async function tick(){
+  if(busy)return;busy=true;
+  try{
+    if(CLOUD){if(!Cloud.sess)return;await Cloud.refresh()}
+    const bots=await api('/api/bots');
+    if(S.online)compare(S.bots,bots);S.online=true;S.bots=bots;
+    if(!bots.some(b=>b.id===S.cur))S.cur=bots[0]?.id||null;
+    drawChars();
+    show($('offline'),false);show($('nobody'),!bots.length&&!FREE_PAGES.includes(S.page));
+    document.querySelectorAll('.page').forEach(x=>show(x,x.id==='p-'+S.page&&(FREE_PAGES.includes(S.page)||!!bot())));
+    if(bot()){
+      if(S.page==='dash'){drawDash();await loadMap();await loadLogs([S.cur]);drawLogs()}
+      else if(S.page==='journal'){await loadLogs([S.cur]);drawJournal(false)}
+      else if(S.page==='settings')drawSettings();
+      else if(S.page==='bag')drawBag();
+    }
+    await slow(false);await watchDofus();
+    if(S.page==='cloud')drawCloud();
+  }catch(e){
+    S.online=false;drawChars();show($('offline'),true);show($('nobody'),false);document.querySelectorAll('.page').forEach(x=>show(x,false));
+  }finally{busy=false}
+}
+/* ---------------- "Site en ligne": the link of this PC (local page) or the player's PCs (web site) ---------------- */
+async function drawCloud(){
+  show($('cloudLocal'),!CLOUD);show($('cloudSite'),CLOUD);
+  if(!CLOUD){
+    let st;try{st=await localApi('/api/cloud')}catch(e){return}
+    txt($('clState'),st.linked?(st.error?`Lié à ${st.site}, mais ${st.error}`:st.lastOk?`Lié à ${st.site} · dernier envoi ${new Date(st.lastOk).toLocaleTimeString('fr-FR')}`:`Lié à ${st.site} · premier envoi en cours`):'Pas lié : les bots ne sont visibles que sur ce PC.');
+    show($('clUnlink'),st.linked);
+    return;
+  }
+  txt($('csWho'),'Connecté : '+Cloud.email);
+  html($('csAgents'),Cloud.agents.length?Cloud.agents.map(a=>`<div><div class="grow"><b>${esc(a.name)}</b><span>${a.seen_at?'dernier contact '+new Date(a.seen_at).toLocaleString('fr-FR'):'jamais connecté : colle son code sur le PC'}</span></div><span class="pill ${Cloud.online(a)?'ok':''}">${Cloud.online(a)?'En ligne':'Hors ligne'}</span><button class="btn small danger" data-del="${a.id}">Retirer</button></div>`).join(''):'<div class="muted small">Aucun PC lié pour l\'instant.</div>');
+}
+function wireCloud(){
+  $('clLogin').onclick=async()=>{
+    txt($('clErr'),'');const email=$('clEmail').value.trim(),password=$('clPass').value;
+    if(!email||!password){txt($('clErr'),'Entre l\'e-mail et le mot de passe du site.');return}
+    try{
+      const r=await (await fetch('/api/cloud/login',{method:'POST',body:JSON.stringify({email,password})})).json();
+      if(!r.ok){txt($('clErr'),'Pas relié : '+r.error+'.');return}
+      $('clPass').value='';toast('PC lié au site','Les personnages y apparaissent dans quelques secondes.','ok');
+    }catch(e){txt($('clErr'),'Le bot ne répond pas.')}
+    drawCloud();
+  };
+  $('clLink').onclick=async()=>{txt($('clErr'),'');const r=await fetch('/api/cloud',{method:'POST',body:JSON.stringify({code:$('clCode').value})});if(!r.ok)txt($('clErr'),'Ce code n\'est pas un code de liaison A2B.');else{$('clCode').value='';toast('PC lié au site','Les personnages y apparaissent dans quelques secondes.','ok')}drawCloud()};
+  $('clUnlink').onclick=async()=>{if(!confirm('Délier ce PC du site ?'))return;await fetch('/api/cloud',{method:'POST',body:JSON.stringify({code:''})});drawCloud()};
+  $('csOut').onclick=()=>Cloud.out();
+  $('csAdd').onclick=async()=>{try{const key=await Cloud.rest('rpc/a2b_new_agent',{method:'POST',body:JSON.stringify({p_name:$('csName').value.trim()||'PC'})});$('csCode').value=Cloud.code(key);show($('csCodeBox'),true);$('csName').value='';await Cloud.refresh();drawCloud()}catch(e){toast('PC non ajouté','Le site n\'a pas répondu.','bad')}};
+  $('csCopy').onclick=()=>{$('csCode').select();navigator.clipboard?.writeText($('csCode').value);toast('Code copié','Colle-le sur le PC, page « Site en ligne ».','ok')};
+  $('csAgents').onclick=async e=>{const b=e.target.closest('[data-del]');if(b&&confirm('Retirer ce PC ? Il faudra le lier de nouveau.')){await Cloud.rest('a2b_agents?id=eq.'+b.dataset.del,{method:'DELETE'});await Cloud.refresh();drawCloud()}};
+  const login=async kind=>{
+    txt($('lErr'),'');const email=$('lEmail').value.trim(),pass=$('lPass').value;
+    if(!email||pass.length<8)return txt($('lErr'),'E-mail et mot de passe de 8 caractères au moins.');
+    try{const r=await Cloud.auth(kind,email,pass);if(r==='confirm')return txt($('lErr'),'Compte créé : clique sur le lien reçu par e-mail, puis connecte-toi.');start()}
+    catch(e){txt($('lErr'),/invalid/i.test(e.message)?'E-mail ou mot de passe incorrect.':e.message)}
+  };
+  $('lIn').onclick=()=>login('in');$('lUp').onclick=()=>login('signup');
+  $('lPass').onkeydown=e=>{if(e.key==='Enter')login('in')};
+  if(Cloud.email)$('lEmail').value=Cloud.email;
+}
+let started=false;
+async function start(){
+  show($('login'),false);document.querySelector('header').classList.remove('hidden');
+  html($('nobody'),'<h2>Aucun personnage en ligne</h2>Lance l\'app A2B sur ton PC et entre en jeu. Le PC doit être lié à ce site : onglet « Site en ligne ».');
+  html($('offline'),'<h2>Site injoignable</h2>Le serveur ne répond pas pour l\'instant. Réessaie dans un moment.');
+  try{await Cloud.refresh()}catch(e){}
+  if(CLOUD&&!Cloud.agents.length)S.page='cloud';
+  try{S.catalog=await api('/api/catalog')}catch(e){}
+  go(S.page);
+  await tick();if(!started){started=true;setInterval(tick,1000)}
+}
+// What changed, once after each update (ui/patch-notes.json).
+async function news(){
+  let all=[];try{all=await api('/api/notes')}catch(e){}
+  if(!Array.isArray(all)||!all.length)return;
+  const at=all.findIndex(n=>n.id===localStorage.getItem('a2b.notes')),fresh=all.slice(0,at<0?1:Math.min(at,3));
+  if(!fresh.length)return;
+  const box=document.createElement('div');box.id='news';
+  box.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Quoi de neuf"><h3 style="margin:0 0 10px">Quoi de neuf dans A2B</h3>${fresh.map(n=>`<b>${esc(n.title)}</b><ul>${(n.lines||[]).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('')}<div style="text-align:right"><button class="btn primary">Compris</button></div></div>`;
+  box.querySelector('button').onclick=()=>{localStorage.setItem('a2b.notes',all[0].id);box.remove()};
+  document.body.append(box);box.querySelector('button').focus();
+}
+async function init(){
+  wire();wireCloud();
+  if(CLOUD&&!Cloud.sess){document.querySelector('header').classList.add('hidden');show($('login'),true);return}
+  if(!CLOUD){try{S.catalog=await api('/api/catalog')}catch(e){}go(S.page);news();await tick();setInterval(tick,1000);return}
+  start();
+}
+init();
+</script>
+</body>
+</html>

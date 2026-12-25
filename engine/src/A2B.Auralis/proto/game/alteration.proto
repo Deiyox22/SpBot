@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alteration;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message AlterationRemovedEvent {
+  .com.ankama.dofus.server.game.protocol.alteration.Alteration alteration = 2;
+}
+
+message Alteration {
+  enum ExpirationType {
+    EXPIRATION_TYPE_UNKNOWN = 0;
+    EXPIRATION_TYPE_INFINITE = 1;
+    EXPIRATION_TYPE_DATE = 2;
+    EXPIRATION_TYPE_FIGHT_COUNT = 3;
+    EXPIRATION_TYPE_FIGHTS_WON_COUNT = 4;
+    EXPIRATION_TYPE_FIGHTS_LOST_COUNT = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.alteration.Alteration.ExpirationType expiration_type = 1;
+  int64 alteration_id = 2;
+  int64 expiration_value = 3;
+  int64 creation_time = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 5;
+}
+
+message AlterationAddedEvent {
+  .com.ankama.dofus.server.game.protocol.alteration.Alteration alteration = 1;
+}
+
+message AlterationsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.alteration.Alteration alterations = 1;
+}
+
+message AlterationsUpdateEvent {
+  repeated .com.ankama.dofus.server.game.protocol.alteration.Alteration alterations = 1;
+}

@@ -1,0 +1,136 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.fight.preparation;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+import "game/fight.proto";
+
+message FightTeamRemoveMemberEvent {
+  int64 character_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+  int32 fight_id = 3;
+}
+
+message FightLeaveEvent {
+  int64 character_id = 1;
+}
+
+message FightOptionToggleRequest {
+  .com.ankama.dofus.server.game.protocol.common.FightOption option = 1;
+}
+
+message FightHumanReadyStateEvent {
+  int64 character_id = 1;
+  bool is_ready = 2;
+}
+
+message FightSpectatePlayerRequest {
+  int64 player_id = 1;
+}
+
+message FightPlacementSwapPositionsCancelRequest {
+  enum Unnamed_cskx {
+    UNNAMED_CSKX_VALUE_0 = 0;
+    UNNAMED_CSKX_VALUE_1 = 1;
+    UNNAMED_CSKX_VALUE_2 = 2;
+    UNNAMED_CSKX_VALUE_3 = 3;
+    UNNAMED_CSKX_VALUE_4 = 4;
+    UNNAMED_CSKX_VALUE_5 = 5;
+    UNNAMED_CSKX_VALUE_6 = 6;
+    UNNAMED_CSKX_VALUE_7 = 7;
+  }
+  int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.fight.preparation.FightPlacementSwapPositionsCancelRequest.Unnamed_cskx unknown2 = 2;
+  int32 request_id = 3;
+}
+
+message FightPlacementSwapPositionsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.EntityDisposition dispositions = 1;
+}
+
+message FightReadyRequest {
+  bool is_ready = 1;
+  int64 unknown2 = 2;
+}
+
+message FightPlacementSwapPositionsCancelledEvent {
+  int64 canceller_id = 1;
+  int32 request_id = 2;
+}
+
+message FightPlacementSwapPositionsErrorEvent {
+}
+
+message FightStartEvent {
+}
+
+message FightSpectatorJoinEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.NamedPartyTeam named_party_teams = 1;
+  .com.ankama.dofus.server.game.protocol.fight.preparation.FightJoinEvent fight_join_event = 2;
+}
+
+message FightPlacementSwapPositionsOfferEvent {
+  int32 unknown1 = 1;
+  int64 requester_id = 2;
+  int32 request_id = 3;
+  int64 requested_id = 4;
+  int32 unknown5 = 5;
+}
+
+message FightTeamUpdateEvent {
+  int32 fight_id = 1;
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.FightTeamInformation team = 3;
+}
+
+message FightPlacementPositionRequest {
+  int64 entity_id = 1;
+  int32 cell_id = 2;
+}
+
+message FightOptionUpdateEvent {
+  bool state = 1;
+  int32 fight_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 3;
+  .com.ankama.dofus.server.game.protocol.common.FightOption option = 4;
+}
+
+message FightMapRequest {
+}
+
+message FightPlacementSwapPositionsAcceptRequest {
+  int32 request_id = 1;
+  map<string, bool> unknown2 = 2;
+}
+
+message FightPlacementPossiblePositionsEvent {
+  .com.ankama.dofus.server.game.protocol.common.FightStartingPositions starting_positions = 1;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+}
+
+message FightJoinRequest {
+  int64 fighter_id = 1;
+  int32 fight_id = 2;
+}
+
+message FightStartingEvent {
+  repeated int32 monsters = 1;
+  bool contain_boss = 2;
+  int64 field_3 = 3;
+  int64 unknown4 = 4;
+  .com.ankama.dofus.server.game.protocol.common.FightType fight_type = 5;
+  int32 fight_id = 6;
+}
+
+message FightJoinEvent {
+  bool is_fight_started = 1;
+  bool unknown2 = 2;
+  bool unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.fight.Unnamed_cshz cells = 4;
+  bool unknown5 = 5;
+  .com.ankama.dofus.server.game.protocol.common.FightType fight_type = 6;
+  int32 time_max_before_fight_start = 8;
+  bool can_say_ready = 9;
+}

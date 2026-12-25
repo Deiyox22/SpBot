@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.emote;
+
+option csharp_namespace = "Dofus.Game";
+
+message EmoteMassivePlayEvent {
+  int32 emote_id = 2;
+  string animation = 3;
+  repeated int64 actors_ids = 4;
+}
+
+message EmoteRemovedEvent {
+  int32 emote_id = 1;
+}
+
+message EmotePlayErrorEvent {
+  int32 emote_id = 1;
+}
+
+message EmoteAddedEvent {
+  int32 emote_id = 2;
+}
+
+message EmotePlayEvent {
+  int64 entity_id = 1;
+  int32 emote_id = 2;
+  string animation = 3;
+  int32 account_id = 4;
+}
+
+message EmotesEvent {
+  repeated int32 emotes_ids = 1;
+}
+
+message EmotePlayRequest {
+  int32 emote_id = 1;
+  bool only_play_emote = 2;
+}

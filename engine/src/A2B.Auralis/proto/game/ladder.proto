@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ladder;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message PopupScoreConfirmEvent {
+  string account_or_character_name = 1;
+}
+
+message LadderCharacterInformation {
+  string name = 2;
+  int32 server_id = 3;
+  int32 field_4 = 4;
+  int32 breed_id = 5;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 6;
+  int32 level = 7;
+}
+
+message LadderScoreEvent {
+  int32 score = 3;
+}

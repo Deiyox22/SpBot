@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.mission.configuration;
+
+option csharp_namespace = "Dofus.Game";
+
+message GuildMissionConfigurationUpdateResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfiguration guild_mission_configuration = 1;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfigurationUpdateResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfigurationUpdateResponse.Error error = 2;
+  }
+}
+
+message GuildMissionConfiguration {
+  repeated int32 super_category_ids = 1;
+  repeated int32 rank_ids = 3;
+}
+
+message GuildMissionConfigurationUpdateRequest {
+  .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfiguration guild_mission_configuration = 2;
+}
+
+message GuildMissionConfigurationRequest {
+}
+
+message GuildMissionConfigurationResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfiguration guild_mission_configuration = 1;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfigurationResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfigurationResponse.Error error = 2;
+  }
+}

@@ -1,0 +1,314 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.inventory;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum InventoryOriginContext {
+  INVENTORY_ORIGIN_CONTEXT_VALUE_0 = 0;
+  INVENTORY_ORIGIN_CONTEXT_BID_HOUSE = 1;
+  INVENTORY_ORIGIN_CONTEXT_CRAFT = 2;
+}
+
+message ShortcutBarClearRequest {
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 1;
+}
+
+message ObjectAveragePricesRequest {
+}
+
+message InventoryContentEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
+  int64 kamas = 3;
+}
+
+message ShortcutBarSwapRequest {
+  int32 target_slot = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
+  int32 source_slot = 4;
+}
+
+message ObjectDeletedEvent {
+  int32 object_uid = 1;
+}
+
+message ObjectUseOnCharacterRequest {
+  int64 player_id = 2;
+  int32 object_uid = 3;
+}
+
+message ObjectsRecycleRequest {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity object_uid_with_quantities = 1;
+}
+
+message ObjectAveragePricesHistoryRequest {
+  int32 item_id = 1;
+}
+
+message ObjectFavoriteRequest {
+  message ObjectFavorite {
+    int32 object_uid = 1;
+    int32 position = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectFavoriteRequest.ObjectFavorite objects = 1;
+  bool favorite = 2;
+}
+
+message KamasUpdateEvent {
+  int64 quantity = 1;
+}
+
+message ObjectHarvestedWithBonusEvent {
+  int32 quantity = 1;
+  int32 bonus_quantity = 2;
+  int32 object_gid = 3;
+}
+
+message ObjectUseOnCellRequest {
+  int32 cell_id = 1;
+  int32 object_uid = 2;
+}
+
+message ObjectModifiedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object = 2;
+}
+
+message ObjectDeleteRequest {
+  .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity object = 1;
+}
+
+message ObjectAddedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectOrigin origin = 2;
+}
+
+message ObjectQuantityEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectOrigin origin = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity object = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.InventoryQuantity inventory_quantities = 3;
+}
+
+message InventoryContentWatchEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
+  int64 kamas = 2;
+}
+
+message ObjectMovementEvent {
+  int32 item_uid = 2;
+  int32 position = 3;
+}
+
+message ObjectHarvestedEvent {
+  int32 quantity = 1;
+  int32 item_id = 2;
+  int32 unknown3 = 3;
+}
+
+message InventoryWeightEvent {
+  int32 weight = 1;
+  int32 max_weight = 2;
+  int32 unknown3 = 3;
+}
+
+message ObjectAveragePricesEvent {
+  message ObjectAveragePrice {
+    int32 object_gid = 1;
+    int64 average_price = 3;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesEvent.ObjectAveragePrice objects_average_prices = 1;
+}
+
+message StorageObjectRemovedEvent {
+  int32 object_uid = 1;
+}
+
+message MultiTabStorageEvent {
+  repeated .com.ankama.dofus.server.game.protocol.inventory.StorageTab tabs = 2;
+}
+
+message ObjectsAddedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
+}
+
+message ShortcutBarRemoveRequest {
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar unknown1 = 1;
+  int32 slot_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 3;
+}
+
+message ObjectErrorEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectError reason = 1;
+}
+
+message ObjectAveragePricesHistoryEvent {
+  message ObjectAveragePriceHistory {
+    int32 unknown1 = 1;
+    int64 unknown2 = 2;
+    int32 unknown3 = 3;
+    string unknown4 = 4;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory year_price_history = 1;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory month_price_history = 2;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory day_price_history = 3;
+}
+
+message ShortcutBarAddRequest {
+  .com.ankama.dofus.server.game.protocol.common.Shortcut shortcut = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
+}
+
+message ShortcutBarRemovedEvent {
+  int32 slot_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 3;
+}
+
+message ObjectUseRequest {
+  enum Unnamed_crea {
+    UNNAMED_CREA_VALUE_0 = 0;
+  }
+  int32 object_uid = 1;
+  .com.ankama.dofus.server.game.protocol.inventory.ObjectUseRequest.Unnamed_crea unknown2 = 2;
+}
+
+message ObjectsQuantityEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity objects = 1;
+  int32 unknown2 = 2;
+}
+
+message StorageInventoryContentEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
+  int64 kamas = 3;
+}
+
+message ObjectUseMultipleRequest {
+  enum Unnamed_cref {
+    UNNAMED_CREF_VALUE_0 = 0;
+    UNNAMED_CREF_VALUE_1 = 1;
+    UNNAMED_CREF_VALUE_2 = 2;
+    UNNAMED_CREF_VALUE_3 = 3;
+    UNNAMED_CREF_VALUE_4 = 4;
+    UNNAMED_CREF_VALUE_5 = 5;
+    UNNAMED_CREF_VALUE_6 = 6;
+    UNNAMED_CREF_VALUE_7 = 7;
+    UNNAMED_CREF_VALUE_8 = 8;
+  }
+  int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.inventory.ObjectUseMultipleRequest.Unnamed_cref unknown2 = 2;
+  int32 quantity = 3;
+  int32 uid = 4;
+  int64 unknown5 = 5;
+}
+
+message ShortcutBarRefreshEvent {
+  .com.ankama.dofus.server.game.protocol.common.Shortcut shortcut = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
+}
+
+message StorageObjectUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object = 1;
+}
+
+message StorageKamasUpdateEvent {
+  int64 kamas = 2;
+}
+
+message ObjectsRecycleResponse {
+  enum Unnamed_creo {
+    UNNAMED_CREO_VALUE_0 = 0;
+    UNNAMED_CREO_VALUE_1 = 1;
+    UNNAMED_CREO_VALUE_2 = 2;
+    UNNAMED_CREO_VALUE_3 = 3;
+    UNNAMED_CREO_VALUE_4 = 4;
+    UNNAMED_CREO_VALUE_5 = 5;
+    UNNAMED_CREO_VALUE_6 = 6;
+    UNNAMED_CREO_VALUE_7 = 7;
+    UNNAMED_CREO_VALUE_8 = 8;
+    UNNAMED_CREO_VALUE_9 = 9;
+  }
+  message Success {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Unnamed_creo error = 2;
+  }
+}
+
+message ObjectFavoriteResponse {
+  bool result = 1;
+}
+
+message SetUpdateEvent {
+  int32 set_id = 1;
+  repeated int32 objects_uids = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 3;
+}
+
+message ObjectFeedRequest {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity meals = 1;
+  int32 object_uid = 2;
+}
+
+message InventoryOriginChangeRequest {
+  repeated .com.ankama.dofus.server.game.protocol.common.InventoryOrigin additional_origins = 1;
+  .com.ankama.dofus.server.game.protocol.inventory.InventoryOriginContext inventory_origin_context = 3;
+}
+
+message ObjectsDeletedEvent {
+  repeated int32 objects_uids = 1;
+}
+
+message ShortcutSpellBarAddMissingRequest {
+  enum Unnamed_crex {
+    UNNAMED_CREX_VALUE_0 = 0;
+    UNNAMED_CREX_VALUE_1 = 1;
+    UNNAMED_CREX_VALUE_2 = 2;
+    UNNAMED_CREX_VALUE_3 = 3;
+    UNNAMED_CREX_VALUE_4 = 4;
+  }
+  bool unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.inventory.ShortcutSpellBarAddMissingRequest.Unnamed_crex unknown2 = 2;
+}
+
+message ShortcutBarContentEvent {
+  repeated int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.Shortcut shortcuts = 3;
+}
+
+message ObjectSetPositionRequest {
+  int32 uid = 1;
+  int32 position = 2;
+  int32 quantity = 3;
+  repeated int32 unknown4 = 4;
+}
+
+message StorageObjectsUpdateEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
+}
+
+message ShortcutBarReplacedEvent {
+  .com.ankama.dofus.server.game.protocol.common.Shortcut shortcut = 1;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
+}
+
+message GoldAddedEvent {
+  int64 sum = 2;
+}
+
+message StorageTab {
+  repeated int32 drop_type_limits = 1;
+  int32 picto = 2;
+  string name = 3;
+  int32 tab_number = 4;
+  int32 drop_right = 5;
+  int32 take_right = 6;
+  int32 open_right = 7;
+}
+
+message StorageObjectsRemovedEvent {
+  repeated int32 objects_uids = 1;
+}

@@ -1,0 +1,778 @@
+{
+ "source": "tools/GearData/boss_rules_auto.py from the game data (boss-mechanics.json). Used for a boss without a hand rule (monster-rules.json wins). \"unresolved\": protections the data does not explain; learnt in fights.",
+ "rules": [
+  {
+   "name": "Moon",
+   "ids": [
+    226
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 200 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Meulou",
+   "ids": [
+    232
+   ],
+   "actions": {
+    "touch": [
+     {
+      "whenState": 56
+     }
+    ]
+   },
+   "note": "auto: état 56 retiré par Maître artifouxier (305) niv.1 (Meulou (232) : quand dégâts subis)"
+  },
+  {
+   "name": "Sphincter Cell",
+   "ids": [
+    943
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 200 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Kimbo",
+   "ids": [
+    1045
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 400 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Qu'Tan",
+   "ids": [
+    1195
+   ],
+   "vulnerableWhen": "noState:56",
+   "killFirst": [
+    3513
+   ],
+   "note": "auto: état 56 retiré à la mort de 3513"
+  },
+  {
+   "name": "Mansot Royal",
+   "ids": [
+    2848
+   ],
+   "actions": {
+    "healBoss": true
+   },
+   "note": "auto: état 56 retiré par Mansodah (2608) niv.1 (Mansot Royal (2848) : quand H)"
+  },
+  {
+   "name": "Royalmouth",
+   "ids": [
+    2854
+   ],
+   "actions": {
+    "pushBoss": true
+   },
+   "note": "auto: état 56 retiré par Inimouth (2356) niv.1 (Royalmouth (2854) : quand poussé)"
+  },
+  {
+   "name": "Glourséleste",
+   "ids": [
+    2864
+   ],
+   "actions": {
+    "touch": [
+     {
+      "melee": true,
+      "whenState": 56
+     }
+    ]
+   },
+   "note": "auto: état 56 retiré par Hydromel (2513) niv.1 (Glourséleste (2864) : quand dégâts en mêlée subis)"
+  },
+  {
+   "name": "Kolosso",
+   "ids": [
+    2986
+   ],
+   "actions": {
+    "summonNear": true
+   },
+   "note": "auto: état 56 retiré par Piautre (2523) niv.1 (Kolosso (2986) : quand DI)"
+  },
+  {
+   "name": "Klime",
+   "ids": [
+    3384
+   ],
+   "actions": {
+    "pushBoss": true
+   },
+   "note": "auto: état 56 retiré par Galuchat (3485) niv.1 (Klime (3384) : quand PPD)"
+  },
+  {
+   "name": "Comte Harebourg",
+   "ids": [
+    3416
+   ],
+   "actions": {
+    "touch": [
+     {
+      "whenState": 56
+     }
+    ]
+   },
+   "note": "auto: état 56 retiré par Gousset (3657) niv.1 (Comte Harebourg (3416) : quand dégâts subis)"
+  },
+  {
+   "name": "Maître des Pantins",
+   "ids": [
+    3476
+   ],
+   "vulnerableWhen": "noState:56",
+   "killFirst": [
+    3477,
+    3478,
+    3479,
+    3480,
+    3481
+   ],
+   "note": "auto: état 159 retiré à la mort de 3477; état 160 retiré à la mort de 3478; état 161 retiré à la mort de 3479; état 162 retiré à la mort de 3480; état 163 retiré à la mort de 3481"
+  },
+  {
+   "name": "Haute Truche",
+   "ids": [
+    3618
+   ],
+   "actions": {
+    "avoid": [
+     {
+      "melee": true
+     }
+    ]
+   },
+   "note": "auto: état 56 posé quand on le frappe ainsi (DCAC) : le bot évite ce coup"
+  },
+  {
+   "name": "Père Ver",
+   "ids": [
+    4726
+   ],
+   "actions": {
+    "meleeOnlyWhen": [
+     375
+    ]
+   },
+   "note": "auto: invulnérable à distance (état 375) : frappé au corps à corps seulement"
+  },
+  {
+   "name": "Bethel Akarna",
+   "ids": [
+    5110
+   ],
+   "vulnerableWhen": "noState:56",
+   "killFirst": [
+    5122
+   ],
+   "note": "auto: état 56 retiré à la mort de 5122"
+  },
+  {
+   "name": "Champion de l'Aurore Pourpre",
+   "ids": [
+    5662
+   ],
+   "actions": {
+    "touch": [
+     {
+      "elements": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "whenState": 56
+     }
+    ]
+   },
+   "note": "auto: état 56 retiré par Réaction Pourpre 3 (11959) niv.2 (Champion de l'Aurore Pourpre (5662) : quand dégâts Terre subis); état 56 retiré par Réaction Pourpre 3 (11959) niv.3 (Champion de l'Aurore Pourpre (5662) : quand dégâts Air subis); état 56 retiré par Réaction Pourpre 3 (11959) niv.4 (Champion de l'Aurore Pourpre (5662) : quand dégâts Feu subis); état 56 retiré par Réaction Pourpre 3 (11959) niv.5 (Champion de l'Aurore Pourpre (5662) : quand dégâts Eau subis)"
+  },
+  {
+   "name": "Julith",
+   "ids": [
+    5663
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 100 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Prêtresse de Kao",
+   "ids": [
+    5666
+   ],
+   "vulnerableWhen": "noState:56",
+   "killFirst": [
+    5667
+   ],
+   "note": "auto: état 56 retiré à la mort de 5667; état 1095 posé à la mort de 5667; état 1094 posé à la mort de 5667; état 1095 retiré à la mort de 5667; état 1096 posé sur le boss par 5667 : tant qu'ils vivent il le garde"
+  },
+  {
+   "name": "Nagate",
+   "ids": [
+    6256
+   ],
+   "actions": {
+    "meleeOnlyWhen": [
+     375
+    ]
+   },
+   "note": "auto: invulnérable à distance (état 375) : frappé au corps à corps seulement"
+  },
+  {
+   "name": "Daïgoro",
+   "ids": [
+    6343
+   ],
+   "vulnerableWhen": "noState:56",
+   "killFirst": [
+    6379
+   ],
+   "note": "auto: état 2009 posé sur le boss par 6379 : tant qu'ils vivent il le garde"
+  },
+  {
+   "name": "L'Éternel Conflit",
+   "ids": [
+    6792
+   ],
+   "actions": {
+    "meleeOnlyWhen": [
+     2608
+    ],
+    "rangeOnlyWhen": [
+     2619
+    ]
+   },
+   "note": "auto: invulnérable à distance (état 2608) : frappé au corps à corps seulement; invulnérable au corps à corps (état 2619) : frappé à distance seulement"
+  },
+  {
+   "name": "Tournesol Affamé",
+   "ids": [
+    7796
+   ],
+   "actions": {
+    "meleeOnlyWhen": [
+     375
+    ]
+   },
+   "note": "auto: invulnérable à distance (état 375) : frappé au corps à corps seulement"
+  },
+  {
+   "name": "Moon",
+   "ids": [
+    7802
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 200 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Mob l'Éponge",
+   "ids": [
+    7872
+   ],
+   "vulnerableWhen": "resistBelow:100",
+   "note": "auto: résistances 100 % : frappé seulement quand elles tombent sous 100 %"
+  },
+  {
+   "name": "Reine Écarlate",
+   "ids": [
+    8278
+   ],
+   "actions": {
+    "meleeOnlyWhen": [
+     375
+    ]
+   },
+   "note": "auto: invulnérable à distance (état 375) : frappé au corps à corps seulement; état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Reine Écarlate (8278) : quand TR31977 > Reine Écarlate (8278) : quand état 6643 posé)"
+  },
+  {
+   "name": "Princesse Maudite",
+   "ids": [
+    8279
+   ],
+   "actions": {
+    "rangeOnlyWhen": [
+     376
+    ]
+   },
+   "note": "auto: invulnérable au corps à corps (état 376) : frappé à distance seulement; état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  }
+ ],
+ "wait": [
+  {
+   "id": 107,
+   "name": "Hell Mina",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Hell Mina (107) : quand début de tour > Hell Mina (107) : quand CDF)"
+  },
+  {
+   "id": 423,
+   "name": "Kralamoure Géant",
+   "why": "auto: résistances 900 % et aucune baisse dans les données"
+  },
+  {
+   "id": 1051,
+   "name": "Gourlo le Terrible",
+   "why": "auto: résistances 200 % et aucune baisse dans les données"
+  },
+  {
+   "id": 1071,
+   "name": "Silf le Rasboul Majeur",
+   "why": "auto: résistances 200 % et aucune baisse dans les données"
+  },
+  {
+   "id": 2877,
+   "name": "Ben le Ripate",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ben le Ripate (2877) invoque Hamrack (2955))"
+  },
+  {
+   "id": 2924,
+   "name": "Obsidiantre",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Obsidiantre (2924) : quand PMD)"
+  },
+  {
+   "id": 2967,
+   "name": "Tengu Givrefoux",
+   "why": "auto: état 56 posé par Croquette (2677) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Toison givrée (2684) niv.1 quand il le lance"
+  },
+  {
+   "id": 2968,
+   "name": "Korriandre",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Korriandre (2968) : quand EK:i,F2969,E279)"
+  },
+  {
+   "id": 3409,
+   "name": "Sylargh",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Sylargh (3409) : quand début de tour > Sylargh (3409) : quand mort)"
+  },
+  {
+   "id": 3564,
+   "name": "Ombre",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé; Ombre (3564) : quand état 536 retiré)"
+  },
+  {
+   "id": 3828,
+   "name": "Protozorreur",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 3835,
+   "name": "Vortex",
+   "why": "auto: état 56 posé par Action ! (5060) niv.1 pendant 1 tour(s), quand : Vortex (3835) : quand ATB ; retiré par : à la fin de la durée; état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 4263,
+   "name": "Chalœil",
+   "why": "auto: état 56 posé par Jeu du Chalœil (6231) niv.1 pendant 20 tour(s), quand : dès son arrivée ; retiré par : à la fin de la durée"
+  },
+  {
+   "id": 4453,
+   "name": "Larve de Koutoulou",
+   "why": "auto: état 56 posé par Horreur Cosmique (6751) niv.3 pendant 1 tour(s), quand : Larve de Koutoulou (4453) : quand début de tour ; retiré par : à la fin de la durée"
+  },
+  {
+   "id": 4744,
+   "name": "Tal Kasha",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Tal Kasha (4744) : quand état 74 posé > Tal Kasha (4744) : glyphe/piège posé)"
+  },
+  {
+   "id": 4803,
+   "name": "Comte Razof",
+   "why": "auto: résistances 100 % et aucune baisse dans les données"
+  },
+  {
+   "id": 4967,
+   "name": "Ilyzaelle",
+   "why": "auto: état 555 posé par Défense des Rois (9048) niv.1 pendant 3 tour(s), quand : Ilyzaelle (4967) : quand dégâts subis ; retiré par : à la fin de la durée; état 555 posé par Défense des Rois (9048) niv.2 pendant 3 tour(s), quand : Ilyzaelle (4967) : quand dégâts subis > Ilyzaelle (4967) : quand fin de tour > Ilyzaelle (4967) : quand dégâts subis ; retiré par : à la fin de la durée"
+  },
+  {
+   "id": 5100,
+   "name": "Solar",
+   "why": "auto: état 575 posé par Aurore (9436) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Zénith (9437) niv.1 quand Solar (5100) : quand début de tour; Crépuscule (9438) niv.1 quand Solar (5100) : quand début de tour > Solar (5100) : quand début de tour; Nadir (9439) niv.1 quand Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour; état 576 posé par Zénith (9437) niv.1 (sans durée), quand : Solar (5100) : quand début de tour ; retiré par : Aurore (9436) niv.1 quand il le lance; Crépuscule (9438) niv.1 quand Solar (5100) : quand début de tour > Solar (5100) : quand début de tour; Nadir (9439) niv.1 quand Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour; état 577 posé par Crépuscule (9438) niv.1 (sans durée), quand : Solar (5100) : quand début de tour > Solar (5100) : quand début de tour ; retiré par : Aurore (9436) niv.1 quand il le lance; Zénith (9437) niv.1 quand Solar (5100) : quand début de tour; Nadir (9439) niv.1 quand Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour"
+  },
+  {
+   "id": 5319,
+   "name": "Dazak Martegel",
+   "why": "auto: résistances 105 % et aucune baisse dans les données"
+  },
+  {
+   "id": 5664,
+   "name": "Croqueleur",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 5673,
+   "name": "Dathura",
+   "why": "auto: état 56 posé par Éclosion florale (12006) niv.2 pendant 1 tour(s), quand : Dathura (5673) : quand début de tour > Dathura (5673) invoque Bourgeon de Dathura (5674) > Bourgeon de Dathura (5674) : quand état 978 posé ; retiré par : à la fin de la durée"
+  },
+  {
+   "id": 5682,
+   "name": "Corbeau Noir",
+   "why": "auto: état 56 posé par Panache (12059) niv.1 pendant 10 tour(s), quand : dès son arrivée ; retiré par : à la fin de la durée; résistances 100 % et aucune baisse dans les données"
+  },
+  {
+   "id": 5684,
+   "name": "Agonie la Déterrée",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Agonie la Déterrée (5684) invoque Cristal Malakite (5685) > Cristal Malakite (5685) : quand état 1105 posé)"
+  },
+  {
+   "id": 5688,
+   "name": "Léorictus le Roi Grimaçant",
+   "why": "auto: état 56 posé par Règne du Roi Fou (12162) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Démence IV / Impatience IV (12185) niv.1 quand Léorictus le Roi Grimaçant (5688) : quand état 1074 posé"
+  },
+  {
+   "id": 5990,
+   "name": "Misère",
+   "why": "auto: état 56 posé par Appel du Vautour (15244) niv.1 pendant 1 tour(s), quand : Misère (5990) : quand TR15548 ; retiré par : à la fin de la durée"
+  },
+  {
+   "id": 6014,
+   "name": "Guerre",
+   "why": "auto: état 56 posé par Arsenal (15247) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Arsenal (15247) niv.3 quand Guerre (6014) : quand début de tour"
+  },
+  {
+   "id": 6249,
+   "name": "Founoroshi",
+   "why": "auto: état 56 posé par Maître artifouxier (16760) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Maître artifouxier (16859) niv.1 quand Founoroshi (6249) : quand début de tour"
+  },
+  {
+   "id": 6388,
+   "name": "Shogun Tofugawa",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Shogun Tofugawa (6388) : quand état 2020 posé)"
+  },
+  {
+   "id": 6394,
+   "name": "Koumiho",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 6472,
+   "name": "Roi Imagami",
+   "why": "auto: état 56 posé par Lotus du Wukang (18419) niv.1 pendant 4 tour(s), quand : Roi Imagami (6472) : quand TR18414 ; retiré par : Kabuki (18415) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Shinlam (6491) > Shinlam (6491) : quand fin de tour; Buvard (18424) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Rokoram (6495) > Rokoram (6495) : quand fin de tour; Forêt Noire (18432) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Mabram (6494) > Mabram (6494) : quand fin de tour; Sarugaku (18441) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Tsunam (6492) > Tsunam (6492) : quand fin de tour; Kyōgen (18448) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Fugokam (6493) > Fugokam (6493) : quand fin de tour; Lotus du Wukang (18418) niv.1 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.2 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.3 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.4 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.5 quand Roi Imagami (6472) : quand TR18414; état 56 posé par Lotus triple épaisseur (18519) niv.4 pendant 5 tour(s), quand : Roi Imagami (6472) : quand TR18505 ; retiré par : Kabuki (18415) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Shinlam (6491) > Shinlam (6491) : quand fin de tour; Buvard (18424) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Rokoram (6495) > Rokoram (6495) : quand fin de tour; Forêt Noire (18432) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Mabram (6494) > Mabram (6494) : quand fin de tour; Sarugaku (18441) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Tsunam (6492) > Tsunam (6492) : quand fin de tour; Kyōgen (18448) niv.2 quand Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Fugokam (6493) > Fugokam (6493) : quand fin de tour; Lotus du Wukang (18418) niv.1 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.2 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.3 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.4 quand Roi Imagami (6472) : quand TR18414; Lotus du Wukang (18418) niv.5 quand Roi Imagami (6472) : quand TR18414"
+  },
+  {
+   "id": 6478,
+   "name": "Reine Amirukam",
+   "why": "auto: état 56 posé par Lotus du Wukin (18455) niv.1 pendant 4 tour(s), quand : Reine Amirukam (6478) : quand TR18414 ; retiré par : Bunraku (18389) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imushin (6484) > Imushin (6484) : quand fin de tour; Terre Pure (18410) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imorok (6488) > Imorok (6488) : quand fin de tour; Bois Blancs (18400) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imiyama (6487) > Imiyama (6487) : quand fin de tour; Dengaku (18406) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imetsu (6485) > Imetsu (6485) : quand fin de tour; Hadaka Matsuri (18393) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imafugo (6486) > Imafugo (6486) : quand fin de tour; état 56 posé par Lotus triple épaisseur (18510) niv.4 pendant 5 tour(s), quand : Reine Amirukam (6478) : quand TR18505 ; retiré par : Bunraku (18389) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imushin (6484) > Imushin (6484) : quand fin de tour; Terre Pure (18410) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imorok (6488) > Imorok (6488) : quand fin de tour; Bois Blancs (18400) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imiyama (6487) > Imiyama (6487) : quand fin de tour; Dengaku (18406) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imetsu (6485) > Imetsu (6485) : quand fin de tour; Hadaka Matsuri (18393) niv.2 quand Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imafugo (6486) > Imafugo (6486) : quand fin de tour"
+  },
+  {
+   "id": 6654,
+   "name": "Kabahal",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)"
+  },
+  {
+   "id": 7210,
+   "name": "Belladone",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 7222,
+   "name": "Cire Momore",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Cire Momore (7222) : quand CI > Cire Momore (7222) : quand CMPARR|M|TP|PT|EOFF8)"
+  },
+  {
+   "id": 7785,
+   "name": "Blop Multicolore Royal",
+   "why": "auto: résistances 100 % et aucune baisse dans les données"
+  },
+  {
+   "id": 7795,
+   "name": "Coffre des Forgerons",
+   "why": "auto: état 56 posé par Avarice (28806) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Avarisme (28812) niv.3 quand Coffre des Forgerons (7795) : quand fin de tour"
+  },
+  {
+   "id": 7852,
+   "name": "Tofu Royal",
+   "why": "auto: état 56 posé par Tofulcamp (29243) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Tofulcamp (29245) niv.1 quand Tofu Royal (7852) : quand fin de tour"
+  },
+  {
+   "id": 7879,
+   "name": "Chafer Rōnin",
+   "why": "auto: état 56 posé par Ossuaire (29391) niv.2 (sans durée), quand : Chafer Rōnin (7879) : quand TR29389 ; retiré par : Ossuaire (29393) niv.2 quand Chafer Rōnin (7879) : glyphe/piège posé > Chafer Rōnin (7879) : quand début de tour; état 56 posé par Ossuaire (29386) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Ossuaire (29393) niv.2 quand Chafer Rōnin (7879) : glyphe/piège posé > Chafer Rōnin (7879) : quand début de tour"
+  },
+  {
+   "id": 7896,
+   "name": "Koulosse",
+   "why": "auto: résistances 100 % et aucune baisse dans les données"
+  },
+  {
+   "id": 7906,
+   "name": "Crocabulia",
+   "why": "auto: état 56 posé par Coquillettes Ula (29537) niv.1 (sans durée), quand : dès son arrivée ; retiré par : Coquillettes Ula (29537) niv.4 quand Crocabulia (7906) : quand état 5363 posé"
+  },
+  {
+   "id": 7925,
+   "name": "Minotoror",
+   "why": "auto: résistances 100 % et aucune baisse dans les données"
+  },
+  {
+   "id": 8037,
+   "name": "Déchireuse",
+   "why": "auto: état 56 posé par La saison du plus fort (30919) niv.1 (sans durée), quand : dès son arrivée ; retiré par : La saison du plus fort (30919) niv.7 quand Déchireuse (8037) : quand début de tour"
+  },
+  {
+   "id": 8047,
+   "name": "Vénérable Endormi",
+   "why": "auto: état 6298 (Endormi) : rien dans les données ne le retire d'une façon que le bot peut provoquer; état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 8052,
+   "name": "Supervizœuf",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Supervizœuf (8052) : quand état 6279 posé; Supervizœuf (8052) invoque Balebz (8048) > Balebz (8048) : quand début de tour > Balebz (8048) invoque Balebz perturbé (8085) > Balebz perturbé (8085) : quand fin de tour)"
+  },
+  {
+   "id": 8316,
+   "name": "Sentinelle de la Cour",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 8317,
+   "name": "Gardien du Clos",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  },
+  {
+   "id": 8318,
+   "name": "Veilleur de l'Ouvrage",
+   "why": "auto: état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": 107,
+   "name": "Hell Mina",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Hell Mina (107) : quand début de tour > Hell Mina (107) : quand CDF)"
+   ]
+  },
+  {
+   "id": 423,
+   "name": "Kralamoure Géant",
+   "why": [
+    "résistances 900 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 1051,
+   "name": "Gourlo le Terrible",
+   "why": [
+    "résistances 200 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 1071,
+   "name": "Silf le Rasboul Majeur",
+   "why": [
+    "résistances 200 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 2877,
+   "name": "Ben le Ripate",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ben le Ripate (2877) invoque Hamrack (2955))"
+   ]
+  },
+  {
+   "id": 2924,
+   "name": "Obsidiantre",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Obsidiantre (2924) : quand PMD)"
+   ]
+  },
+  {
+   "id": 2968,
+   "name": "Korriandre",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Korriandre (2968) : quand EK:i,F2969,E279)"
+   ]
+  },
+  {
+   "id": 3409,
+   "name": "Sylargh",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Sylargh (3409) : quand début de tour > Sylargh (3409) : quand mort)"
+   ]
+  },
+  {
+   "id": 3564,
+   "name": "Ombre",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé; Ombre (3564) : quand état 536 retiré)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé; Ombre (3564) : quand état 536 retiré)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé; Ombre (3564) : quand état 536 retiré)"
+   ]
+  },
+  {
+   "id": 3828,
+   "name": "Protozorreur",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 3835,
+   "name": "Vortex",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 4744,
+   "name": "Tal Kasha",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Tal Kasha (4744) : quand état 74 posé > Tal Kasha (4744) : glyphe/piège posé)"
+   ]
+  },
+  {
+   "id": 4803,
+   "name": "Comte Razof",
+   "why": [
+    "résistances 100 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 5319,
+   "name": "Dazak Martegel",
+   "why": [
+    "résistances 105 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 5664,
+   "name": "Croqueleur",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 5682,
+   "name": "Corbeau Noir",
+   "why": [
+    "résistances 100 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 5684,
+   "name": "Agonie la Déterrée",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Agonie la Déterrée (5684) invoque Cristal Malakite (5685) > Cristal Malakite (5685) : quand état 1105 posé)"
+   ]
+  },
+  {
+   "id": 6388,
+   "name": "Shogun Tofugawa",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Shogun Tofugawa (6388) : quand état 2020 posé)"
+   ]
+  },
+  {
+   "id": 6394,
+   "name": "Koumiho",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 6654,
+   "name": "Kabahal",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé; Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)"
+   ]
+  },
+  {
+   "id": 7210,
+   "name": "Belladone",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 7222,
+   "name": "Cire Momore",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Cire Momore (7222) : quand CI > Cire Momore (7222) : quand CMPARR|M|TP|PT|EOFF8)"
+   ]
+  },
+  {
+   "id": 7785,
+   "name": "Blop Multicolore Royal",
+   "why": [
+    "résistances 100 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 7896,
+   "name": "Koulosse",
+   "why": [
+    "résistances 100 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 7925,
+   "name": "Minotoror",
+   "why": [
+    "résistances 100 % et aucune baisse dans les données"
+   ]
+  },
+  {
+   "id": 8047,
+   "name": "Vénérable Endormi",
+   "why": [
+    "état 6298 (Endormi) : rien dans les données ne le retire d'une façon que le bot peut provoquer",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer",
+    "état 6298 (Endormi) : rien dans les données ne le retire d'une façon que le bot peut provoquer",
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 8052,
+   "name": "Supervizœuf",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Supervizœuf (8052) : quand état 6279 posé; Supervizœuf (8052) invoque Balebz (8048) > Balebz (8048) : quand début de tour > Balebz (8048) invoque Balebz perturbé (8085) > Balebz perturbé (8085) : quand fin de tour)"
+   ]
+  },
+  {
+   "id": 8278,
+   "name": "Reine Écarlate",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer (Reine Écarlate (8278) : quand TR31977 > Reine Écarlate (8278) : quand état 6643 posé)"
+   ]
+  },
+  {
+   "id": 8279,
+   "name": "Princesse Maudite",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 8316,
+   "name": "Sentinelle de la Cour",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 8317,
+   "name": "Gardien du Clos",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  },
+  {
+   "id": 8318,
+   "name": "Veilleur de l'Ouvrage",
+   "why": [
+    "état 56 (Invulnérable) : rien dans les données ne le retire d'une façon que le bot peut provoquer"
+   ]
+  }
+ ]
+}

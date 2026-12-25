@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.contribution;
+
+option csharp_namespace = "Dofus.Game";
+
+message GuildContributeResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+    RESULT_VALUE_4 = 4;
+    RESULT_VALUE_5 = 5;
+    RESULT_VALUE_6 = 6;
+    RESULT_VALUE_7 = 7;
+  }
+  int64 contribution = 1;
+  .com.ankama.dofus.server.game.protocol.guild.contribution.GuildContributeResponse.Result result = 2;
+  int32 contribution_left = 3;
+}
+
+message GuildContributionLeftEvent {
+  int32 contribution_left = 1;
+}
+
+message GuildContributeRequest {
+  int32 contribution = 1;
+}

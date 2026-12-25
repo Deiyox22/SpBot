@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.server;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message ServerSettingsEvent {
+  bool spectator_lock_enabled = 1;
+  int32 community_id = 2;
+  int32 field_3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.ServerType game_type = 4;
+  string language = 5;
+  int32 unknown6 = 6;
+  bool is_mono_account = 7;
+}
+
+message ServerExperienceModifierEvent {
+  enum Unnamed_cppf {
+    UNNAMED_CPPF_VALUE_0 = 0;
+    UNNAMED_CPPF_VALUE_1 = 1;
+    UNNAMED_CPPF_VALUE_2 = 2;
+    UNNAMED_CPPF_VALUE_3 = 3;
+    UNNAMED_CPPF_VALUE_4 = 4;
+    UNNAMED_CPPF_VALUE_5 = 5;
+    UNNAMED_CPPF_VALUE_6 = 6;
+    UNNAMED_CPPF_VALUE_7 = 7;
+    UNNAMED_CPPF_VALUE_8 = 8;
+  }
+  int32 limit_received_experience = 1;
+  int32 achievement_xp_bonus_percent = 2;
+  int32 xp_bonus_percent = 3;
+  .com.ankama.dofus.server.game.protocol.server.ServerExperienceModifierEvent.Unnamed_cppf unknown4 = 4;
+}

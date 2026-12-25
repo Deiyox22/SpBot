@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.map;
+
+option csharp_namespace = "Dofus.Game";
+
+message PlayAnimationOnMapEvent {
+  enum Unnamed_cqyv {
+    UNNAMED_CQYV_VALUE_0 = 0;
+    UNNAMED_CQYV_VALUE_1 = 1;
+    UNNAMED_CQYV_VALUE_2 = 2;
+    UNNAMED_CQYV_VALUE_3 = 3;
+  }
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.map.PlayAnimationOnMapEvent.Unnamed_cqyv unknown3 = 3;
+}

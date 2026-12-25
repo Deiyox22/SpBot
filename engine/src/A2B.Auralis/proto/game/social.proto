@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.social;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message JoinSpouseRequest {
+}
+
+message SpouseInformationEvent {
+  message Online {
+    bool in_fight = 1;
+    int32 area_id = 2;
+    bool following = 3;
+    int64 map_id = 4;
+    int32 sub_area_id = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 1;
+  int64 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 3;
+  .com.ankama.dofus.server.game.protocol.social.SpouseInformationEvent.Online online_value = 4;
+  .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 6;
+  string character_name = 7;
+  int32 breed_id = 8;
+  int64 unknown9 = 9;
+  int32 level = 10;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild = 12;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook entity_look = 13;
+}
+
+message SetMoodEvent {
+  enum SetMoodResult {
+    SET_MOOD_RESULT_OK = 0;
+    SET_MOOD_RESULT_ERROR_UNKNOWN = 1;
+    SET_MOOD_RESULT_ERROR_FLOOD = 2;
+  }
+  int32 smiley_id = 2;
+  .com.ankama.dofus.server.game.protocol.social.SetMoodEvent.SetMoodResult result_value = 3;
+}
+
+message SetCommunityChannelRequest {
+  int32 community_id = 1;
+}
+
+message AdditionalSmileyEvent {
+  repeated int32 pack_ids = 1;
+}
+
+message SmileyRequest {
+  int32 smiley_id = 2;
+}
+
+message SpouseInformationRequest {
+}
+
+message SpouseStatusEvent {
+  bool has_spouse = 2;
+}
+
+message AlignmentRankUpdateEvent {
+  bool unknown1 = 1;
+  bool unknown2 = 2;
+  int32 alignment_rank = 3;
+}
+
+message MoodUpdateEvent {
+  int32 smiley_id = 1;
+  int64 account_id = 2;
+  int64 character_id = 3;
+}
+
+message PvpEnableSetRequest {
+  bool enable = 2;
+}
+
+message DiceRollRequest {
+  int32 dice_count = 2;
+  int32 face_count = 3;
+}
+
+message CommunityChannelEvent {
+  int32 unknown1 = 1;
+}
+
+message SelfAttackableStatusUpdateEvent {
+  int32 role = 1;
+  int32 picto_score = 2;
+  .com.ankama.dofus.server.game.protocol.common.AttackableStatus status = 3;
+  int64 probation_time = 4;
+}
+
+message SetMoodRequest {
+  int32 smiley_id = 1;
+}
+
+message JoinFriendRequest {
+  enum Unnamed_cpmw {
+    UNNAMED_CPMW_VALUE_0 = 0;
+    UNNAMED_CPMW_VALUE_1 = 1;
+    UNNAMED_CPMW_VALUE_2 = 2;
+    UNNAMED_CPMW_VALUE_3 = 3;
+  }
+  int64 actor_id = 1;
+  .com.ankama.dofus.server.game.protocol.social.JoinFriendRequest.Unnamed_cpmw unknown2 = 2;
+  string unknown3 = 3;
+}
+
+message SmileyEvent {
+  int32 smiley_id = 1;
+  int64 account_id = 2;
+  int32 cell_id = 4;
+  int64 character_id = 5;
+}
+
+message PlayersMapAttackableStatusUpdateEvent {
+  message AttackableStatus {
+    int32 picto_score = 1;
+    .com.ankama.dofus.server.game.protocol.common.AttackableStatus status = 2;
+    int32 unknown3 = 3;
+    int64 character_id = 4;
+    int32 unknown5 = 5;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.social.PlayersMapAttackableStatusUpdateEvent.AttackableStatus pvp_players = 1;
+}
+
+message SubscribeSpouseCompassRequest {
+  bool enable = 1;
+}

@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.connection;
+
+option csharp_namespace = "Dofus.Game";
+
+message OptionalFeaturesEvent {
+  repeated int32 unknown2 = 2;
+  repeated int32 features = 3;
+}
+
+message PingRequest {
+  bool unknown1 = 1;
+  bool quiet = 2;
+}
+
+message GameIdentificationRequest {
+  string language_code = 1;
+  string ticket_key = 3;
+}
+
+message AlreadyConnectedEvent {
+}
+
+message ReconnectToGameServerEvent {
+  bool valid_token = 1;
+  string token = 2;
+  int32 server_id = 3;
+}
+
+message ReloginTokenEvent {
+  string token = 1;
+  bool valid_token = 2;
+}
+
+message AuthenticationTicketAcceptedEvent {
+}
+
+message PongEvent {
+  bool quiet = 4;
+}
+
+message QueueStatusEvent {
+  int32 total = 1;
+  int32 position = 3;
+}
+
+message AuthenticationTicketRefusedEvent {
+}
+
+message ReloginRequest {
+}

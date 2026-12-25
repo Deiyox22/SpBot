@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.hall;
+
+option csharp_namespace = "Dofus.Game";
+
+message SelectedGuildHallUpdateEvent {
+  repeated string unknown1 = 1;
+  int32 guild_hall_id = 3;
+}
+
+message Unnamed_crtm {
+  bool field_1 = 1;
+}
+
+message Unnamed_crtn {
+  bool field_1 = 1;
+}
+
+message GuildHallSelectRequest {
+}
+
+message GuildHallThemeSelectRequest {
+  int32 theme_id = 1;
+  int32 unknown2 = 2;
+}

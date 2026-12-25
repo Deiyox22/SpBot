@@ -1,0 +1,41 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+350 Sort 350 g2 AP2 range 1-8 2/turn 1/target
+369 Foudroiement de Grunob g3 AP3 range 0-0 1/turn every 3 turns no-los
+366 Marteau de Moon g2 AP3 range 3-7 1/turn every 3 turns
+364 Boomerang Perfide g2 AP3 range 4-8 1/turn every 4 turns
+24011 Mantiscroc g3 AP3 range 0-4 1/turn every 3 turns
+24015 Kannibulle g3 AP3 range 2-8+ 1/turn every 3 turns
+14393 Fétiches Calcinés g1 AP3 range 1-6+ 2/turn
+32445 Flèche Explosive g3 AP3 range 4-7+ 3/turn
+32460 Flèche du Jugement g1 AP4 range 3-9+ 2/turn 2/target
+32455 Flèche Vagabonde g3 AP3 range 1-8+ 2/turn line
+23750 Muspel g3 AP4 range 1-63 1/turn every 2 turns no-los
+13292 Sables du Temps g1 AP4 range 1-6+ 1/turn
+32429 Flèche Perforante g2 AP4 range 3-9+ 1/turn line
+32459 Carreaux Destructeurs g2 AP4 range 1-3 2/turn line
+13874 Turbine g3 AP3 range 0-7+ 2/turn
+18651 Sort 18651 g2 AP3 range 1-3 1/turn every 5 turns
+30220 Sort 30220 g3 AP4 range 0-2 1/turn
+13527 Ronces Agressives g3 AP4 range 1-6+ 2/turn 1/target
+30221 Sort 30221 g1 AP4 range 0-6 1/turn
+25880 Mot Fleuri g2 AP4 range 0-6+ 2/turn
+13858 Sabotage g3 AP3 range 0-6 2/turn
+13826 Vapor g1 AP3 range 0-7 3/turn
+24039 Main de Pandawa g1 AP5 range 1-5 1/turn every 5 turns
+12734 Absorption g3 AP3 range 1-6 3/turn 2/target
+32437 Œil de Taupe g3 AP3 range 3-6+ 1/turn
+12796 Flasque Explosive g3 AP2 range 1-8 1/turn line
+13796 Battue g1 AP3 range 0-6 2/turn
+14273 Gisement g1 AP3 range 0-8 1/turn
+30233 Sort 30233 g1 AP4 range 1-5 1/turn every 2 turns
+12741 Sort 12741 g2 AP4 range 1-1 1/turn every 3 turns no-los
+31122 Souffle Draconique g3 AP3 range 1-7 2/turn line
+25860 Mot Turbulent g3 AP4 range 0-4+ 1/turn
+13119 Épée Destructrice g3 AP4 range 1-4 2/turn line
+30285 Sort 30285 g2 AP3 range 0-0 2/turn
+12904 Sournoiserie g3 AP3 range 1-8 3/turn 2/target line
+13144 Tumulte g1 AP3 range 0-6 1/turn
+32439 Flèche Ralentissante g2 AP4 range 1-6+ 1/turn line
+12917 Attaque Mortelle g1 AP4 range 1-2 3/turn 2/target
+12723 Furie g2 AP3 range 0-2 2/turn
+30515 Sort 30515 g5 AP4 range 4-8 1/turn every 6 turns

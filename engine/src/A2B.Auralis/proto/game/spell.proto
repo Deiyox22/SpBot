@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.spell;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message SpellVariantActivationEvent {
+  bool effective = 1;
+  int32 spell_id = 2;
+}
+
+message RemoveSpellModifierEvent {
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierAction action_type = 1;
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierType modifier_type = 3;
+  int32 spell_id = 4;
+  int64 actor_id = 5;
+}
+
+message ApplySpellModifierEvent {
+  .com.ankama.dofus.server.game.protocol.common.SpellModifier modifier = 1;
+  int64 actor_id = 2;
+}
+
+message SpellVariantActivationRequest {
+  int32 spell_id = 2;
+}
+
+message ForgettableSpellsEvent {
+  enum ForgettableSpellsAction {
+    FORGETTABLE_SPELLS_ACTION_DISPATCH = 0;
+    FORGETTABLE_SPELLS_ACTION_UPDATE = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.spell.ForgettableSpellsEvent.ForgettableSpellsAction action_value = 2;
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem spells = 3;
+}
+
+message ForgettableSpellActionRequest {
+  enum ForgettableSpellAction {
+    FORGETTABLE_SPELL_ACTION_FORGET = 0;
+    FORGETTABLE_SPELL_ACTION_EQUIP = 1;
+    FORGETTABLE_SPELL_ACTION_REMOVE = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.spell.ForgettableSpellActionRequest.ForgettableSpellAction action = 1;
+  int32 spell_id = 3;
+}
+
+message ForgettableSpellEquipmentSlotsEvent {
+  int32 quantity = 2;
+}
+
+message SpellsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem human_spells = 1;
+  bool spell_visualisation = 2;
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem mutant_spells = 3;
+}
+
+message ForgettableSpellDeletionEvent {
+  enum ForgettableSpellDeletionReason {
+    FORGETTABLE_SPELL_DELETION_REASON_UNKNOWN = 0;
+    FORGETTABLE_SPELL_DELETION_REASON_ADMIN_COMMAND_REQUEST = 1;
+    FORGETTABLE_SPELL_DELETION_REASON_FORGOTTEN = 2;
+    FORGETTABLE_SPELL_DELETION_REASON_DISABLED = 3;
+    FORGETTABLE_SPELL_DELETION_REASON_NOT_FOUND = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.spell.ForgettableSpellDeletionEvent.ForgettableSpellDeletionReason reason = 1;
+  repeated int32 spells = 2;
+}
+
+message SpellItem {
+  enum Type {
+    TYPE_VALUE_0 = 0;
+    TYPE_VALUE_1 = 1;
+    TYPE_VALUE_2 = 2;
+    TYPE_VALUE_3 = 3;
+    TYPE_VALUE_4 = 4;
+    TYPE_VALUE_5 = 5;
+    TYPE_VALUE_6 = 6;
+    TYPE_VALUE_7 = 7;
+    TYPE_VALUE_8 = 8;
+    TYPE_VALUE_9 = 9;
+    TYPE_VALUE_10 = 10;
+  }
+  .com.ankama.dofus.server.game.protocol.spell.SpellItem.Type spell_type = 2;
+  int32 spell_id = 3;
+  bool available = 4;
+  int32 grade = 5;
+}

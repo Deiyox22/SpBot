@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alliance.member;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message AllianceInvitationRequest {
+  int64 character_id = 1;
+}
+
+message AllianceLeftEvent {
+  enum Unnamed_cumz {
+    UNNAMED_CUMZ_VALUE_0 = 0;
+    UNNAMED_CUMZ_VALUE_1 = 1;
+    UNNAMED_CUMZ_VALUE_2 = 2;
+    UNNAMED_CUMZ_VALUE_3 = 3;
+    UNNAMED_CUMZ_VALUE_4 = 4;
+    UNNAMED_CUMZ_VALUE_5 = 5;
+    UNNAMED_CUMZ_VALUE_6 = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.alliance.member.AllianceLeftEvent.Unnamed_cumz unknown1 = 1;
+}
+
+message AllianceInvitationAnswerRequest {
+  bool accepted = 3;
+}
+
+message AllianceMembershipEvent {
+  int32 rank_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 3;
+}
+
+message AllianceMemberUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.AllianceMemberInformation member = 2;
+}
+
+message AllianceInvitationStateRecruitedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupInvitationState invitation_state = 1;
+}
+
+message AllianceInvitedEvent {
+  string recruiter_name = 1;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 2;
+}
+
+message AllianceMemberLeavingEvent {
+  bool kicked = 1;
+  int64 member_id = 3;
+}
+
+message AllianceKickRequest {
+  int64 kicked_id = 2;
+}
+
+message AllianceInvitationStateRecruiterEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupInvitationState invitation_state = 2;
+  string recruited_name = 4;
+}
+
+message AllianceJoinedEvent {
+  int32 rank_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 3;
+}

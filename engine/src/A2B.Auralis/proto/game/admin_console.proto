@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.admin.console;
+
+option csharp_namespace = "Dofus.Game";
+
+message Command {
+  string unknown1 = 1;
+  string alias = 2;
+  string unknown3 = 3;
+}
+
+message ConsoleCommand {
+  bool quiet = 1;
+  string content = 2;
+}
+
+message CommandSummary {
+  repeated .com.ankama.dofus.server.game.protocol.admin.console.Command commands = 1;
+}
+
+message ConsoleEnd {
+  bool success = 1;
+}
+
+message ConsoleMessage {
+  enum Type {
+    TYPE_TEXT = 0;
+    TYPE_INFO = 1;
+    TYPE_ERROR = 2;
+  }
+  string content = 1;
+  .com.ankama.dofus.server.game.protocol.admin.console.ConsoleMessage.Type type_value = 2;
+}

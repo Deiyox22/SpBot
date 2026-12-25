@@ -1,0 +1,1814 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.common;
+
+option csharp_namespace = "Dofus.Game";
+
+enum DelayedActionType {
+  DELAYED_ACTION_TYPE_DISCONNECT = 0;
+  DELAYED_ACTION_TYPE_OBJECT_USE = 1;
+  DELAYED_ACTION_TYPE_JOIN_CHARACTER = 2;
+  DELAYED_ACTION_TYPE_AGGRESSION_IMMUNE = 3;
+}
+
+enum Unnamed_ctlz {
+  UNNAMED_CTLZ_VALUE_0 = 0;
+  UNNAMED_CTLZ_VALUE_1 = 1;
+  UNNAMED_CTLZ_VALUE_2 = 2;
+  UNNAMED_CTLZ_VALUE_3 = 3;
+  UNNAMED_CTLZ_VALUE_4 = 4;
+  UNNAMED_CTLZ_VALUE_5 = 5;
+  UNNAMED_CTLZ_VALUE_6 = 6;
+}
+
+enum ChallengeMod {
+  CHALLENGE_MOD_CHALLENGE_CHOICE = 0;
+  CHALLENGE_MOD_CHALLENGE_RANDOM = 1;
+}
+
+enum ChallengeBonus {
+  CHALLENGE_BONUS_CHALLENGE_EXPERIENCE_BONUS = 0;
+  CHALLENGE_BONUS_CHALLENGE_DROP_BONUS = 1;
+}
+
+enum CharacterState {
+  CHARACTER_STATE_NOT_CONNECTED = 0;
+  CHARACTER_STATE_IN_ROLE_PLAY = 1;
+  CHARACTER_STATE_IN_FIGHT = 2;
+  CHARACTER_STATE_UNKNOWN_STATE = 3;
+}
+
+enum Alignment {
+  ALIGNMENT_UNKNOWN = 0;
+  ALIGNMENT_WITHOUT = 1;
+  ALIGNMENT_NEUTRAL = 2;
+  ALIGNMENT_ANGEL = 3;
+  ALIGNMENT_EVIL = 4;
+}
+
+enum Gender {
+  GENDER_MALE = 0;
+  GENDER_FEMALE = 1;
+}
+
+enum Hierarchy {
+  HIERARCHY_ROLE_UNAVAILABLE = 0;
+  HIERARCHY_ROLE_PLAYER = 1;
+  HIERARCHY_ROLE_MODERATOR = 2;
+  HIERARCHY_ROLE_GAME_MASTER_PADAWAN = 3;
+  HIERARCHY_ROLE_GAME_MASTER = 4;
+  HIERARCHY_ROLE_ADMIN = 5;
+  HIERARCHY_ROLE_UNKNOWN_SPECIAL_USER = 6;
+}
+
+enum AttackableStatus {
+  ATTACKABLE_STATUS_NON_ATTACKABLE = 0;
+  ATTACKABLE_STATUS_PVP_ENABLED_ATTACKABLE = 1;
+  ATTACKABLE_STATUS_PVP_ENABLED_NON_ATTACKABLE = 2;
+  ATTACKABLE_STATUS_AVA_ENABLED_ATTACKABLE = 3;
+  ATTACKABLE_STATUS_AVA_ENABLED_NON_ATTACKABLE = 4;
+  ATTACKABLE_STATUS_AVA_DISQUALIFIED = 5;
+  ATTACKABLE_STATUS_AVA_PREQUALIFIED_ATTACKABLE = 6;
+}
+
+enum Restriction {
+  RESTRICTION_CANNOT_BE_ATTACKED = 0;
+  RESTRICTION_CANNOT_BE_CHALLENGED = 1;
+  RESTRICTION_CANNOT_TRADE = 2;
+  RESTRICTION_CANNOT_BE_ATTACKED_BY_MUTANT = 3;
+  RESTRICTION_CANNOT_RUN = 4;
+  RESTRICTION_FORCE_SLOW_WALK = 5;
+  RESTRICTION_CANNOT_MINIMIZE = 6;
+  RESTRICTION_CANNOT_MOVE = 7;
+  RESTRICTION_CANNOT_ATTACK = 8;
+  RESTRICTION_CANNOT_CHALLENGE = 9;
+  RESTRICTION_CANNOT_EXCHANGE = 10;
+  RESTRICTION_CANNOT_ATTACK_AS_MUTANT = 11;
+  RESTRICTION_CANNOT_CHAT = 12;
+  RESTRICTION_CANNOT_USE_OBJECT = 13;
+  RESTRICTION_CANNOT_USE_TAX_COLLECTOR = 14;
+  RESTRICTION_CANNOT_USE_INTERACTIVE = 15;
+  RESTRICTION_CANNOT_SPEAK_TO_NPC = 16;
+  RESTRICTION_CANNOT_CHANGE_ZONE = 17;
+  RESTRICTION_CANNOT_ATTACK_MONSTER = 18;
+}
+
+enum DialogType {
+  DIALOG_TYPE_DIALOG_BOOK = 0;
+  DIALOG_TYPE_DIALOG_DIALOG = 1;
+  DIALOG_TYPE_DIALOG_LOCKABLE = 2;
+  DIALOG_TYPE_DIALOG_PURCHASABLE = 3;
+  DIALOG_TYPE_DIALOG_GUILD_INVITATION = 4;
+  DIALOG_TYPE_DIALOG_GUILD_CREATE = 5;
+  DIALOG_TYPE_DIALOG_GUILD_RENAME = 6;
+  DIALOG_TYPE_DIALOG_MARRIAGE = 7;
+  DIALOG_TYPE_DIALOG_DUNGEON_MEETING = 8;
+  DIALOG_TYPE_DIALOG_SPELL_FORGET = 9;
+  DIALOG_TYPE_DIALOG_TELEPORTER = 10;
+  DIALOG_TYPE_DIALOG_EXCHANGE = 11;
+  DIALOG_TYPE_DIALOG_ALLIANCE_INVITATION = 12;
+  DIALOG_TYPE_DIALOG_ALLIANCE_CREATE = 13;
+  DIALOG_TYPE_DIALOG_ALLIANCE_RENAME = 14;
+  DIALOG_TYPE_DIALOG_HAVENBAG_MEETING = 15;
+}
+
+enum ExchangeType {
+  EXCHANGE_TYPE_VALUE_0 = 0;
+  EXCHANGE_TYPE_PLAYER_TRADE = 1;
+  EXCHANGE_TYPE_VALUE_2 = 2;
+  EXCHANGE_TYPE_VALUE_3 = 3;
+  EXCHANGE_TYPE_STORAGE = 4;
+  EXCHANGE_TYPE_VALUE_5 = 5;
+  EXCHANGE_TYPE_VALUE_6 = 6;
+  EXCHANGE_TYPE_VALUE_7 = 7;
+  EXCHANGE_TYPE_VALUE_8 = 8;
+  EXCHANGE_TYPE_VALUE_9 = 9;
+  EXCHANGE_TYPE_MULTI_CRAFT_CRAFTER = 10;
+  EXCHANGE_TYPE_MULTI_CRAFT_CUSTOMER = 11;
+  EXCHANGE_TYPE_VALUE_12 = 12;
+  EXCHANGE_TYPE_VALUE_13 = 13;
+  EXCHANGE_TYPE_VALUE_14 = 14;
+  EXCHANGE_TYPE_VALUE_15 = 15;
+  EXCHANGE_TYPE_ALLIANCE_PRISM = 17;
+  EXCHANGE_TYPE_HAVEN_BAG = 18;
+  EXCHANGE_TYPE_VALUE_19 = 19;
+  EXCHANGE_TYPE_VALUE_20 = 20;
+  EXCHANGE_TYPE_VALUE_21 = 21;
+  EXCHANGE_TYPE_VALUE_22 = 22;
+}
+
+enum FightType {
+  FIGHT_TYPE_FIGHT_TYPE_CHALLENGE = 0;
+  FIGHT_TYPE_FIGHT_TYPE_AGGRESSION = 1;
+  FIGHT_TYPE_FIGHTTYPE_PV_MA = 2;
+  FIGHT_TYPE_FIGHTTYPEM_XV_M = 3;
+  FIGHT_TYPE_FIGHTTYPE_PV_M = 4;
+  FIGHT_TYPE_FIGHTTYPE_PV_T = 5;
+  FIGHT_TYPE_FIGHTTYPE_PV_MU = 6;
+  FIGHT_TYPE_FIGHT_TYPE_PVP_ARENA = 7;
+  FIGHT_TYPE_FIGHT_TYPE_KOH = 8;
+  FIGHT_TYPE_FIGHTTYPE_PV_PR = 9;
+  FIGHT_TYPE_FIGHT_TYPE_BREACH = 10;
+}
+
+enum TeamType {
+  TEAM_TYPE_TEAM_TYPE_PLAYER = 0;
+  TEAM_TYPE_TEAM_TYPE_MONSTER = 1;
+  TEAM_TYPE_TEAM_TYPE_MUTANT = 2;
+  TEAM_TYPE_TEAM_TYPE_TAX_COLLECTOR = 3;
+  TEAM_TYPE_TEAM_TYPE_BAD_PLAYER = 4;
+  TEAM_TYPE_TEAM_TYPE_PRISM = 5;
+}
+
+enum FightOption {
+  FIGHT_OPTION_FIGHT_OPTION_SET_SECRET = 0;
+  FIGHT_OPTION_FIGHT_OPTION_SET_TO_PARTY_ONLY = 1;
+  FIGHT_OPTION_FIGHT_OPTION_SET_CLOSED = 2;
+  FIGHT_OPTION_FIGHT_OPTION_ASK_FOR_HELP = 3;
+}
+
+enum FightOutcome {
+  FIGHT_OUTCOME_RESULT_LOST = 0;
+  FIGHT_OUTCOME_RESULT_DRAW = 1;
+  FIGHT_OUTCOME_RESULT_VICTORY = 2;
+  FIGHT_OUTCOME_RESULT_TAX = 3;
+  FIGHT_OUTCOME_RESULT_DEFENDER_GROUP = 4;
+}
+
+enum FightInvisibilityState {
+  FIGHT_INVISIBILITY_STATE_INVISIBLE = 0;
+  FIGHT_INVISIBILITY_STATE_DETECTED = 1;
+  FIGHT_INVISIBILITY_STATE_VISIBLE = 2;
+}
+
+enum Team {
+  TEAM_TEAM_CHALLENGER = 0;
+  TEAM_TEAM_DEFENDER = 1;
+  TEAM_TEAM_SPECTATOR = 2;
+  TEAM_TEAM_NEUTRAL = 3;
+}
+
+enum ShortcutBar {
+  SHORTCUT_BAR_GENERAL_SHORTCUT_BAR = 0;
+  SHORTCUT_BAR_SPELL_SHORTCUT_BAR = 1;
+}
+
+enum PresetType {
+  PRESET_TYPE_CHARACTER = 0;
+  PRESET_TYPE_FORGETTABLE_SPELL = 1;
+}
+
+enum Direction {
+  DIRECTION_DIRECTION_EAST = 0;
+  DIRECTION_DIRECTION_SOUTH_EAST = 1;
+  DIRECTION_DIRECTION_SOUTH = 2;
+  DIRECTION_DIRECTION_SOUTH_WEST = 3;
+  DIRECTION_DIRECTION_WEST = 4;
+  DIRECTION_DIRECTION_NORTH_WEST = 5;
+  DIRECTION_DIRECTION_NORTH = 6;
+  DIRECTION_DIRECTION_NORTH_EAST = 7;
+}
+
+enum InventoryOrigin {
+  INVENTORY_ORIGIN_VALUE_0 = 0;
+  INVENTORY_ORIGIN_VALUE_1 = 1;
+  INVENTORY_ORIGIN_BANK = 2;
+  INVENTORY_ORIGIN_HAVEN_BAG = 3;
+}
+
+enum ObjectError {
+  OBJECT_ERROR_INVENTORY_FULL = 0;
+  OBJECT_ERROR_CANNOT_EQUIP_TWICE = 1;
+  OBJECT_ERROR_VALUE_2 = 2;
+  OBJECT_ERROR_VALUE_3 = 3;
+  OBJECT_ERROR_CANNOT_DELETE = 5;
+  OBJECT_ERROR_LEVEL_TOO_LOW = 6;
+  OBJECT_ERROR_CANNOT_UNEQUIP = 8;
+  OBJECT_ERROR_CANNOT_EQUIP_HERE = 9;
+  OBJECT_ERROR_CRITERIONS = 10;
+  OBJECT_ERROR_VALUE_11 = 11;
+  OBJECT_ERROR_LIVING_OBJECT_REFUSED_FOOD = 12;
+}
+
+enum ObjectOrigin {
+  OBJECT_ORIGIN_ORIGIN_UNDEFINED = 0;
+  OBJECT_ORIGIN_ORIGIN_QUEST = 1;
+  OBJECT_ORIGIN_VALUE_2 = 2;
+  OBJECT_ORIGIN_VALUE_3 = 3;
+}
+
+enum SocialRecruitmentType {
+  SOCIAL_RECRUITMENT_TYPE_DISABLED = 0;
+  SOCIAL_RECRUITMENT_TYPE_AUTOMATIC = 1;
+  SOCIAL_RECRUITMENT_TYPE_MANUAL = 2;
+}
+
+enum SocialApplicationState {
+  SOCIAL_APPLICATION_STATE_APPLICATION_ADDED = 0;
+  SOCIAL_APPLICATION_STATE_APPLICATION_DELETED = 1;
+  SOCIAL_APPLICATION_STATE_APPLICATION_UPDATED = 2;
+}
+
+enum ServerType {
+  SERVER_TYPE_UNDEFINED = 0;
+  SERVER_TYPE_CLASSICAL = 1;
+  SERVER_TYPE_KOLIZEUM = 2;
+  SERVER_TYPE_TOURNAMENT = 3;
+  SERVER_TYPE_EPIC = 4;
+  SERVER_TYPE_TEMPORIS = 5;
+}
+
+enum SocialGroupOperationResult {
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_OPERATION_OK = 0;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_NAME_INVALID = 1;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_ALREADY_IN_GROUP = 2;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_NAME_ALREADY_EXISTS = 3;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_LEAVE = 4;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_CANCEL = 5;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_REQUIREMENT_UNMET = 6;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_EMBLEM_INVALID = 7;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_TAG_INVALID = 8;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_TAG_ALREADY_EXISTS = 9;
+  SOCIAL_GROUP_OPERATION_RESULT_SOCIAL_GROUP_ERROR_UNKNOWN = 10;
+}
+
+enum SocialNoticeError {
+  SOCIAL_NOTICE_ERROR_SOCIAL_NOTICE_UNKNOWN_ERROR = 0;
+  SOCIAL_NOTICE_ERROR_SOCIAL_NOTICE_INVALID_RIGHTS = 1;
+  SOCIAL_NOTICE_ERROR_SOCIAL_NOTICE_COOLDOWN = 2;
+}
+
+enum SocialGroupInvitationState {
+  SOCIAL_GROUP_INVITATION_STATE_SOCIAL_GROUP_INVITATION_FAILED = 0;
+  SOCIAL_GROUP_INVITATION_STATE_SOCIAL_GROUP_INVITATION_SENT = 1;
+  SOCIAL_GROUP_INVITATION_STATE_SOCIAL_GROUP_INVITATION_CANCELED = 2;
+  SOCIAL_GROUP_INVITATION_STATE_SOCIAL_GROUP_INVITATION_OK = 3;
+}
+
+enum TaxCollectorState {
+  TAX_COLLECTOR_STATE_STATE_COLLECTING = 0;
+  TAX_COLLECTOR_STATE_STATE_WAITING_FOR_HELP = 1;
+  TAX_COLLECTOR_STATE_STATE_FIGHTING = 2;
+}
+
+enum SpellModifierAction {
+  SPELL_MODIFIER_ACTION_VALUE_0 = 0;
+  SPELL_MODIFIER_ACTION_BOOST = 1;
+  SPELL_MODIFIER_ACTION_DEBOOST = 2;
+  SPELL_MODIFIER_ACTION_SET = 3;
+}
+
+enum SpellModifierType {
+  SPELL_MODIFIER_TYPE_INVALID_MODIFICATION = 0;
+  SPELL_MODIFIER_TYPE_RANGE_BOOSTABLE = 1;
+  SPELL_MODIFIER_TYPE_DAMAGE = 2;
+  SPELL_MODIFIER_TYPE_BASE_DAMAGE = 3;
+  SPELL_MODIFIER_TYPE_HEAL_BONUS = 4;
+  SPELL_MODIFIER_TYPE_AP_COST = 5;
+  SPELL_MODIFIER_TYPE_CAST_INTERVAL = 6;
+  SPELL_MODIFIER_TYPE_CRITICAL_HIT_PROBABILITY = 7;
+  SPELL_MODIFIER_TYPE_CAST_IN_LINE = 8;
+  SPELL_MODIFIER_TYPE_LINE_OF_SIGHT = 9;
+  SPELL_MODIFIER_TYPE_MAX_CAST_PER_TURN = 10;
+  SPELL_MODIFIER_TYPE_MAX_CAST_PER_TARGET = 11;
+  SPELL_MODIFIER_TYPE_RANGE = 12;
+  SPELL_MODIFIER_TYPE_MIN_RANGE = 13;
+  SPELL_MODIFIER_TYPE_NEED_TAKEN_CELL = 14;
+  SPELL_MODIFIER_TYPE_NEED_FREE_CELL = 15;
+  SPELL_MODIFIER_TYPE_NEED_VISIBLE_ENTITY = 16;
+  SPELL_MODIFIER_TYPE_NEED_CELL_WITHOUT_PORTAL = 17;
+  SPELL_MODIFIER_TYPE_PORTAL_PROJECTION_FORBIDDEN = 18;
+  SPELL_MODIFIER_TYPE_VALUE_19 = 19;
+  SPELL_MODIFIER_TYPE_VALUE_20 = 20;
+}
+
+enum RealEstateOrder {
+  REAL_ESTATE_ORDER_PRICE_ASC = 0;
+  REAL_ESTATE_ORDER_PRICE_DSC = 1;
+}
+
+enum PartyWarning {
+  PARTY_WARNING_VALUE_0 = 0;
+  PARTY_WARNING_VALUE_1 = 1;
+}
+
+enum Teleporter {
+  TELEPORTER_TELEPORTER_ZAAP = 0;
+  TELEPORTER_TELEPORTER_SUBWAY = 1;
+  TELEPORTER_TELEPORTER_PRISM = 2;
+  TELEPORTER_TELEPORTER_HAVEN_BAG = 3;
+  TELEPORTER_TELEPORTER_ANOMALY = 4;
+  TELEPORTER_TELEPORTER_PARTY = 5;
+}
+
+message AllianceMemberInformation {
+  .com.ankama.dofus.server.game.protocol.common.Character information = 2;
+  int32 ava_role_id = 3;
+}
+
+message ShortcutOutfit {
+  string outfit_uuid = 1;
+}
+
+message PlaySpellScriptEvent {
+  int32 script_id = 1;
+}
+
+message CharacterCharacteristicValue {
+  int64 total = 1;
+}
+
+message FightOptionsInformation {
+  bool block_spectator = 1;
+  bool block_joiner_except_party = 2;
+  bool block_joiner = 3;
+  bool help_requested = 4;
+}
+
+message SocialEmblem {
+  int32 up_emblem_id = 1;
+  int32 back_emblem_color = 2;
+  int32 up_emblem_color = 3;
+  int32 back_emblem_id = 4;
+}
+
+message PrismLocalizedInformation {
+  .com.ankama.dofus.server.game.protocol.common.PrismInformation prism = 2;
+  string alliance_uid = 3;
+  int64 map_id = 5;
+  int32 sub_area_id = 6;
+  .com.ankama.dofus.server.game.protocol.common.MapCoordinates map_coordinates = 7;
+}
+
+message TaxCollectorPreset {
+  repeated .com.ankama.dofus.server.game.protocol.common.TaxCollectorOrderedSpell spells = 1;
+  string preset_uid = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic characteristics = 3;
+}
+
+message CharacterStatus {
+  enum Status {
+    STATUS_STATUS_OFFLINE = 0;
+    STATUS_STATUS_AVAILABLE = 1;
+    STATUS_STATUS_IDLE = 2;
+    STATUS_STATUS_AFK = 3;
+    STATUS_STATUS_PRIVATE = 4;
+    STATUS_STATUS_SOLO = 5;
+    STATUS_STATUS_UNKNOWN = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus.Status status_value = 1;
+  string message = 2;
+}
+
+message PlayerSearch {
+  message SearchByCharacterName {
+    string name = 2;
+  }
+  message SearchByAccount {
+    string nickname = 1;
+    string tag = 2;
+  }
+  oneof player_search {
+    .com.ankama.dofus.server.game.protocol.common.PlayerSearch.SearchByAccount search_by_account = 1;
+    .com.ankama.dofus.server.game.protocol.common.PlayerSearch.SearchByCharacterName search_by_character_name = 3;
+  }
+}
+
+message ItemMinimalInformation {
+  message ItemToSellInNpcShop {
+    enum RestockRecurrence {
+      RESTOCK_RECURRENCE_NONE = 0;
+      RESTOCK_RECURRENCE_DAILY = 1;
+      RESTOCK_RECURRENCE_WEEKLY = 2;
+    }
+    enum Unnamed_ctog {
+      UNNAMED_CTOG_VALUE_0 = 0;
+      UNNAMED_CTOG_VALUE_1 = 1;
+      UNNAMED_CTOG_VALUE_2 = 2;
+      UNNAMED_CTOG_VALUE_3 = 3;
+      UNNAMED_CTOG_VALUE_4 = 4;
+    }
+    .com.ankama.dofus.server.game.protocol.common.ItemMinimalInformation.ItemToSellInNpcShop.RestockRecurrence restock_recurrence = 1;
+    string buy_criterion = 2;
+    int32 already_bought = 3;
+    int64 price = 4;
+    int32 total_buyable = 5;
+    .com.ankama.dofus.server.game.protocol.common.ItemMinimalInformation.ItemToSellInNpcShop.Unnamed_ctog unknown6 = 6;
+  }
+  int32 object_gid = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 5;
+  oneof complement {
+    int32 quantity = 4;
+    .com.ankama.dofus.server.game.protocol.common.ItemMinimalInformation.ItemToSellInNpcShop item_to_sell_in_npc_shop = 6;
+  }
+}
+
+message MonsterInGroupInformation {
+  int32 grade = 1;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 3;
+  int32 level = 4;
+  int32 monster_id = 5;
+}
+
+message MonstersInGroupAlternativeInformation {
+  repeated .com.ankama.dofus.server.game.protocol.common.MonsterInGroupInformation monsters = 1;
+  int32 player_count = 2;
+}
+
+message PartyEntity {
+  message EntityMember {
+    int32 initiative = 1;
+    .com.ankama.dofus.server.game.protocol.common.PartyUpdateCommonsInformation commons_information = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.common.PartyEntity.EntityMember entity_member_value = 1;
+  int32 companion_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 3;
+  int32 unknown4 = 4;
+}
+
+message FightTeamMemberTaxCollector {
+  int32 first_name_id = 1;
+  int32 name_id = 2;
+}
+
+message FightTeamMembersInformation {
+  .com.ankama.dofus.server.game.protocol.common.Unnamed_ctlz unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.Unnamed_ctlz unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightTeamMemberInformation team_members = 3;
+}
+
+message ShortcutSpell {
+  int32 spell_id = 1;
+}
+
+message SpellCastCounterTarget {
+  int32 unknown1 = 1;
+  int64 unknown2 = 2;
+}
+
+message AllianceInformation {
+  message AllianceCardInformation {
+    int32 subarea_number = 1;
+    int32 members_count = 2;
+    int64 creation_date = 3;
+    int32 tax_collectors_count = 4;
+    .com.ankama.dofus.server.game.protocol.common.AllianceRecruitmentInformation recruitment = 6;
+  }
+  string alliance_tag = 1;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation.AllianceCardInformation card_information = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 3;
+  string player_name = 4;
+  string alliance_id = 6;
+}
+
+message FightTriggerPhaseEffect {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+}
+
+message FightEffectTriggerCount {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  int64 target_id = 3;
+}
+
+message TaxCollectorOrderedSpell {
+  int32 spell_level_id = 2;
+  int32 position = 3;
+}
+
+message GuildRecruitmentInformation {
+  bool is_min_achievement_optional = 1;
+  string presentation = 2;
+  repeated int32 tags = 3;
+  int32 current_min_lvl = 4;
+  repeated int32 languages = 5;
+  bool is_min_level_optional = 6;
+  int32 current_min_achievement = 7;
+  bool auto_locked = 8;
+  .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type = 9;
+  string last_edit_player_name = 10;
+  string title = 11;
+  bool is_presentation_in_error = 12;
+  int32 guild_id = 13;
+  int64 last_edit_date = 14;
+}
+
+message TaxCollectorLootInformation {
+  int64 items_kamas_value = 1;
+  int32 pods = 2;
+}
+
+message FightTeamLightInformation {
+  int32 average_level = 1;
+  bool has_group_member = 2;
+  int32 fighter_count = 3;
+  bool has_guild_member = 4;
+  bool has_friend = 6;
+  bool has_alliance_member = 7;
+  bool has_my_tax_collector = 8;
+}
+
+message PortalInformation {
+  int32 portal_id = 2;
+  int32 unknown3 = 3;
+  int32 area_id = 4;
+}
+
+message FighterEntityLightInformation {
+  int32 entity_model_id = 1;
+  int64 master_id = 2;
+}
+
+message AccountTag {
+  string tag = 1;
+  string nickname = 2;
+}
+
+message GuildLogbookEntry {
+  message ChestActivity {
+    enum ChestEventType {
+      CHEST_EVENT_TYPE_DEPOSIT = 0;
+      CHEST_EVENT_TYPE_WITHDRAW = 1;
+      CHEST_EVENT_TYPE_TRANSFER = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.ChestActivity.ChestEventType event_type = 1;
+    .com.ankama.dofus.server.game.protocol.common.ObjectItem object = 2;
+    string player_name = 4;
+    int32 quantity = 5;
+    int64 player_id = 6;
+    int32 destination_tab = 7;
+    int32 source_tab = 8;
+  }
+  message PlayerFlowActivity {
+    enum PlayerFlowEventType {
+      PLAYER_FLOW_EVENT_TYPE_JOIN = 0;
+      PLAYER_FLOW_EVENT_TYPE_LEAVE = 1;
+      PLAYER_FLOW_EVENT_TYPE_APPLY_REFUSED = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.PlayerFlowActivity.PlayerFlowEventType player_flow_event_type_value = 1;
+    string player_name = 3;
+    int64 player_id = 5;
+  }
+  message LevelUpActivity {
+    int32 new_guild_level = 1;
+  }
+  message UnlockNewTabActivity {
+  }
+  message RankActivity {
+    enum Type {
+      TYPE_CREATION = 0;
+      TYPE_UPDATE = 1;
+      TYPE_DELETE = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.common.RankInformation rank_information = 1;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RankActivity.Type rank_activity_type_value = 2;
+  }
+  message PlayerRankUpdateActivity {
+    .com.ankama.dofus.server.game.protocol.common.RankInformation rank_information = 1;
+    string source_player_name = 2;
+    int64 target_player_id = 4;
+    int64 source_player_id = 5;
+    string target_player_name = 6;
+  }
+  message MissionRerollActivity {
+    string player_name = 1;
+    int32 new_mission_id = 2;
+    int32 old_mission_id = 3;
+    int64 player_id = 6;
+  }
+  message MissionNextWeeklyActivity {
+    int32 unknown1 = 1;
+    int32 activity_id = 2;
+    string player_name = 3;
+    int64 player_id = 4;
+  }
+  message MissionWeeklyStepActivity {
+    int32 step = 1;
+    int32 activity_id = 2;
+  }
+  message MissionConfigurationActivity {
+    int64 player_id = 1;
+    string player_name = 3;
+  }
+  message MissionCompleteActivity {
+    enum Unnamed_ctqm {
+      UNNAMED_CTQM_VALUE_0 = 0;
+      UNNAMED_CTQM_VALUE_1 = 1;
+      UNNAMED_CTQM_VALUE_2 = 2;
+      UNNAMED_CTQM_VALUE_3 = 3;
+      UNNAMED_CTQM_VALUE_4 = 4;
+      UNNAMED_CTQM_VALUE_5 = 5;
+      UNNAMED_CTQM_VALUE_6 = 6;
+      UNNAMED_CTQM_VALUE_7 = 7;
+    }
+    string player_name = 1;
+    int64 player_id = 2;
+    int32 mission_id = 3;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionCompleteActivity.Unnamed_ctqm unknown4 = 4;
+  }
+  message SelectGuildHallActivity {
+    int32 guild_hall_id = 1;
+    int64 player_id = 3;
+    string player_name = 4;
+  }
+  message RaidPurchaseActivity {
+    string raid_uuid = 1;
+    int32 raid_id = 3;
+    int64 player_id = 4;
+    string player_name = 6;
+  }
+  message RaidKickActivity {
+    int32 raid_id = 2;
+    string raid_uuid = 3;
+    string player_name = 4;
+    int64 player_id = 5;
+    int64 kicked_player_id = 6;
+    string kicked_player_name = 7;
+  }
+  message RaidUpdateCaptainActivity {
+    int32 raid_id = 1;
+    string raid_uuid = 2;
+    string player_name = 4;
+    string captain_name = 5;
+    int64 captain_id = 6;
+    int64 player_id = 7;
+  }
+  message RaidFinishedActivity {
+    string raid_uuid = 1;
+    int32 raid_id = 2;
+    int32 field_3 = 3;
+  }
+  message RaidUpdateDescriptionActivity {
+    int64 player_id = 1;
+    string field_2 = 2;
+    int32 raid_id = 3;
+    string player_name = 4;
+    string raid_uuid = 5;
+  }
+  int64 date = 10;
+  int32 guild_id = 16;
+  oneof activity {
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionNextWeeklyActivity mission_next_weekly_activity = 1;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RankActivity rank_activity = 3;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.SelectGuildHallActivity select_guild_hall_activity = 4;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionWeeklyStepActivity mission_weekly_step_activity = 5;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.PlayerRankUpdateActivity player_rank_update_activity = 6;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RaidFinishedActivity raid_finished_activity = 7;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.LevelUpActivity level_up_activity = 8;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.ChestActivity chest_activity = 9;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RaidUpdateDescriptionActivity raid_update_description_activity = 11;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RaidKickActivity raid_kick_activity = 12;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.UnlockNewTabActivity unlock_new_tab_activity = 13;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionRerollActivity mission_reroll_activity = 14;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionConfigurationActivity mission_configuration_activity = 15;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RaidUpdateCaptainActivity raid_update_captain_activity = 17;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.MissionCompleteActivity mission_complete_activity = 18;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.RaidPurchaseActivity raid_purchase_activity = 19;
+    .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry.PlayerFlowActivity player_flow_activity = 20;
+  }
+}
+
+message TaxCollectorStaticInformation {
+  int32 first_name_id = 1;
+  int64 caller_id = 2;
+  string uid = 3;
+  int32 name_id = 5;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 6;
+  int64 unknown7 = 7;
+}
+
+message SpellCastCounter {
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounterTarget targets = 1;
+  int32 unknown3 = 3;
+  int32 unknown4 = 4;
+}
+
+message NamedPartyTeamWithOutcome {
+  .com.ankama.dofus.server.game.protocol.common.NamedPartyTeam team = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightOutcome outcome = 2;
+}
+
+message ActorPositionInformation {
+  message ActorInformation {
+    message RolePlayActor {
+      message NamedActor {
+        message Humanoid {
+          message HumanOption {
+            message FollowingCharactersOption {
+              message IndexedEntityLook {
+                .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+                int32 index = 2;
+              }
+              repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.FollowingCharactersOption.IndexedEntityLook following_characters_looks = 1;
+            }
+            message AllianceOption {
+              .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 1;
+              .com.ankama.dofus.server.game.protocol.common.AttackableStatus attackable_status = 2;
+            }
+            message EmoteOption {
+              int32 emote_id = 2;
+            }
+            message TitleOption {
+              int32 title_id = 1;
+              string title_parameter = 2;
+            }
+            message OrnamentOption {
+              int32 league_id = 1;
+              int32 ladder_position = 2;
+              int32 unknown3 = 3;
+              int32 ornament_id = 4;
+              int32 level = 5;
+            }
+            message ObjectUseOption {
+              string end_delay = 1;
+              .com.ankama.dofus.server.game.protocol.common.DelayedActionType delayed_action_type = 2;
+              int32 object_gid = 3;
+            }
+            message SkillUseOption {
+              int32 skill_id = 1;
+              string skill_end_time = 2;
+              int32 element_id = 3;
+            }
+            oneof option {
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.AllianceOption alliance_information = 1;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.FollowingCharactersOption followers = 2;
+              .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 3;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.EmoteOption emote_option = 4;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.TitleOption title_option = 5;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.SkillUseOption skill_use_option = 6;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.ObjectUseOption object_use_option = 7;
+              int32 speed_multiplier = 9;
+              .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption.OrnamentOption ornament_option = 11;
+            }
+          }
+          message MutantInformation {
+            int32 power_level = 1;
+            int32 monster_id = 2;
+          }
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.MutantInformation mutant_information_value = 2;
+          .com.ankama.dofus.server.game.protocol.common.Hierarchy hierarchy = 3;
+          repeated .com.ankama.dofus.server.game.protocol.common.Restriction restrictions = 4;
+          repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid.HumanOption options = 5;
+          .com.ankama.dofus.server.game.protocol.common.Gender gender = 6;
+          .com.ankama.dofus.server.game.protocol.common.AlignmentInformation alignment_information = 7;
+          int64 account_id = 8;
+        }
+        message Ride {
+        }
+        string name = 2;
+        oneof actor {
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Ride ride = 1;
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor.Humanoid humanoid_information = 3;
+        }
+      }
+      message TaxCollectorActor {
+        .com.ankama.dofus.server.game.protocol.common.TaxCollectorStaticInformation identification = 1;
+        int32 attack = 2;
+      }
+      message MonsterGroupActor {
+        message WaveInformation {
+          repeated .com.ankama.dofus.server.game.protocol.common.MonsterGroupStaticInformation alternatives = 1;
+          int32 wave_count = 2;
+        }
+        int32 loot_share = 1;
+        .com.ankama.dofus.server.game.protocol.common.MonsterGroupStaticInformation identification = 2;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.MonsterGroupActor.WaveInformation wave_information_value = 3;
+        .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 4;
+      }
+      message NpcStaticInformation {
+        message Quests {
+          repeated int32 quests_to_validate_ids = 1;
+          repeated int32 quests_to_start_ids = 2;
+        }
+        repeated int32 action_ids = 1;
+        string name = 2;
+        int32 special_artwork_id = 3;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NpcStaticInformation.Quests quests_value = 4;
+        int32 npc_id = 5;
+        .com.ankama.dofus.server.game.protocol.common.Gender gender = 6;
+      }
+      oneof actor {
+        int32 treasure_hunt_npc_id = 1;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.MonsterGroupActor monster_group_actor = 2;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.TaxCollectorActor tax_collector_actor = 3;
+        .com.ankama.dofus.server.game.protocol.common.PrismInformation prism_actor = 4;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NamedActor named_actor = 6;
+        .com.ankama.dofus.server.game.protocol.common.PortalInformation portal_actor = 8;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NpcStaticInformation npc_actor = 9;
+      }
+    }
+    message FightFighterInformation {
+      message NamedFighterInformation {
+        message FightCharacterInformation {
+          int32 level = 1;
+          int32 breed_id = 2;
+          .com.ankama.dofus.server.game.protocol.common.AlignmentInformation alignment_information = 3;
+          .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
+        }
+        message FightMutantInformation {
+          int32 monster_id = 1;
+          int32 power_level = 2;
+        }
+        int32 arena_league_id = 1;
+        string name = 5;
+        int32 ladder_position = 6;
+        bool hidden_in_pre_fight = 7;
+        .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 8;
+        oneof fighter_information {
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.NamedFighterInformation.FightMutantInformation mutant_information = 2;
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.NamedFighterInformation.FightCharacterInformation character_information = 3;
+        }
+      }
+      message AIFighterInformation {
+        message MonsterFighter {
+          int32 level = 1;
+          int32 grade = 2;
+          int32 monster_id = 3;
+        }
+        message TaxCollectorFighter {
+          int32 first_name_id = 2;
+          int32 name_id = 4;
+          int32 field_5 = 5;
+        }
+        oneof ai_fighter_information {
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.AIFighterInformation.MonsterFighter monster_fighter_information = 1;
+          .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.AIFighterInformation.TaxCollectorFighter tax_collector_information = 2;
+        }
+      }
+      message EntityFighterInformation {
+        string field_1 = 1;
+        int64 master_id = 2;
+        int32 level = 3;
+        int32 companion_id = 4;
+      }
+      .com.ankama.dofus.server.game.protocol.common.FightCharacteristics stats = 1;
+      .com.ankama.dofus.server.game.protocol.common.SpawnInformation spawn_information = 5;
+      int64 field_6 = 6;
+      repeated int32 previous_positions = 7;
+      int32 wave = 8;
+      map<int32, int32> field_10 = 10;
+      oneof fighter_information {
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.EntityFighterInformation entity_fighter = 3;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.NamedFighterInformation named_fighter = 4;
+        .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation.AIFighterInformation ai_fighter = 9;
+      }
+    }
+    .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+    .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation fight_fighter_information = 4;
+    oneof information {
+      .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.FightFighterInformation fighter = 2;
+      .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor role_play_actor = 3;
+    }
+  }
+  int64 actor_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.EntityDisposition disposition = 2;
+  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation actor_information_value = 3;
+}
+
+message ObjectItemInventory {
+  int32 position = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectItem item = 2;
+  bool favorite = 3;
+}
+
+message FightTurn {
+  int32 order = 1;
+  int32 round = 2;
+}
+
+message FightTeamMemberMonster {
+  int32 monster_id = 1;
+  int32 unknown2 = 2;
+  int32 grade = 3;
+}
+
+message FighterMonsterLightInformation {
+  int32 monster_gid = 1;
+}
+
+message CharacterRemodelingInformation {
+  message CharacterToRemodelInformation {
+    int32 possible_change_mask = 2;
+    int32 mandatory_change_mask = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.common.CharacterRemodelingInformation.CharacterToRemodelInformation character_to_remodel_information_value = 1;
+  int32 lineage_id = 2;
+  string name = 4;
+  int32 head_id = 5;
+  repeated int32 colors = 7;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 8;
+  int32 body_id = 9;
+  int32 breed = 10;
+}
+
+message FightResultListEntry {
+  message FightReward {
+    repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightLoot fight_loots = 1;
+    int64 kamas = 2;
+  }
+  message FightLoot {
+    message Loot {
+      int32 item_id = 1;
+      int32 quantity = 3;
+      int32 priority_hint = 4;
+    }
+    message JobExperienceLoot {
+      int64 unknown2 = 2;
+      int32 unknown3 = 3;
+      int32 unknown4 = 4;
+    }
+    int32 monster_id = 3;
+    repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightLoot.JobExperienceLoot job_experience_loots = 4;
+    repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightLoot.Loot objects = 5;
+    repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightLoot.Loot unknown6 = 6;
+  }
+  message FighterListEntry {
+    message PlayerListEntry {
+      message FightResultAdditionalData {
+        message ExperienceData {
+          message Lineage {
+            int32 level = 2;
+            int64 gained = 3;
+            int64 experience = 4;
+            int32 breed_lineage_id = 5;
+          }
+          int64 experience = 1;
+          int64 next_level_floor = 2;
+          int64 gained = 3;
+          bool field_4 = 4;
+          bool unknown5 = 5;
+          bool show_gained = 6;
+          int32 re_roll_experience_multiplier = 7;
+          int64 level_floor = 8;
+          .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.PlayerListEntry.FightResultAdditionalData.ExperienceData.Lineage lineage = 9;
+          bool unknown11 = 11;
+        }
+        message PvpData {
+          int32 unknown1 = 1;
+          int32 arena_league_id = 3;
+          int32 unknown4 = 4;
+          int32 field_5 = 5;
+          int32 unknown6 = 6;
+        }
+        oneof additional_data {
+          .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.PlayerListEntry.FightResultAdditionalData.ExperienceData experience_data = 1;
+          .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.PlayerListEntry.FightResultAdditionalData.PvpData pvp_data = 2;
+        }
+      }
+      repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.PlayerListEntry.FightResultAdditionalData additionals = 1;
+      int32 level = 2;
+    }
+    message MutantListEntry {
+      int32 level = 1;
+    }
+    message TaxCollectorListEntry {
+      .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 1;
+    }
+    bool alive = 2;
+    int64 fighter_id = 5;
+    oneof complement {
+      .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.PlayerListEntry player_list_entry = 1;
+      .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.TaxCollectorListEntry tax_collector_list_entry = 3;
+      .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry.MutantListEntry mutant_list_entry = 4;
+    }
+  }
+  int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightReward rewards = 2;
+  .com.ankama.dofus.server.game.protocol.common.FightOutcome outcome = 3;
+  .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FighterListEntry fighter_list_entry_value = 4;
+  int32 unknown5 = 5;
+}
+
+message Shortcut {
+  int32 slot_id = 4;
+  oneof shortcut {
+    .com.ankama.dofus.server.game.protocol.common.ShortcutPreset shortcut_preset = 1;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutCosmeticObject shortcut_cosmetic_object = 2;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutObjectItem shortcut_object_item = 3;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutSpell shortcut_spell = 5;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutOutfit shortcut_outfit = 6;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutSmiley shortcut_smiley = 7;
+    .com.ankama.dofus.server.game.protocol.common.ShortcutEmote shortcut_emote = 8;
+  }
+}
+
+message TaxCollectorComplementaryInformation {
+  oneof complementary_information {
+    .com.ankama.dofus.server.game.protocol.common.TaxCollectorLootInformation loot_information = 1;
+    .com.ankama.dofus.server.game.protocol.common.TaxCollectorWaitingForHelpInformation waiting_for_help_information = 2;
+  }
+}
+
+message FightTeamMemberCharacter {
+  message BasicAllianceInformation {
+    string alliance_tag = 1;
+    string uuid = 2;
+  }
+  int32 level = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightTeamMemberCharacter.BasicAllianceInformation alliance_info = 3;
+  string name = 4;
+}
+
+message MapExtendedCoordinates {
+  int32 pos_y = 1;
+  int64 map_id = 3;
+  int32 sub_area_id = 4;
+  int32 pos_x = 5;
+}
+
+message PlayAnimationEvent {
+  string animation = 1;
+}
+
+message FightMark {
+  enum MarkType {
+    MARK_TYPE_GLYPH = 0;
+    MARK_TYPE_TRAP = 1;
+    MARK_TYPE_WALL = 2;
+    MARK_TYPE_PORTAL = 3;
+    MARK_TYPE_RUNE = 4;
+    MARK_TYPE_VALUE_5 = 5;
+    MARK_TYPE_VALUE_6 = 6;
+  }
+  message MarkedCell {
+    enum MarkCellsType {
+      MARK_CELLS_TYPE_CELLS_CIRCLE = 0;
+      MARK_CELLS_TYPE_CELLS_CROSS = 1;
+      MARK_CELLS_TYPE_CELLS_SQUARE = 2;
+    }
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+    int32 unknown3 = 3;
+    .com.ankama.dofus.server.game.protocol.common.FightMark.MarkedCell.MarkCellsType cells_type = 4;
+  }
+  int32 cast_cell_id = 1;
+  int32 mark_id = 2;
+  bool active = 3;
+  int32 effect_id = 4;
+  .com.ankama.dofus.server.game.protocol.common.FightMark.MarkType mark_type_value = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightMark.MarkedCell cells = 6;
+  int32 main_cell_id = 7;
+  int32 trigger_spell_grade = 9;
+  int32 mark_data_id = 10;
+  int32 source_spell_grade = 11;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 12;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn end = 13;
+  int32 trigger_spell_id = 14;
+  int64 author_id = 15;
+  int32 source_spell_id = 16;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn start = 17;
+  int32 field_18 = 18;
+}
+
+message SpawnInformation {
+  bool alive = 1;
+  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation position = 2;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 3;
+}
+
+message ObjectItem {
+  repeated .com.ankama.dofus.server.game.protocol.common.InventoryQuantity inventory_quantities = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 2;
+  int32 uid = 4;
+  int32 quantity = 5;
+  int32 item_id = 6;
+}
+
+message Character {
+  message CharacterBasicInformation {
+    message SocialMember {
+      message GuildMember {
+        message PlayerNote {
+          int64 last_edit_date = 1;
+          string content = 2;
+        }
+        message History {
+          int32 weekly_tokens = 1;
+          int32 total_tokens = 2;
+        }
+        int32 mood_smiley_id = 1;
+        bool haven_bag_shared = 2;
+        .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember.GuildMember.PlayerNote note = 3;
+        .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 7;
+        .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember.GuildMember.History history = 8;
+        int32 achievement_points = 9;
+      }
+      int64 hours_since_last_connection = 1;
+      int32 rank_id = 3;
+      .com.ankama.dofus.server.game.protocol.common.CharacterState state = 4;
+      .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 5;
+      .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember.GuildMember guild_member_value = 6;
+      int64 enrolment_date = 7;
+      int32 breed = 8;
+      int32 unknown9 = 9;
+      int64 account_id = 10;
+      .com.ankama.dofus.server.game.protocol.common.Gender gender = 11;
+    }
+    message CharacterInformation {
+      message CharacterBaseInformation {
+        message CharacterEpicInformation {
+          enum EpicDeathState {
+            EPIC_DEATH_STATE_DEATH_STATE_ALIVE = 0;
+            EPIC_DEATH_STATE_DEATH_STATE_DEAD = 1;
+            EPIC_DEATH_STATE_DEATH_STATE_WAITING_CONFIRMATION = 2;
+          }
+          int32 death_count = 1;
+          int32 death_max_level = 2;
+          .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation.CharacterBaseInformation.CharacterEpicInformation.EpicDeathState death_state = 3;
+        }
+        message PartyMemberInformation {
+          .com.ankama.dofus.server.game.protocol.common.PartyUpdateCommonsInformation commons_information = 1;
+          int32 rank = 2;
+          .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 3;
+          int32 initiative = 4;
+          repeated .com.ankama.dofus.server.game.protocol.common.PartyEntity entities = 5;
+          .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 6;
+          .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 7;
+        }
+        message PartyInvitationMemberInformation {
+          repeated .com.ankama.dofus.server.game.protocol.common.PartyEntity entities = 1;
+          .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 2;
+        }
+        .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
+        oneof complement {
+          .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation.CharacterBaseInformation.CharacterEpicInformation character_epic_information = 1;
+          .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation.CharacterBaseInformation.PartyMemberInformation party_member_information = 2;
+          .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation.CharacterBaseInformation.PartyInvitationMemberInformation party_invitation_member_information = 4;
+        }
+      }
+      string field_1 = 1;
+      .com.ankama.dofus.server.game.protocol.common.EntityLook entity_look = 2;
+      string field_3 = 3;
+      int32 breed = 6;
+      oneof content {
+        .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
+        .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation.CharacterBaseInformation character_base_information = 5;
+        .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 8;
+      }
+    }
+    int32 level = 1;
+    string name = 2;
+    oneof complement {
+      .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember social_member = 3;
+      .com.ankama.dofus.server.game.protocol.common.RankInformation rank = 4;
+      .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.CharacterInformation character_information = 5;
+    }
+  }
+  int64 id = 1;
+  oneof complement {
+    .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation character_basic_information = 2;
+    .com.ankama.dofus.server.game.protocol.common.CharacterRemodelingInformation character_remodeling_information = 3;
+  }
+}
+
+message FightTeamInformation {
+  .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+  .com.ankama.dofus.server.game.protocol.common.TeamType type = 3;
+  int64 leader_id = 4;
+  .com.ankama.dofus.server.game.protocol.common.Alignment side = 5;
+  int32 waves = 6;
+  oneof team_information {
+    .com.ankama.dofus.server.game.protocol.common.FightTeamLightInformation light_information = 7;
+    .com.ankama.dofus.server.game.protocol.common.FightTeamMembersInformation team_members = 8;
+  }
+}
+
+message ShortcutCosmeticObject {
+  bool enable = 1;
+  int32 unknown2 = 2;
+  int32 item_gid = 3;
+}
+
+message ShortcutPreset {
+  string preset_uuid = 1;
+  .com.ankama.dofus.server.game.protocol.common.PresetType type = 2;
+}
+
+message CharacteristicsInfo {
+  message CharacteristicsDetails {
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+    int32 unknown3 = 3;
+    int32 limit = 4;
+    int32 unknown5 = 5;
+    int32 unknown6 = 6;
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo.CharacteristicsDetails> characteristics_detailses = 1;
+}
+
+message FightTeamMemberEntity {
+  int64 unknown1 = 1;
+  int32 companion_id = 2;
+  int32 level = 3;
+  int64 master_id = 4;
+}
+
+message RankInformation {
+  message OrderAndGfx {
+    int32 order = 1;
+    int32 gfx = 2;
+  }
+  message PrivateInformation {
+    int32 unknown1 = 1;
+    bool modifiable = 2;
+    repeated int32 rights = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.common.RankInformation.OrderAndGfx order_and_gfx_value = 1;
+  string name = 2;
+  int32 id = 3;
+  .com.ankama.dofus.server.game.protocol.common.RankInformation.PrivateInformation private_information_value = 4;
+}
+
+message SpellModifier {
+  int32 spell_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierAction action_type = 2;
+  int32 context = 3;
+  int32 equipment = 4;
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierType modifier_type = 5;
+}
+
+message ShortcutEmote {
+  int32 unknown1 = 1;
+  int32 emote_id = 2;
+}
+
+message FightStartingPositions {
+  repeated int32 unknown1 = 1;
+  repeated int32 unknown2 = 2;
+}
+
+message ObjectGidWithQuantity {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+}
+
+message MonsterGroupStaticInformation {
+  repeated .com.ankama.dofus.server.game.protocol.common.MonsterInGroupInformation underlings = 1;
+  .com.ankama.dofus.server.game.protocol.common.MonsterInGroupInformation main_creature = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.MonstersInGroupAlternativeInformation alternatives = 3;
+}
+
+message Challenge {
+  enum State {
+    STATE_CHALLENGE_COMPLETED = 0;
+    STATE_CHALLENGE_FAILED = 1;
+    STATE_CHALLENGE_RUNNING = 2;
+  }
+  int32 challenge_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Challenge.State state = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ChallengeTarget targets = 3;
+  int32 loot_bonus = 4;
+  int32 experience_bonus = 5;
+}
+
+message HouseInstance {
+  repeated int32 skills_ids = 1;
+  int32 chest_count = 3;
+  bool field_4 = 4;
+  int32 room_count = 5;
+  bool unknown6 = 6;
+  bool is_locked = 7;
+  int32 instance_id = 8;
+  .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 9;
+  int64 price = 10;
+  bool has_owner = 11;
+  bool second_hand = 12;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 14;
+}
+
+message ObjectEffect {
+  message DofusDate {
+    int32 day = 1;
+    int32 hour = 3;
+    int32 minute = 4;
+    int32 year = 5;
+    int32 month = 6;
+  }
+  message ObjectEffectMinMaxValue {
+    int32 min = 1;
+    int32 max = 2;
+  }
+  message ObjectEffectDiceValue {
+    int32 value = 1;
+    int32 dice_side = 2;
+    int64 num = 4;
+  }
+  message MonsterCount {
+    int32 count = 1;
+    int32 monster_family_id = 2;
+  }
+  message RideParents {
+    int32 first_parent = 1;
+    int32 second_parent = 3;
+  }
+  message PaddockGaugeEffect {
+    int32 cap = 1;
+    int32 gauge_value = 2;
+  }
+  int32 action = 8;
+  oneof effect {
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.ObjectEffectMinMaxValue min_max = 1;
+    int32 value_int = 2;
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.RideParents ride_parents = 3;
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.DofusDate date = 4;
+    int64 duration_minute = 5;
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.PaddockGaugeEffect paddock_gauge_effect = 6;
+    string value_string = 7;
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.MonsterCount monster_count = 9;
+    int32 creature_family = 10;
+    .com.ankama.dofus.server.game.protocol.common.ObjectEffect.ObjectEffectDiceValue dice = 11;
+  }
+}
+
+message SocialFight {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation social_fight_info = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character defenders = 2;
+  .com.ankama.dofus.server.game.protocol.common.FightPhaseInfo phase = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character attackers = 5;
+}
+
+message FighterTaxCollectorLightInformation {
+  int32 first_name_id = 2;
+  int32 last_name_id = 3;
+}
+
+message ChallengeTarget {
+  repeated int64 attackers_ids = 1;
+  int64 target_id = 2;
+  int32 target_cell = 3;
+}
+
+message CharacterCharacteristicDetailedUsable {
+  int32 used_value = 1;
+  int32 alignment_value = 2;
+  int32 temporary_value = 3;
+  int32 additional_value = 4;
+  int32 equipment_value = 5;
+  int32 context_value = 6;
+  int32 base_value = 7;
+}
+
+message StatedElement {
+  int32 state = 1;
+  int32 cell_id = 2;
+  int32 element_id = 4;
+  bool on_current_map = 5;
+}
+
+message MapCoordinates {
+  int32 pos_x = 1;
+  int32 pos_y = 2;
+}
+
+message AlignmentLightInformation {
+  int32 value = 1;
+  .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 2;
+  int32 rank = 3;
+}
+
+message FighterLightInformation {
+  int32 wave = 1;
+  int32 breed = 2;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
+  int64 id = 6;
+  int32 level = 7;
+  bool alive = 8;
+  oneof fighter_info {
+    .com.ankama.dofus.server.game.protocol.common.FighterEntityLightInformation entity_information = 3;
+    .com.ankama.dofus.server.game.protocol.common.FighterNamedLightInformation named_information = 4;
+    .com.ankama.dofus.server.game.protocol.common.FighterMonsterLightInformation monster_information = 9;
+    .com.ankama.dofus.server.game.protocol.common.FighterTaxCollectorLightInformation tax_collector_information = 10;
+  }
+}
+
+message GlobalSpellModifier {
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierType modifier_type = 3;
+  int32 context = 4;
+  .com.ankama.dofus.server.game.protocol.common.SpellModifierAction action_type = 5;
+}
+
+message FightTeamMemberInformation {
+  int64 member_id = 5;
+  oneof information {
+    .com.ankama.dofus.server.game.protocol.common.FightTeamMemberTaxCollector tax_collector_member = 1;
+    .com.ankama.dofus.server.game.protocol.common.FightTeamMemberEntity entity_member = 2;
+    .com.ankama.dofus.server.game.protocol.common.FightTeamMemberMonster monster_member = 3;
+    .com.ankama.dofus.server.game.protocol.common.FightTeamMemberCharacter character_member = 4;
+  }
+}
+
+message FighterNamedLightInformation {
+  string name = 1;
+}
+
+message NamedPartyTeam {
+  string party_name = 1;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+}
+
+message CharacterCharacteristicDetailed {
+  int32 temporary_value = 1;
+  int32 alignment_value = 2;
+  int32 base_value = 3;
+  int32 context_value = 4;
+  int32 additional_value = 5;
+  int32 equipment_value = 6;
+}
+
+message FightTrigger {
+  message Threshold {
+    int32 parameter = 1;
+    int32 value = 2;
+    string operator = 3;
+  }
+  string trigger = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightTrigger.Threshold threshold = 3;
+  repeated int32 parameters = 4;
+}
+
+message SocialFightInformation {
+  enum SocialFightType {
+    SOCIAL_FIGHT_TYPE_TAX_COLLECTOR = 0;
+    SOCIAL_FIGHT_TYPE_PRISM = 1;
+  }
+  int32 fight_id = 3;
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation.SocialFightType fight_type = 4;
+  int64 map_id = 5;
+}
+
+message SocialNoticeInformation {
+  string content = 1;
+  string last_modifier_name = 3;
+  int64 last_modification_date = 4;
+  int64 last_modifier_id = 5;
+}
+
+message AlignmentInformation {
+  message AlignmentExtendedInformation {
+    int32 honor = 1;
+    int32 honor_next_grade_floor = 3;
+    .com.ankama.dofus.server.game.protocol.common.AttackableStatus attackable = 4;
+    int32 honor_grade_floor = 5;
+  }
+  int32 level = 1;
+  int32 character_power = 2;
+  .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 3;
+  int32 grade = 4;
+  .com.ankama.dofus.server.game.protocol.common.AlignmentInformation.AlignmentExtendedInformation extended_information = 5;
+}
+
+message ShortcutSmiley {
+  int32 smiley_id = 3;
+}
+
+message CharacterCharacteristics {
+  enum Unnamed_ctza {
+    UNNAMED_CTZA_VALUE_0 = 0;
+    UNNAMED_CTZA_VALUE_1 = 1;
+    UNNAMED_CTZA_VALUE_2 = 2;
+    UNNAMED_CTZA_VALUE_3 = 3;
+    UNNAMED_CTZA_VALUE_4 = 4;
+  }
+  int32 critical_hit_weapon = 1;
+  int64 experience_bonus_limit = 2;
+  int64 kamas = 3;
+  int64 experience = 4;
+  int64 experience_level_floor = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic characteristics = 6;
+  .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristics.Unnamed_ctza unknown7 = 7;
+  .com.ankama.dofus.server.game.protocol.common.AlignmentInformation alignment_information = 8;
+  repeated .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifiers = 9;
+  int64 experience_next_level_floor = 10;
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellModifier spell_modifiers = 11;
+  int64 probation_time = 12;
+}
+
+message GuildInformation {
+  message GuildSocialInformation {
+    message GuildDetailedInformation {
+      .com.ankama.dofus.server.game.protocol.common.GuildRecruitmentInformation recruitment = 1;
+      string leader_name = 2;
+      int32 nb_pending_applications = 3;
+      int64 leader_id = 4;
+      int32 nb_members = 5;
+      int32 last_activity_day = 6;
+    }
+    .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 1;
+    .com.ankama.dofus.server.game.protocol.common.GuildInformation.GuildSocialInformation.GuildDetailedInformation detailed_information = 2;
+  }
+  string name = 1;
+  int32 guild_id = 2;
+  int32 level = 3;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation.GuildSocialInformation social_information = 4;
+}
+
+message FightPhaseInfo {
+  enum FightPhase {
+    FIGHT_PHASE_STARTED = 0;
+    FIGHT_PHASE_JOINING_PHASE = 1;
+    FIGHT_PHASE_POSITIONING_PHASE = 2;
+  }
+  int64 phase_end_timestamp = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightPhaseInfo.FightPhase phase = 2;
+}
+
+message PrismCristal {
+  enum PrismCristalType {
+    PRISM_CRISTAL_TYPE_NONE = 0;
+    PRISM_CRISTAL_TYPE_INSTALLED = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.common.PrismCristal.PrismCristalType type = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory cristal_object = 2;
+}
+
+message TaxCollectorWaitingForHelpInformation {
+  int64 placement_time_left = 1;
+  int64 time_left_before_fight = 2;
+  int32 defender_slots_left = 3;
+}
+
+message EntityDisposition {
+  int64 carrying_character_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Direction direction = 2;
+  int64 entity_id = 3;
+  int32 cell_id = 4;
+}
+
+message FightCommonInformation {
+  repeated .com.ankama.dofus.server.game.protocol.common.FightTeamInformation teams_informations = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightType type = 2;
+  int32 fight_id = 3;
+  repeated int32 teams_positions = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightOptionsInformation teams_options = 5;
+}
+
+message ObjectUidWithQuantity {
+  int32 quantity = 1;
+  int32 uid = 2;
+}
+
+message EntityLook {
+  repeated int32 skins = 1;
+  repeated int32 indexed_colors = 3;
+  int32 field_4 = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.SubEntityInformation sub_entities = 5;
+  repeated int32 scales = 6;
+  int32 bones = 7;
+}
+
+message InventoryQuantity {
+  int32 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.InventoryOrigin unknown2 = 2;
+}
+
+message PrismInformation {
+  enum State {
+    STATE_NORMAL = 0;
+    STATE_WEAKENED = 1;
+    STATE_VULNERABLE = 2;
+    STATE_PACIFIED = 3;
+  }
+  int32 cristal_number_left = 1;
+  int64 state_end_date = 2;
+  .com.ankama.dofus.server.game.protocol.common.PrismInformation.State state = 3;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
+  .com.ankama.dofus.server.game.protocol.common.PrismCristal cristal = 5;
+  int64 creation_date = 6;
+}
+
+message SubEntityInformation {
+  int32 index = 1;
+  int32 category = 2;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook sub_entity_look = 3;
+}
+
+message InteractiveElement {
+  message InteractiveElementSkill {
+    int32 skill_name_id = 2;
+    int32 skill_id = 3;
+    int32 skill_instance_uid = 4;
+  }
+  int32 age_bonus = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.InteractiveElement.InteractiveElementSkill enabled_skills = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.InteractiveElement.InteractiveElementSkill disabled_skills = 3;
+  bool on_current_map = 4;
+  int32 element_id = 5;
+  int32 element_type_id = 6;
+}
+
+message EquipmentItem {
+  int32 object_uid = 1;
+  int32 object_gid = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effects = 3;
+}
+
+message AllianceRecruitmentInformation {
+  string alliance_id = 1;
+  int32 min_level = 2;
+  bool invalidated_by_moderation = 3;
+  int64 last_edit_date = 4;
+  string title = 5;
+  string last_edit_player_name = 6;
+  .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type = 7;
+  bool is_min_level_optional = 8;
+  repeated int32 language_ids = 9;
+  bool auto_locked = 10;
+  string presentation = 11;
+  repeated int32 tag_ids = 12;
+}
+
+message SocialApplicationInformation {
+  .com.ankama.dofus.server.game.protocol.common.GameCharacterInformation player_information = 1;
+  int64 creation_date = 2;
+  string apply_text = 3;
+}
+
+message ShortcutObjectItem {
+  int32 item_uid = 1;
+  int32 item_gid = 2;
+}
+
+message TaxCollectorInformation {
+  string uid = 1;
+  int64 unknown2 = 2;
+  int32 sub_area_id = 3;
+  .com.ankama.dofus.server.game.protocol.common.TaxCollectorState state = 4;
+  int64 creation_date = 5;
+  .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 6;
+  string owner_name = 7;
+  repeated .com.ankama.dofus.server.game.protocol.common.TaxCollectorOrderedSpell spells = 8;
+  int32 first_name_id = 9;
+  repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic character_characteristics = 10;
+  repeated .com.ankama.dofus.server.game.protocol.common.TaxCollectorComplementaryInformation complementary_informations = 11;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 12;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook entity_look = 13;
+  int32 name_id = 14;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory equipments = 15;
+  int64 owner_id = 16;
+}
+
+message FightTriggeredEffect {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+  int32 unknown4 = 4;
+}
+
+message PartyUpdateCommonsInformation {
+  int32 prospecting = 1;
+  int32 max_life_points = 2;
+  int32 regen_rate = 4;
+  int32 life_points = 5;
+}
+
+message ItemModel {
+  int32 unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effects = 2;
+  int32 unknown3 = 3;
+}
+
+message GameCharacterInformation {
+  int32 level = 1;
+  string account_tag = 2;
+  string name = 3;
+  int32 breed = 4;
+  int64 account_id = 5;
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 6;
+  int64 id = 7;
+  string account_nickname = 8;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 9;
+}
+
+message FightCharacteristics {
+  repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic characteristics = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightInvisibilityState invisibility_state = 3;
+  int64 summoner = 4;
+  bool summoned = 5;
+}
+
+message FightRemovableEffect {
+  enum Kind {
+    KIND_VALUE_0 = 0;
+    KIND_VALUE_1 = 1;
+    KIND_VALUE_2 = 2;
+    KIND_VALUE_3 = 3;
+    KIND_VALUE_4 = 4;
+    KIND_VALUE_5 = 5;
+    KIND_VALUE_6 = 6;
+    KIND_VALUE_7 = 7;
+    KIND_VALUE_8 = 8;
+    KIND_VALUE_9 = 9;
+    KIND_VALUE_10 = 10;
+  }
+  enum EffectDissipationState {
+    EFFECT_DISSIPATION_STATE_DISSIPATED = 0;
+    EFFECT_DISSIPATION_STATE_DISSIPATED_BY_DEATH = 1;
+    EFFECT_DISSIPATION_STATE_DISSIPATED_BY_STRONG_DISPEL = 2;
+    EFFECT_DISSIPATION_STATE_REALLY_NOT_DISSIPATED = 3;
+  }
+  bool critical = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn end = 2;
+  int32 parameter2 = 4;
+  int32 parameter0 = 5;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn start = 6;
+  .com.ankama.dofus.server.game.protocol.common.FightTrigger fight_trigger = 7;
+  int32 spell_id = 8;
+  int64 target_id = 10;
+  int32 grade = 11;
+  int32 effect_uid = 12;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffect.EffectDissipationState dissipation_state = 13;
+  int32 unknown14 = 14;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffect.Kind kind = 15;
+  int32 buff_id = 16;
+  int32 parameter1 = 17;
+}
+
+message FightRemovableEffectExtendedInformation {
+  int64 source_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffect effect = 2;
+  int32 action_id = 3;
+}
+
+message FightSpellCooldown {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+}
+
+message House {
+  message HouseAccount {
+    .com.ankama.dofus.server.game.protocol.common.HouseInstance house_information = 1;
+    .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 2;
+  }
+  message HouseOnMap {
+    repeated .com.ankama.dofus.server.game.protocol.common.HouseInstance houses_informations = 1;
+    repeated int32 doors_on_maps = 2;
+  }
+  message HouseInside {
+    .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 1;
+    .com.ankama.dofus.server.game.protocol.common.HouseInstance house_information = 2;
+  }
+  message HouseGuild {
+    .com.ankama.dofus.server.game.protocol.common.HouseInstance house_information = 1;
+    repeated int32 skills_ids = 2;
+    .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 3;
+    int64 guild_share_params = 5;
+  }
+  int32 guild_house_id = 2;
+  int32 house_id = 3;
+  oneof information {
+    .com.ankama.dofus.server.game.protocol.common.House.HouseInside house_inside = 1;
+    .com.ankama.dofus.server.game.protocol.common.House.HouseAccount house_account = 4;
+    .com.ankama.dofus.server.game.protocol.common.House.HouseOnMap house_on_map = 5;
+    .com.ankama.dofus.server.game.protocol.common.House.HouseGuild house_guild = 6;
+  }
+}
+
+message CharacterCharacteristic {
+  int32 characteristic_id = 5;
+  oneof character_characteristic {
+    .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristicDetailedUsable usable = 2;
+    .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristicValue value = 3;
+    .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristicDetailed detailed = 4;
+  }
+}

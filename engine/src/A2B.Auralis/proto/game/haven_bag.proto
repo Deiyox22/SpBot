@@ -1,0 +1,133 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.haven.bag;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message HavenBagEditStartEvent {
+}
+
+message HavenBagFurnitureEvent {
+  repeated .com.ankama.dofus.server.game.protocol.haven.bag.Element furnitures = 1;
+}
+
+message HavenBagPermissionsUpdateEvent {
+  int32 permissions = 1;
+}
+
+message HavenBagPackListEvent {
+  enum Unnamed_crjo {
+    UNNAMED_CRJO_VALUE_0 = 0;
+    UNNAMED_CRJO_VALUE_1 = 1;
+    UNNAMED_CRJO_VALUE_2 = 2;
+    UNNAMED_CRJO_VALUE_3 = 3;
+    UNNAMED_CRJO_VALUE_4 = 4;
+  }
+  repeated int32 packs_ids = 1;
+  .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagPackListEvent.Unnamed_crjo unknown2 = 2;
+}
+
+message HavenBagInvitationEvent {
+  .com.ankama.dofus.server.game.protocol.common.Character guest_information = 1;
+  bool accepted = 2;
+}
+
+message HavenBagEditFinishedEvent {
+}
+
+message HavenBagFurnitureRequest {
+  repeated .com.ankama.dofus.server.game.protocol.haven.bag.Element furnitures = 4;
+}
+
+message HavenBagDailyLotteryEvent {
+  enum DailyLotteryResult {
+    DAILY_LOTTERY_RESULT_HAVEN_BAG_DAILY_LOTTERY_OK = 0;
+    DAILY_LOTTERY_RESULT_HAVEN_BAG_DAILY_LOTTERY_ALREADY_USED = 1;
+    DAILY_LOTTERY_RESULT_HAVEN_BAG_DAILY_LOTTERY_ERROR = 2;
+  }
+  int64 game_action_id = 1;
+  .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagDailyLotteryEvent.DailyLotteryResult result = 4;
+}
+
+message HavenBagChangeRoomRequest {
+  int32 room_id = 2;
+}
+
+message HavenBagExitRequest {
+}
+
+message HavenBagEditCancelRequest {
+  enum Unnamed_crke {
+    UNNAMED_CRKE_VALUE_0 = 0;
+    UNNAMED_CRKE_VALUE_1 = 1;
+    UNNAMED_CRKE_VALUE_2 = 2;
+    UNNAMED_CRKE_VALUE_3 = 3;
+  }
+  int64 unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagEditCancelRequest.Unnamed_crke unknown2 = 2;
+}
+
+message HavenBagInvitationRequest {
+  int64 unknown2 = 2;
+  int64 player_id = 3;
+}
+
+message HavenBagInvitationAnswerRequest {
+  bool accepted = 1;
+}
+
+message HavenBagPermissionsUpdateRequest {
+  int32 permissions = 1;
+}
+
+message HavenBagEditRequest {
+  int64 unknown1 = 1;
+}
+
+message HavenBagFurnitureCloseRequest {
+}
+
+message HavenBagInvitationClosedEvent {
+  .com.ankama.dofus.server.game.protocol.common.Character host_information = 1;
+}
+
+message HavenBagThemeChangeRequest {
+  int32 theme = 1;
+}
+
+message Element {
+  int32 furniture_type_id = 1;
+  int32 orientation = 2;
+  int32 cell_id = 3;
+}
+
+message HavenBagKickRequest {
+  int64 player_id = 1;
+}
+
+message HavenBagEnterRequest {
+  int64 owner = 1;
+}
+
+message HavenBagRoomUpdateEvent {
+  enum HavenBagRoomAction {
+    HAVEN_BAG_ROOM_ACTION_HAVEN_BAG_ROOM_DISPATCH = 0;
+    HAVEN_BAG_ROOM_ACTION_HAVEN_BAG_ROOM_UPDATE = 1;
+  }
+  message HavenBagRoomPreview {
+    int32 room_id = 1;
+    int32 theme_id = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagRoomUpdateEvent.HavenBagRoomPreview previews = 2;
+  .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagRoomUpdateEvent.HavenBagRoomAction action = 3;
+}
+
+message HavenBagInvitationOfferedEvent {
+  int64 time_before_cancel = 1;
+  .com.ankama.dofus.server.game.protocol.common.Character host_information = 2;
+}
+
+message HavenBagFurnitureOpenRequest {
+}

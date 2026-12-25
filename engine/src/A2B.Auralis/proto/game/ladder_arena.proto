@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ladder.arena;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/arena.proto";
+import "game/ladder.proto";
+
+message LadderArenaSearchRequest {
+  .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
+  int32 breed_id = 2;
+  int32 min_level = 3;
+  string search_name = 4;
+}
+
+message LadderArenaCurrentRequest {
+  int32 min_level = 1;
+  .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 2;
+  int32 breed_id = 3;
+}
+
+message LadderArenaTopRequest {
+  int32 breed_id = 1;
+  int32 min_level = 2;
+  .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 3;
+}
+
+message LadderArenaTopResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.arena.LadderArenaEntry ladder_arena_entries = 1;
+}
+
+message LadderArenaCurrentResponse {
+  .com.ankama.dofus.server.game.protocol.ladder.arena.LadderArenaEntry ladder_arena_entry = 2;
+}
+
+message LadderArenaSearchResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.arena.LadderArenaEntry ladder_arena_entries = 2;
+}
+
+message LadderArenaEntry {
+  int32 league_id = 2;
+  int32 score = 3;
+  int64 rank = 4;
+  int32 win_rate = 5;
+  .com.ankama.dofus.server.game.protocol.ladder.LadderCharacterInformation ladder_character_information = 6;
+}

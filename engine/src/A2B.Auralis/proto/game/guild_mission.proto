@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.mission;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+import "game/guild_mission_configuration.proto";
+import "game/guild_mission_weekly.proto";
+
+message GuildMissionPool {
+  enum Unnamed_crlz {
+    UNNAMED_CRLZ_VALUE_0 = 0;
+    UNNAMED_CRLZ_VALUE_1 = 1;
+    UNNAMED_CRLZ_VALUE_2 = 2;
+    UNNAMED_CRLZ_VALUE_3 = 3;
+    UNNAMED_CRLZ_VALUE_4 = 4;
+    UNNAMED_CRLZ_VALUE_5 = 5;
+    UNNAMED_CRLZ_VALUE_6 = 6;
+    UNNAMED_CRLZ_VALUE_7 = 7;
+    UNNAMED_CRLZ_VALUE_8 = 8;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission special_missions = 1;
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPool.Unnamed_crlz unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission missions = 3;
+}
+
+message GuildMissionSubscribeUpdateResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission guild_mission = 1;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionSubscribeUpdateResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionSubscribeUpdateResponse.Success success = 2;
+  }
+}
+
+message GuildMissionUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission guild_mission = 1;
+}
+
+message GuildMissionPoolRequest {
+}
+
+message GuildMissionRerollRequest {
+  string mission_id = 1;
+}
+
+message GuildMissionSubscribeUpdateRequest {
+  bool subscribe = 1;
+  string mission_uuid = 3;
+}
+
+message GuildMissionPoolResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPool guild_mission_pool = 1;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPoolResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPoolResponse.Error error = 2;
+  }
+}
+
+message GuildMissionGeneratePoolRequest {
+  .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfiguration guild_mission_configuration = 1;
+  int32 activity_id = 2;
+}
+
+message GuildMissionCompleteEvent {
+  int32 unknown1 = 1;
+  int32 guild_mission_id = 2;
+}
+
+message GuildMissionGeneratePoolResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.configuration.GuildMissionConfiguration guild_mission_configuration = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPool guild_mission_pool = 2;
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeekly guild_weekly = 3;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionGeneratePoolResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionGeneratePoolResponse.Success success = 2;
+  }
+}
+
+message GuildMission {
+  message Objective {
+    message Score {
+      int64 field_1 = 1;
+      int64 unknown2 = 2;
+    }
+    message Completed {
+    }
+    message None {
+    }
+    int32 objective_id = 4;
+    oneof content {
+      .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.Completed completed = 2;
+      .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.None none = 3;
+      .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.Score score = 6;
+    }
+  }
+  message Subscriber {
+    string name = 1;
+    int32 level = 2;
+    int64 character_id = 3;
+    .com.ankama.dofus.server.game.protocol.common.Gender gender = 4;
+    int32 breed = 5;
+    bool is_finished = 6;
+    bool is_connected = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective objective = 1;
+  int32 guild_mission_id = 3;
+  string uuid = 4;
+  repeated .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Subscriber subscribers = 5;
+}
+
+message GuildMissionUpdatePoolEvent {
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPool guild_mission_pool = 1;
+}
+
+message GuildMissionRerollResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission guild_mission = 1;
+    string rerolled_mission_id = 3;
+  }
+  message Error {
+  }
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error = 3;
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error_4 = 4;
+  }
+}

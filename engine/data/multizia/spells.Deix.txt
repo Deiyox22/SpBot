@@ -1,0 +1,7 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+25060 Flèche Explosive g1 AP4 range 1-6+ 2/turn
+25063 Flèche Punitive g1 AP4 range 4-6+ 1/turn every 2 turns
+25077 Flèche de Recul (BE) g1 AP3 range 1-4 1/turn 1/target line
+25076 Flèche Magique (BE) g1 AP3 range 1-5+ 2/turn 2/target
+25079 Flèche de Ralliement (BE) g1 AP3 range 4-6+ 1/turn every 2 turns
+25075 Flèche d'Expiation (BE) g1 AP4 range 5-7+ 1/turn every 3 turns

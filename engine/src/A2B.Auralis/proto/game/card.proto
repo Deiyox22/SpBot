@@ -1,0 +1,280 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.card;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/arena.proto";
+import "game/common.proto";
+import "game/cosmetic.proto";
+
+enum CardChangeError {
+  CARD_CHANGE_ERROR_VALUE_0 = 0;
+  CARD_CHANGE_ERROR_VALUE_1 = 1;
+  CARD_CHANGE_ERROR_IN_ARENA = 2;
+  CARD_CHANGE_ERROR_VALUE_3 = 3;
+}
+
+enum PlayerCardView {
+  PLAYER_CARD_VIEW_GENERAL = 0;
+  PLAYER_CARD_VIEW_EQUIPMENT = 1;
+  PLAYER_CARD_VIEW_LADDER = 2;
+}
+
+message CardViewRequest {
+  .com.ankama.dofus.server.game.protocol.card.PlayerCardView view = 1;
+  int64 character_id = 2;
+}
+
+message ChangeEnabledViewResponse {
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.card.PlayerCardView enabled_views = 1;
+  }
+  message Failed {
+    repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.ChangeEnabledViewResponse.Failed failed = 1;
+    .com.ankama.dofus.server.game.protocol.card.ChangeEnabledViewResponse.Success success = 2;
+  }
+}
+
+message CharacterCardInformation {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+  int32 level = 2;
+  int64 unknown3 = 3;
+  string player_name = 4;
+  int32 breed = 5;
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus character_status = 6;
+  bool is_online = 7;
+  int32 title_id = 8;
+  int32 aura_id = 9;
+  int32 ornament_id = 10;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 11;
+  int32 background_id = 12;
+  int64 unknown13 = 13;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look_with_outfit = 14;
+}
+
+message CardInfoResponse {
+  message Success {
+    string last_updated = 2;
+    .com.ankama.dofus.server.game.protocol.card.CharacterCardInformation character_card_information = 3;
+    repeated .com.ankama.dofus.server.game.protocol.card.PlayerCardView enabled_views = 4;
+  }
+  message Failed {
+    enum Reason {
+      REASON_UNAVAILABLE_IN_ARENA = 0;
+      REASON_NOT_PUBLIC = 1;
+      REASON_NOT_CONFIGURED = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Failed.Reason reason = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Failed failed = 1;
+    .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Success success = 2;
+  }
+}
+
+message CardOpenOutfitDraftRequest {
+  int64 character_id = 1;
+}
+
+message ChangeBackgroundCardResponse {
+  message Success {
+    int32 background_id = 1;
+  }
+  message Failed {
+    repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.ChangeBackgroundCardResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.card.ChangeBackgroundCardResponse.Failed failed = 2;
+  }
+}
+
+message CardInfoRequest {
+  int64 character_id = 1;
+}
+
+message ChangeDescriptionCardResponse {
+  message Success {
+    enum Unnamed_ctiv {
+      UNNAMED_CTIV_VALUE_0 = 0;
+      UNNAMED_CTIV_VALUE_1 = 1;
+      UNNAMED_CTIV_VALUE_2 = 2;
+      UNNAMED_CTIV_VALUE_3 = 3;
+      UNNAMED_CTIV_VALUE_4 = 4;
+      UNNAMED_CTIV_VALUE_5 = 5;
+      UNNAMED_CTIV_VALUE_6 = 6;
+      UNNAMED_CTIV_VALUE_7 = 7;
+      UNNAMED_CTIV_VALUE_8 = 8;
+    }
+    string description = 1;
+    .com.ankama.dofus.server.game.protocol.card.ChangeDescriptionCardResponse.Success.Unnamed_ctiv unknown2 = 2;
+  }
+  message Failed {
+    repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.ChangeDescriptionCardResponse.Failed failed = 2;
+    .com.ankama.dofus.server.game.protocol.card.ChangeDescriptionCardResponse.Success success = 3;
+  }
+}
+
+message CardViewResponse {
+  message Success {
+    oneof content {
+      .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard social_card = 1;
+      .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Unauthorized unauthorized = 2;
+      .com.ankama.dofus.server.game.protocol.card.CardViewResponse.EquipmentCard equipment_card = 4;
+      .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard ladder_card = 5;
+    }
+  }
+  message Failed {
+    enum Reason {
+      REASON_NOT_PUBLIC = 0;
+      REASON_UNAVAILABLE_IN_ARENA = 1;
+      REASON_NOT_CONFIGURED = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Failed.Reason reason = 1;
+  }
+  message SocialCard {
+    message SpouseInfo {
+      int64 protocol_id = 1;
+      string name = 2;
+    }
+    message GuildInfo {
+      string guild_name = 2;
+      int32 guild_id = 3;
+      .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 4;
+    }
+    message AllianceInfo {
+      .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 1;
+      string alliance_id = 2;
+      string alliance_name = 3;
+    }
+    message HouseInfo {
+      .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates map_extended_coordinates = 1;
+      int32 unknown2 = 2;
+      int32 unknown3 = 3;
+    }
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.GuildInfo guild_info = 1;
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.AllianceInfo alliance_info = 2;
+    int32 achievement_points = 3;
+    map<int32, int32> jobs = 4;
+    .com.ankama.dofus.server.game.protocol.common.AlignmentLightInformation alignment_light_information = 5;
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.SpouseInfo social_card_spouse_info = 6;
+    string description = 7;
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.HouseInfo house_info = 8;
+    repeated int32 highlighted_jobs = 9;
+  }
+  message EquipmentCard {
+    message Cosmetic {
+      int32 unknown1 = 1;
+      bool unknown3 = 3;
+    }
+    map<int32, .com.ankama.dofus.server.game.protocol.card.CardViewResponse.EquipmentCard.Cosmetic> cosmetic_by_position = 1;
+    map<int32, .com.ankama.dofus.server.game.protocol.common.EquipmentItem> equipment_by_position = 2;
+    .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo characteristics_info = 4;
+  }
+  message LadderCard {
+    message Ranking {
+      message Experience {
+        int64 value = 1;
+        int64 rank = 3;
+      }
+      message Achievement {
+        int64 value = 1;
+        int64 rank = 2;
+      }
+      message Dream {
+        int32 global_turn = 2;
+        int32 intensity = 3;
+        int32 wave = 4;
+        int64 rank = 5;
+      }
+      message Arena {
+        message Position {
+          int32 unknown1 = 1;
+          .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 2;
+          int32 unknown3 = 3;
+          int64 unknown4 = 4;
+          int32 unknown5 = 5;
+          int32 unknown6 = 6;
+        }
+        repeated .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Arena.Position positions = 1;
+      }
+      oneof content {
+        .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Dream dream = 1;
+        .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Experience experience = 3;
+        .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Achievement achievement = 4;
+        .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Arena arena = 5;
+      }
+    }
+    repeated .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking rankings = 2;
+  }
+  message Unauthorized {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Failed failed = 3;
+  }
+}
+
+message CardOpenOutfitDraftResponse {
+  enum Unnamed_ctkr {
+    UNNAMED_CTKR_VALUE_0 = 0;
+    UNNAMED_CTKR_VALUE_1 = 1;
+    UNNAMED_CTKR_VALUE_2 = 2;
+    UNNAMED_CTKR_VALUE_3 = 3;
+    UNNAMED_CTKR_VALUE_4 = 4;
+    UNNAMED_CTKR_VALUE_5 = 5;
+    UNNAMED_CTKR_VALUE_6 = 6;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfit = 1;
+  }
+  message Failed {
+    enum Unnamed_ctkv {
+      UNNAMED_CTKV_VALUE_0 = 0;
+      UNNAMED_CTKV_VALUE_1 = 1;
+      UNNAMED_CTKV_VALUE_2 = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Failed.Unnamed_ctkv unknown2 = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Unnamed_ctkr unknown1 = 1;
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Success success = 2;
+    .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Failed failed = 3;
+  }
+}
+
+message ChangeHighlightedJobsResponse {
+  message Success {
+    repeated int32 job_ids = 1;
+  }
+  message Failed {
+    repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.card.ChangeHighlightedJobsResponse.Success success = 2;
+    .com.ankama.dofus.server.game.protocol.card.ChangeHighlightedJobsResponse.Failed failed = 3;
+  }
+}
+
+message ChangeHighlightedJobsRequest {
+  repeated int32 job_ids = 1;
+}
+
+message ChangeDescriptionCardRequest {
+  string description = 1;
+}
+
+message ChangeEnabledViewRequest {
+  repeated .com.ankama.dofus.server.game.protocol.card.PlayerCardView enabled_views = 1;
+}
+
+message ChangeBackgroundCardRequest {
+  int32 background_id = 1;
+}

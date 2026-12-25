@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.account;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message SubscriptionZoneEvent {
+  bool effective = 1;
+}
+
+message AccountCapabilitiesEvent {
+  enum CreationState {
+    CREATION_STATE_ALLOWED = 0;
+    CREATION_STATE_TOO_MANY_CHARACTERS = 1;
+    CREATION_STATE_UNAVAILABLE = 2;
+  }
+  bool tutorial_available = 2;
+  .com.ankama.dofus.server.game.protocol.account.AccountCapabilitiesEvent.CreationState creation_state = 3;
+  .com.ankama.dofus.server.game.protocol.common.Hierarchy status = 5;
+}
+
+message AccountInformationUpdateEvent {
+  int64 subscription_end_date = 1;
+}
+
+message GuestLimitationEvent {
+  enum GuestLimitation {
+    GUEST_LIMITATION_LIMITED_TO_REGISTERED = 0;
+    GUEST_LIMITATION_LIMIT_ON_JOB_XP = 1;
+    GUEST_LIMITATION_LIMIT_ON_JOB_USE = 2;
+    GUEST_LIMITATION_LIMIT_ON_MAP = 3;
+    GUEST_LIMITATION_LIMIT_ON_ITEM = 4;
+    GUEST_LIMITATION_LIMIT_ON_CHAT = 5;
+    GUEST_LIMITATION_LIMIT_ON_GUILD = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.account.GuestLimitationEvent.GuestLimitation reason = 1;
+}
+
+message GuestModeEvent {
+  bool effective = 1;
+}
+
+message SubscriptionLimitationEvent {
+  enum SubscriptionRequired {
+    SUBSCRIPTION_REQUIRED_LIMITED_TO_SUBSCRIBER = 0;
+    SUBSCRIPTION_REQUIRED_LIMIT_ON_JOB_XP = 1;
+    SUBSCRIPTION_REQUIRED_LIMIT_ON_JOB_USE = 2;
+    SUBSCRIPTION_REQUIRED_LIMIT_ON_MAP = 3;
+    SUBSCRIPTION_REQUIRED_LIMIT_ON_ITEM = 4;
+    SUBSCRIPTION_REQUIRED_LIMIT_ON_HAVEN_BAG = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.account.SubscriptionLimitationEvent.SubscriptionRequired reason = 1;
+}
+
+message AccountAdditionalFacesEvent {
+  repeated int32 faces = 1;
+}
+
+message AccountSubscriptionElapsedDurationUpdateEvent {
+  int64 subscription_elapsed_duration = 1;
+}
+
+message AccountRightsEvent {
+  message Rights {
+    bool admin_rights = 1;
+    bool view_ids = 2;
+    bool show_console = 3;
+    bool world_map_teleport = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.account.AccountRightsEvent.Rights rights = 2;
+}

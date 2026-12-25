@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.moderation;
+
+option csharp_namespace = "Dofus.Game";
+
+message PopupWarningClosedEvent {
+}
+
+message PopupWarningEvent {
+  enum Unnamed_cqyq {
+    UNNAMED_CQYQ_VALUE_0 = 0;
+    UNNAMED_CQYQ_VALUE_1 = 1;
+    UNNAMED_CQYQ_VALUE_2 = 2;
+    UNNAMED_CQYQ_VALUE_3 = 3;
+    UNNAMED_CQYQ_VALUE_4 = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.moderation.PopupWarningEvent.Unnamed_cqyq unknown1 = 1;
+  string author = 2;
+  int32 lock_duration = 3;
+  int64 unknown4 = 4;
+  string content = 5;
+}
+
+message PopupWarningCloseRequest {
+}

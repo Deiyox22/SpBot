@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.mission.reward;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildMissionCharacterRewardsResponse {
+  .com.ankama.dofus.server.game.protocol.guild.mission.reward.GuildMissionCharacterRewards guild_mission_character_rewards = 1;
+}
+
+message GuildMissionCharacterClaimsResponse {
+  .com.ankama.dofus.server.game.protocol.guild.mission.reward.GuildMissionCharacterRewards guild_mission_character_rewards = 1;
+}
+
+message GuildMissionCharacterRewards {
+  int32 tokens = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectGidWithQuantity object_gid_with_quantities = 3;
+}
+
+message GuildMissionCharacterRewardsRequest {
+}
+
+message GuildMissionCharacterClaimsRequest {
+}

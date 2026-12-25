@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c111c">
+<title>Installer SpBot en toute sécurité</title>
+<meta name="description" content="SpBot est analysé avant chaque version. Si Windows t'avertit à l'installation, voici pourquoi et quoi faire.">
+<link rel="icon" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="/spbot.css">
+<style>
+  .sec{max-width:760px;margin:0 auto}
+  .sec h2{margin:40px 0 12px}
+  .sec p,.sec li{color:var(--text2);line-height:1.6}
+  .sec b{color:var(--text)}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .proof div{border:1px solid #c6f04a40;border-radius:14px;padding:14px 16px;background:#c6f04a0c}
+  .proof b{display:block;margin:6px 0 4px;font-size:15px}
+  .proof p{margin:0;font-size:13.5px}
+  .proof i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent,#c6f04a);color:#10140a;font-weight:800;font-size:14px}
+  .how{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+  .how ol{margin:0;padding-left:22px}.how li{margin:8px 0}
+  /* A drawing of Windows' warning (not a capture): where to click. */
+  .ss{border-radius:6px;background:#1f5fa8;color:#fff;padding:20px 20px 14px;font:14px/1.45 'Segoe UI',system-ui,sans-serif;box-shadow:0 18px 40px -18px #000}
+  .ss .t{font-size:21px;font-weight:300;margin-bottom:10px}
+  .ss .l{text-decoration:underline;display:inline-block;margin-top:8px;outline:2px solid #c6f04a;outline-offset:3px;border-radius:2px}
+  .ss .b{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+  .ss .b span{border:1px solid #ffffff99;padding:5px 16px;font-size:13px}
+  .ss .b .go{outline:2px solid #c6f04a;outline-offset:3px}
+  .ss small{display:block;margin-top:10px;opacity:.75;font-size:11.5px}
+  .data{list-style:none;padding:0;margin:0}
+  .data li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid #ffffff12}
+  .data li:before{content:"✓";position:absolute;left:4px;top:10px;color:var(--accent,#c6f04a);font-weight:800}
+  .sec details{margin-top:30px;border:1px solid #ffffff1a;border-radius:14px;padding:4px 16px}
+  .sec summary{cursor:pointer;padding:12px 0;font-weight:650;color:var(--text)}
+  .sec details ul{padding-left:20px}.sec details li{margin:8px 0}
+  .sec code{font-family:'Geist Mono',monospace;font-size:13px;background:#ffffff10;padding:1px 6px;border-radius:6px}
+  @media (max-width:720px){.proof,.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- Help page of the site: SpBot is safe (how it is checked), what to do when Windows warns, what happens to the player's data. Technical detail folded at the end. -->
+<div class="land disc"><div class="wrap">
+  <div class="top"><a href="/" aria-label="Accueil"><img class="wm" src="/spbot-logo.png" alt="SpBot" width="150" height="58"></a><span class="grow"></span><a class="btn flat" href="/decouvrir">Découvrir</a><a class="btn flat" href="/tarifs">Tarifs</a><a class="btn flat" href="/#news">Mises à jour</a><a class="btn" href="/#signin">Se connecter</a></div>
+
+  <header class="dhero"><h1>Installer SpBot en toute sécurité.</h1><p class="lead">SpBot est vérifié avant chaque version. Si Windows t'affiche un avertissement, c'est normal pour un logiciel récent : voici quoi faire.</p></header>
+
+  <div class="sec">
+  <div class="proof">
+    <div><i>✓</i><b>Analysé à chaque version</b><p>Chaque installateur passe l'analyse de Windows Defender avant d'être publié. Une alerte bloque la publication.</p></div>
+    <div><i>✓</i><b>Une seule source</b><p>Le bouton Télécharger mène toujours à la page officielle de SpBot sur GitHub, la même version pour tout le monde.</p></div>
+    <div><i>✓</i><b>Sans droits administrateur</b><p>SpBot s'installe dans ton dossier personnel et se retire en un clic, comme n'importe quelle application.</p></div>
+  </div>
+
+  <section><h2>Windows t'avertit ? C'est normal.</h2>
+    <p>Windows affiche ce message pour tout logiciel qu'il ne connaît pas encore, tant que son éditeur n'a pas acheté de signature. SpBot est récent : le message disparaîtra à mesure que les joueurs l'installent.</p>
+    <div class="how">
+      <ol>
+        <li>Clique sur <b>Informations complémentaires</b>.</li>
+        <li>Vérifie que l'application s'appelle <b>Installer-SpBot.exe</b>.</li>
+        <li>Clique sur <b>Exécuter quand même</b>.</li>
+      </ol>
+      <div class="ss" role="img" aria-label="Dessin de l'avertissement de Windows : cliquer sur Informations complémentaires, puis sur Exécuter quand même">
+        <div class="t">Windows a protégé votre ordinateur</div>
+        Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br>
+        <span class="l">Informations complémentaires</span>
+        <div class="b"><span class="go">Exécuter quand même</span><span>Ne pas exécuter</span></div>
+        <small>Dessin de l'avertissement, pour repérer où cliquer.</small>
+      </div>
+    </div>
+    <p style="margin-top:18px">Ton antivirus a mis SpBot de côté ? Ouvre sa <b>quarantaine</b> (dans Sécurité Windows : Protection contre les virus et menaces → Historique de protection), choisis SpBot et <b>Autorise-le</b>, puis relance l'installateur.</p>
+  </section>
+
+  <section><h2>Ton compte et tes données</h2>
+    <ul class="data">
+      <li><b>Ton mot de passe de jeu n'est jamais enregistré</b>, ni écrit dans un journal. Tu te connectes dans le jeu comme d'habitude.</li>
+      <li><b>Seul le jeu passe par SpBot.</b> Ton navigateur, tes autres jeux et tes autres comptes ne sont pas concernés.</li>
+      <li><b>Tu suis tes personnages depuis ton compte</b>, sur ce site et ton téléphone. Après un combat perdu, son détail nous est envoyé pour améliorer le bot.</li>
+      <li><b>Tu peux tout retirer en un clic</b> : Paramètres → Applications → SpBot → Désinstaller. Tes jeux reviennent exactement comme avant.</li>
+    </ul>
+
+    <details><summary>Pour les curieux : ce que SpBot fait techniquement</summary>
+      <ul>
+        <li>Pour jouer tes tours, SpBot se place entre le jeu et son serveur, sur ton PC. Il ajoute pour cela les adresses des serveurs de jeu (Alea, Zia Games, Auralis) au fichier <code>hosts</code> de Windows. Windows te demande ton accord une fois.</li>
+        <li>La connexion de RetroZia et MultiZia est chiffrée. Si tu l'acceptes, SpBot ajoute un certificat valable seulement pour <code>auth.ziagames.net</code>, sur ta session Windows.</li>
+        <li>S'il est réglé pour démarrer avec Windows, le bot tourne en arrière-plan, sans fenêtre.</li>
+        <li>Il lit les fichiers du jeu (cartes, sorts, objets) pour savoir jouer.</li>
+        <li>Il se met à jour en téléchargeant la nouvelle version depuis GitHub, à l'ouverture.</li>
+        <li>La désinstallation retire tout cela : adresses du fichier <code>hosts</code>, certificat, démarrage avec Windows, raccourcis et dossier.</li>
+      </ul>
+      <p>Ce sont ces actions, normales pour un bot, qui rendent parfois les antivirus méfiants.</p>
+    </details>
+  </section>
+
+  <section><h2>Une question ?</h2>
+    <p>Connecte-toi et écris-nous depuis le menu de SpBot : l'équipe te répond. Tu peux aussi lire les <a href="/tarifs#faq" style="color:var(--accent)">questions fréquentes</a>.</p>
+  </section>
+  </div>
+
+  <section class="dend"><h2>Prêt à l'installer ?</h2><div class="cta"><a class="btn primary" href="https://github.com/Deiyox22/A2B/releases/latest/download/Installer-SpBot.exe">Télécharger SpBot pour Windows</a><a class="btn" href="/decouvrir">Découvrir SpBot</a></div></section>
+  <footer>SpBot · <a href="/" style="color:var(--text2)">Accueil</a> · <a href="/decouvrir" style="color:var(--text2)">Découvrir</a> · <a href="/tarifs#faq" style="color:var(--text2)">Questions</a> · <a href="/securite" style="color:var(--text2)">Sécurité</a> · <a href="/#news" style="color:var(--text2)">Mises à jour</a></footer>
+</div></div>
+</body>
+</html>

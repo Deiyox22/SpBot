@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.basic;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message WhoIsEvent {
+  int32 server_id = 1;
+  bool verbose = 2;
+  int64 unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.CharacterState state = 4;
+  .com.ankama.dofus.server.game.protocol.common.Hierarchy position = 5;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 6;
+  int64 player_id = 7;
+  string player_name = 8;
+  string account_tag = 9;
+  bool self = 10;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 11;
+  int32 area_id = 12;
+  int32 origin_server_id = 13;
+  string account_name = 14;
+}
+
+message DateEvent {
+  int32 day = 1;
+  int32 month_id = 2;
+  int32 year = 3;
+}
+
+message SequenceNumberRequest {
+  int32 number = 1;
+}
+
+message BasicLatencyStatsEvent {
+}
+
+message AlmanachCalendarDateEvent {
+  int32 almanax_calendar_id = 1;
+  int32 unknown3 = 3;
+}
+
+message WhoIsNumericEvent {
+  int64 unknown1 = 1;
+  int64 entity_id = 2;
+}
+
+message WhoIsNoMatchEvent {
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch player_search = 2;
+}
+
+message WhoIsRequest {
+  bool verbose = 2;
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch target = 3;
+}
+
+message SystemMessageDisplayEvent {
+  bool hang_up = 1;
+  repeated string parameters = 3;
+  int32 message_id = 4;
+}
+
+message BasicLatencyStatsRequest {
+  int32 latency = 1;
+}
+
+message TimeEvent {
+  int32 timezone_offset = 1;
+  int64 timestamp = 2;
+}
+
+message TextInformationEvent {
+  enum TextInformationType {
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_MESSAGE = 0;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_ERROR = 1;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_PVP = 2;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_FIGHT_LOG = 3;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_POPUP = 4;
+    TEXT_INFORMATION_TYPE_TEXT_LIVING_OBJECT = 5;
+    TEXT_INFORMATION_TYPE_TEXT_ENTITY_TALK = 6;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_FIGHT = 7;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_EVENT = 8;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_WORLD_EVENT_PRE_MESSAGE = 10;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_WORLD_EVENT_START_MESSAGE = 11;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_WORLD_EVENT_END_MESSAGE = 12;
+    TEXT_INFORMATION_TYPE_TEXT_INFORMATION_WORLD_EVENT_SCORE_MESSAGE = 13;
+  }
+  int32 unknown2 = 2;
+  repeated string parameters = 3;
+  int32 message_id = 4;
+  .com.ankama.dofus.server.game.protocol.basic.TextInformationEvent.TextInformationType message_type = 5;
+}
+
+message DateRequest {
+}
+
+message SequenceNumberEvent {
+}
+
+message WhoAmIRequest {
+  bool verbose = 1;
+}
+
+message WhoIsNumericRequest {
+  int64 player_id = 1;
+}

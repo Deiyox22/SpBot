@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Checks "follow the leader" out of the game: the decisions (Squad.cs), then two bots against a made-up server. Its argument: a copy of the data folder, never the live one. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1416;CS9113</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\A2B.Relay\**\*.cs" Exclude="..\..\src\A2B.Relay\Program.cs;..\..\src\A2B.Relay\bin\**;..\..\src\A2B.Relay\obj\**" LinkBase="Relay" />
+    <ProjectReference Include="..\..\src\A2B.Protocol\A2B.Protocol.csproj" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.debug;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message DumpedEntityStatsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic stats = 2;
+  int64 entity_id = 3;
+}
+
+message DebugHighlightCellsEvent {
+  message DebugColor {
+    uint32 alpha = 2;
+    uint32 blue = 3;
+    uint32 red = 4;
+    uint32 green = 5;
+  }
+  repeated int32 cells = 1;
+  .com.ankama.dofus.server.game.protocol.debug.DebugHighlightCellsEvent.DebugColor debug_color = 2;
+}
+
+message DebugInClientEvent {
+  enum DebugLevel {
+    DEBUG_LEVEL_TRACE = 0;
+    DEBUG_LEVEL_DEBUG = 1;
+    DEBUG_LEVEL_INFO = 2;
+    DEBUG_LEVEL_WARN = 3;
+    DEBUG_LEVEL_ERROR = 4;
+    DEBUG_LEVEL_FATAL = 5;
+  }
+  string message = 2;
+  .com.ankama.dofus.server.game.protocol.debug.DebugInClientEvent.DebugLevel level = 3;
+}
+
+message DebugClearHighlightCellsEvent {
+}

@@ -1,0 +1,452 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.fight;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/arena.proto";
+import "game/common.proto";
+import "game/spell.proto";
+
+message FightEndKickedEvent {
+}
+
+message FightScoreUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.fight.FightScoreSource fight_score_source = 1;
+  int32 score = 2;
+}
+
+message FightEndEvent {
+  int32 budget = 1;
+  int32 loot_share_limit_malus = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.NamedPartyTeamWithOutcome named_party_teams_outcomes = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry results = 4;
+  int32 score = 5;
+  int64 duration = 6;
+  int32 bonus_percent = 7;
+}
+
+message FightRemoveGlobalSpellModifierEvent {
+  .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifier = 1;
+  int64 entity_id = 2;
+}
+
+message Staging {
+  int32 intensity_multiplier = 1;
+  int32 sequence_id = 2;
+  int32 unknown3 = 3;
+}
+
+message FightTurnReadyRequest {
+  bool is_ready = 1;
+}
+
+message FightChallengeJoinRefuseEvent {
+  enum FighterRefusedReason {
+    FIGHTER_REFUSED_REASON_FIGHTER_REFUSED = 0;
+    FIGHTER_REFUSED_REASON_FIGHTER_ACCEPTED = 1;
+    FIGHTER_REFUSED_REASON_CHALLENGE_FULL = 2;
+    FIGHTER_REFUSED_REASON_TEAM_FULL = 3;
+    FIGHTER_REFUSED_REASON_WRONG_ALIGNMENT = 4;
+    FIGHTER_REFUSED_REASON_WRONG_GUILD = 5;
+    FIGHTER_REFUSED_REASON_TOO_LATE = 6;
+    FIGHTER_REFUSED_REASON_MUTANT_REFUSED = 7;
+    FIGHTER_REFUSED_REASON_WRONG_MAP = 8;
+    FIGHTER_REFUSED_REASON_JUST_RESPAWNED = 9;
+    FIGHTER_REFUSED_REASON_IM_OCCUPIED = 10;
+    FIGHTER_REFUSED_REASON_OPPONENT_OCCUPIED = 11;
+    FIGHTER_REFUSED_REASON_FIGHT_MYSELF = 12;
+    FIGHTER_REFUSED_REASON_INSUFFICIENT_RIGHTS = 13;
+    FIGHTER_REFUSED_REASON_MEMBER_ACCOUNT_NEEDED = 14;
+    FIGHTER_REFUSED_REASON_OPPONENT_NOT_MEMBER = 15;
+    FIGHTER_REFUSED_REASON_TEAM_LIMITED_BY_MAIN_CHARACTER = 16;
+    FIGHTER_REFUSED_REASON_MULTI_ACCOUNT_NOT_ALLOWED = 17;
+    FIGHTER_REFUSED_REASON_GHOST_REFUSED = 18;
+    FIGHTER_REFUSED_REASON_WRONG_ALLIANCE = 19;
+    FIGHTER_REFUSED_REASON_AVA_ZONE = 20;
+    FIGHTER_REFUSED_REASON_ENTITY_REFUSED = 21;
+    FIGHTER_REFUSED_REASON_NOT_ENOUGH_ROOM = 22;
+    FIGHTER_REFUSED_REASON_GUEST_ACCOUNT = 23;
+  }
+  int64 player_id = 1;
+  .com.ankama.dofus.server.game.protocol.fight.FightChallengeJoinRefuseEvent.FighterRefusedReason reason = 2;
+}
+
+message FightMapContext {
+  message FightTeamsWithOptions {
+    .com.ankama.dofus.server.game.protocol.common.FightOptionsInformation fight_team_options = 1;
+    int64 unknown2 = 2;
+    .com.ankama.dofus.server.game.protocol.common.FightTeamInformation fight_team = 3;
+  }
+  string unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.fight.FightMapContext.FightTeamsWithOptions fight_teams_with_optionses = 2;
+  bool unknown3 = 3;
+  int32 unknown4 = 4;
+  .com.ankama.dofus.server.game.protocol.common.FightType fight_type = 5;
+}
+
+message FightBoostUpdateStateEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation fight_removable_effect_extended_informations = 2;
+}
+
+message FightBoostAddEvent {
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation fight_removable_effect_extended_information = 3;
+}
+
+message FightResumeSlave {
+  int32 unknown1 = 1;
+  int64 unknown2 = 2;
+  repeated int32 unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounter spell_cast_counters = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightSpellCooldown fight_spell_cooldowns = 5;
+  int32 unknown6 = 6;
+}
+
+message FightBuffCounterUpdateEvent {
+  int32 counter_id = 1;
+  int64 entity_id = 2;
+  int32 value = 3;
+}
+
+message FightMapInformationResponse {
+  int64 map_id = 1;
+  int64 current_map_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.FightStartingPositions fight_start_positions = 3;
+}
+
+message FightEntitySpellsAndShortcutsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Shortcut shortcuts = 1;
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem spell_items = 2;
+  int64 entity_id = 3;
+}
+
+message FightFighterShowEvent {
+  bool static_pose = 1;
+  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation information = 2;
+}
+
+message FightTurnEvent {
+  int32 order = 1;
+  int32 remaining_time = 2;
+  int32 base_time = 3;
+  int32 extra_time = 4;
+  string additional_id = 5;
+  int32 unknown6 = 6;
+  int64 character_id = 7;
+}
+
+message FightInvocationChargeUpdateEvent {
+  int64 entity_id = 1;
+  int32 current_invocation_points = 2;
+}
+
+message FightPauseEvent {
+  bool is_paused = 1;
+}
+
+message FightNewRoundEvent {
+  int32 order = 2;
+  int32 round = 3;
+}
+
+message FightBoostParametersUpdateEvent {
+  int32 parameter0 = 2;
+  int32 parameter2 = 3;
+  int32 parameter1 = 4;
+  int64 entity_id = 5;
+  int32 buff_id = 6;
+}
+
+message FightRefreshCharacterStatsEvent {
+  .com.ankama.dofus.server.game.protocol.common.FightCharacteristics stats = 1;
+  int64 fighter_id = 2;
+}
+
+message FightSlaveControlEvent {
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem spell_items = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Shortcut shortcuts = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifiers = 3;
+  int64 controller_id = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellModifier spell_modifiers = 5;
+  int64 slave_id = 6;
+}
+
+message TimelineRefreshEvent {
+  message Turn {
+    oneof content {
+      .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.TimelineFighter timeline_fighter = 1;
+      .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.AdditionalTurn additional_turn = 2;
+    }
+  }
+  message TimelineFighter {
+    bool dead = 1;
+    int64 fighter_id = 2;
+  }
+  message AdditionalTurn {
+    string additional_id = 1;
+    int64 fighter_id = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.Turn turns = 1;
+}
+
+message FightNewWaveEvent {
+  int32 wave_count = 1;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 2;
+  int32 turn_count_before_next_wave = 3;
+}
+
+message Unnamed_cshz {
+  int32 field_2 = 2;
+  bool field_3 = 3;
+  bool field_4 = 4;
+}
+
+message FightBoostRemoveEvent {
+  enum Unnamed_csia {
+    UNNAMED_CSIA_VALUE_0 = 0;
+    UNNAMED_CSIA_VALUE_1 = 1;
+    UNNAMED_CSIA_VALUE_2 = 2;
+    UNNAMED_CSIA_VALUE_3 = 3;
+    UNNAMED_CSIA_VALUE_4 = 4;
+    UNNAMED_CSIA_VALUE_5 = 5;
+    UNNAMED_CSIA_VALUE_6 = 6;
+    UNNAMED_CSIA_VALUE_7 = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.fight.FightBoostRemoveEvent.Unnamed_csia unknown1 = 1;
+  int32 buff_id = 2;
+  int64 entity_id = 3;
+}
+
+message FightResume {
+  repeated .com.ankama.dofus.server.game.protocol.fight.Unnamed_cshz cells = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounter spell_cast_counters = 2;
+  repeated .com.ankama.dofus.server.game.protocol.fight.FightResumeSlave slaves = 4;
+  repeated .com.ankama.dofus.server.game.protocol.fight.Staging staging_sequences = 5;
+}
+
+message FightTurnStartPlayingEvent {
+}
+
+message FightIsTurnReadyEvent {
+  int64 unknown1 = 1;
+  int64 unknown2 = 2;
+}
+
+message FightSynchronizeEvent {
+  int32 unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation fighters = 2;
+}
+
+message FightFighterRefreshEvent {
+  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation information = 1;
+}
+
+message FightBoostUpdateEvent {
+  int32 buff_id = 2;
+  int32 parameter0 = 3;
+  int64 entity_id = 4;
+}
+
+message FightApplyGlobalSpellModifierEvent {
+  .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifier = 2;
+  int64 fighter_id = 3;
+}
+
+message BaseStatistics {
+  int32 shield_applied = 1;
+  int32 heal_received = 2;
+  int32 damage_done = 3;
+  int32 heal_done = 4;
+  int32 damage_blocked = 5;
+  int32 damage_taken = 6;
+  int32 enemies_finished = 7;
+}
+
+message FighterIdentity {
+  message Player {
+  }
+  message Monster {
+    int32 monster_id = 1;
+  }
+  message Companion {
+    int32 companion_id = 1;
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity master = 2;
+  }
+  message Summon {
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity summoner = 2;
+    int32 monster_id = 3;
+  }
+  int64 id = 2;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 7;
+  oneof identity {
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Summon summon = 3;
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Player player = 4;
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Monster monster = 5;
+    .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Companion companion = 6;
+  }
+}
+
+message FightFighterStaticPoseEvent {
+  int32 unknown1 = 1;
+  int32 static_pose_id = 2;
+  bool field_3 = 3;
+  int64 entity_id = 4;
+}
+
+message FightScoreSource {
+  message Configuration {
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.fight.FightScoreSource.Configuration configuration = 1;
+    string field_2 = 2;
+    int32 field_3 = 3;
+  }
+}
+
+message FightTurnFinishRequest {
+  bool is_afk = 1;
+}
+
+message FightRunningListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.fight.FightExternalInformation fight_external_informations = 1;
+}
+
+message DetailedStatistics {
+  message DamageDone {
+    int32 by_summon = 1;
+    int32 total = 2;
+    float by_turn = 3;
+    int32 erosion_dealt = 4;
+    int32 by_shield = 5;
+    int32 by_poison = 6;
+    int32 by_direct = 7;
+    int32 by_object = 8;
+    int32 by_push = 9;
+    float by_action_point = 10;
+  }
+  message DamageTaken {
+    float by_turn = 1;
+    int32 by_object = 2;
+    int32 erosion_taken = 3;
+    int32 by_shield = 5;
+    int32 by_summon = 6;
+    int32 by_poison = 7;
+    int32 by_push = 8;
+    int32 total = 9;
+  }
+  message HealDone {
+    int32 by_summon = 1;
+    int32 total = 2;
+    float by_turn = 3;
+    float by_action_point = 4;
+  }
+  message HealTaken {
+    int32 by_summon = 1;
+    int32 total = 4;
+    float by_turn = 6;
+  }
+  message ShieldDone {
+    int32 total = 1;
+    float by_turn = 2;
+    int32 by_summon = 3;
+  }
+  message ShieldTaken {
+    int32 by_summon = 1;
+    float by_turn = 2;
+    int32 total = 3;
+  }
+  message Point {
+    int32 removed_by_tackle = 1;
+    float not_dodged_by_turn = 2;
+    float dodged_by_turn = 3;
+    float removed_by_turn = 4;
+    int32 dodged = 5;
+    int32 removed = 6;
+    float spent_by_turn = 7;
+    int32 not_dodged = 8;
+  }
+  message Kill {
+    int32 total = 2;
+    int32 enemy_killed = 3;
+    int32 summon_killed = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.DamageTaken damage_taken_value = 1;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.ShieldDone shield_done_value = 2;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.ShieldTaken shield_taken_value = 3;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.HealTaken heal_taken_value = 4;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.Kill kill_value = 5;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.Point movement_point_value = 6;
+  .com.ankama.dofus.server.game.protocol.fight.FighterIdentity identity = 7;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.Point action_point_value = 8;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.DamageDone damage_done_value = 9;
+  .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics.HealDone heal_done_value = 10;
+}
+
+message FightTurnExtraTimeEvent {
+  int32 extra_time = 1;
+  int64 fighter_id = 2;
+}
+
+message FightJoinRunningEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation effects = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightEffectTriggerCount fx_trigger_counts = 2;
+  int32 round = 3;
+  int32 unknown5 = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightMark marks = 8;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.fight.FightSpectateResume fight_spectate_resume = 4;
+    .com.ankama.dofus.server.game.protocol.fight.FightResume fight_resume = 7;
+  }
+}
+
+message FightDisplayEvent {
+  message DisplayLife {
+    int64 entity_id = 1;
+  }
+  message DisplayScore {
+    .com.ankama.dofus.server.game.protocol.fight.FightScoreSource fight_score_source = 2;
+    int32 score = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayLife display_life = 1;
+  .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayScore display_score = 2;
+}
+
+message FightExternalInformation {
+  .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
+  .com.ankama.dofus.server.game.protocol.fight.FightMapContext fight_map_context = 3;
+}
+
+message FightStatisticsEvent {
+  map<int64, .com.ankama.dofus.server.game.protocol.fight.DetailedStatistics> detailed_statisticses = 3;
+  .com.ankama.dofus.server.game.protocol.fight.BaseStatistics base = 4;
+}
+
+message FightScenarioEvent {
+  message ScenarioEntity {
+    int64 actor_id = 1;
+    int32 scenario_id = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.fight.FightScenarioEvent.ScenarioEntity scenarios = 1;
+}
+
+message FightSpectateResume {
+  message FighterMinimalInfo {
+    repeated int32 unknown1 = 1;
+    int64 unknown2 = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.fight.FightSpectateResume.FighterMinimalInfo fighter_minimal_infos = 1;
+  repeated .com.ankama.dofus.server.game.protocol.fight.Staging staging_sequences = 3;
+}
+
+message FightSlaveControlEndEvent {
+  int64 unknown1 = 1;
+  int64 slave_id = 2;
+}
+
+message FightSpellCooldownsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounter spell_cast_counters = 1;
+  int64 fighter_id = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightSpellCooldown fight_spell_cooldowns = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounter global_spell_cast_counters = 4;
+}

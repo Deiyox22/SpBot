@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ladder.dream;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/ladder.proto";
+
+message LadderDreamCurrentRequest {
+  int32 server_id = 1;
+}
+
+message LadderDreamSearchRequest {
+  string search_name = 1;
+  int32 server_id = 2;
+  string unknown3 = 3;
+}
+
+message LadderDreamTopRequest {
+  int32 server_id = 1;
+}
+
+message LadderDreamCurrentResponse {
+  .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter ladder_dream_character = 1;
+}
+
+message LadderDreamTopResponse {
+  enum Unnamed_cqzy {
+    UNNAMED_CQZY_VALUE_0 = 0;
+    UNNAMED_CQZY_VALUE_1 = 1;
+    UNNAMED_CQZY_VALUE_2 = 2;
+    UNNAMED_CQZY_VALUE_3 = 3;
+    UNNAMED_CQZY_VALUE_4 = 4;
+    UNNAMED_CQZY_VALUE_5 = 5;
+    UNNAMED_CQZY_VALUE_6 = 6;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter ladder_dream_characters = 1;
+  .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamTopResponse.Unnamed_cqzy unknown2 = 2;
+}
+
+message LadderDreamCharacter {
+  int32 turn = 1;
+  int32 unknown2 = 2;
+  int32 wave = 3;
+  int32 intensity = 4;
+  bool unknown5 = 5;
+  int64 rank = 6;
+  .com.ankama.dofus.server.game.protocol.ladder.LadderCharacterInformation ladder_character_information = 7;
+  string date = 8;
+}
+
+message LadderDreamSearchResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter ladder_dream_characters = 1;
+}

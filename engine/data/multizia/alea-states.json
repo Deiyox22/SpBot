@@ -1,0 +1,143 @@
+{
+ "source": "SpellStates.d2o: states that keep a fighter from being damaged (all, in melee, at range)",
+ "states": {
+  "56": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "269": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "289": {
+   "name": "?",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "298": {
+   "name": "Djim",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "299": {
+   "name": "Ultram",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "365": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "375": {
+   "name": "Invulnérabilité à Distance",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "376": {
+   "name": "Invulnérabilité en Mêlée",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "388": {
+   "name": "Cauchemar",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "399": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "555": {
+   "name": "Défense des Rois",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "567": {
+   "name": "Indéplaçable et invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "575": {
+   "name": "Aurore",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "576": {
+   "name": "Zénith",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "577": {
+   "name": "Crépuscule",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "659": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "805": {
+   "name": "Eochim",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "807": {
+   "name": "Pyrochim",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "935": {
+   "name": "Invulnérabilité glaciale",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "1277": {
+   "name": "Protégé d'Ixchélonia",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "2608": {
+   "name": "Bonraphin",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2619": {
+   "name": "Brâklotin",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "3083": {
+   "name": "invu coffre",
+   "invulnerable": [
+    "all"
+   ]
+  }
+ }
+}

@@ -1,0 +1,8 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+369 Foudroiement de Grunob g1 AP3 range 0-0 1/turn every 3 turns no-los
+366 Marteau de Moon g1 AP3 range 3-6 1/turn every 3 turns
+364 Boomerang Perfide g1 AP3 range 4-8 1/turn every 4 turns
+24011 Mantiscroc g1 AP3 range 0-3 1/turn every 3 turns
+24015 Kannibulle g1 AP3 range 2-4+ 1/turn every 3 turns
+25881 Bosquet Enchanté g1 AP4 range 0-7+ 1/turn line
+25880 Mot Fleuri g1 AP4 range 0-5+ 2/turn

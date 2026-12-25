@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.application;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildApplicationDeletedEvent {
+  bool deleted = 1;
+}
+
+message GuildApplicationsRequest {
+  int32 count = 1;
+  int64 offset = 3;
+}
+
+message GuildApplicationListenRequest {
+  bool listen = 1;
+}
+
+message GuildApplicationAnswerEvent {
+  bool accepted = 1;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 2;
+}
+
+message GuildApplicationSubmitRequest {
+  int32 time_spent = 1;
+  string languages = 2;
+  string desired_achievement_points_range = 3;
+  int32 guild_id = 4;
+  string recruitment_filters = 5;
+  string search_name_filter = 6;
+  string desired_level_range = 8;
+  string play_time_tags = 9;
+  string application_text = 10;
+  string ambiance_tags = 11;
+  string sort = 12;
+  string interest_tags = 13;
+  string guild_level_range = 14;
+}
+
+message GuildApplicationPlayerEvent {
+  message ApplicationInformation {
+    .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation apply = 1;
+    .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.guild.application.GuildApplicationPlayerEvent.ApplicationInformation application = 1;
+}
+
+message GuildApplicationPresenceRequest {
+}
+
+message GuildApplicationDeleteRequest {
+}
+
+message GuildApplicationReceivedEvent {
+  int64 player_id = 1;
+  string player_name = 2;
+}
+
+message GuildApplicationUpdateRequest {
+  int32 guild_id = 1;
+  string apply_text = 2;
+}
+
+message GuildApplicationPresenceEvent {
+  bool is_application = 1;
+}
+
+message GuildApplicationAnswerRequest {
+  int64 player_id = 1;
+  bool accepted = 2;
+}
+
+message GuildApplicationGetOwnRequest {
+}
+
+message GuildApplicationModifiedEvent {
+  int64 player_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation application = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialApplicationState state = 3;
+}
+
+message GuildApplicationsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation applies = 1;
+  int64 total = 2;
+  int64 unknown3 = 3;
+  int64 unknown4 = 4;
+}

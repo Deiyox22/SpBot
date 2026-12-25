@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.teleportation;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message TeleportToBuddyOfferEvent {
+  int32 dungeon_id = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+  int64 buddy_id = 4;
+}
+
+message TeleportBuddiesAnswerRequest {
+  bool accept = 2;
+}
+
+message GroupTeleportPlayerAnswerRequest {
+  bool accept = 1;
+}
+
+message ZaapKnownListEvent {
+  repeated int64 destinations = 1;
+}
+
+message TeleportBuddiesRequestedEvent {
+  repeated int64 invalid_buddies_ids = 1;
+  int64 inviter_id = 3;
+  int32 dungeon_id = 4;
+}
+
+message TeleportDestinationsEvent {
+  .com.ankama.dofus.server.game.protocol.common.Teleporter type = 1;
+  int64 spawn_map_id = 2;
+  repeated .com.ankama.dofus.server.game.protocol.teleportation.TeleportDestination destinations = 3;
+}
+
+message TeleportBuddiesEvent {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+}
+
+message GroupTeleportPlayerClosedEvent {
+  int64 world_map_id = 1;
+  int64 player_id = 2;
+}
+
+message TeleportRequest {
+  .com.ankama.dofus.server.game.protocol.common.Teleporter destination_type = 1;
+  .com.ankama.dofus.server.game.protocol.common.Teleporter source_type = 2;
+  int64 map_id = 3;
+}
+
+message TeleportPlayerOfferEvent {
+  int64 map_id = 1;
+  string message = 2;
+  int32 time_left = 3;
+  int64 requester_id = 4;
+}
+
+message GroupTeleportPlayerOfferEvent {
+  int32 pos_x = 1;
+  int64 player_id = 2;
+  int32 pos_y = 3;
+  int32 unknown4 = 4;
+  string requester_name = 5;
+  int64 world_map_id = 6;
+}
+
+message TeleportToBuddyClosedEvent {
+  int64 buddy_id = 1;
+  int32 dungeon_id = 2;
+}
+
+message TeleportPlayerClosedEvent {
+  int64 map_id = 1;
+  int64 requester_id = 3;
+}
+
+message TeleportDestination {
+  message Anomaly {
+    int64 remaining_time = 2;
+    int32 bonus = 3;
+    int32 anomaly_id = 4;
+  }
+  int64 map_id = 1;
+  int32 subarea_id = 3;
+  .com.ankama.dofus.server.game.protocol.common.Teleporter type = 4;
+  int32 level = 5;
+  oneof complementary_information {
+    .com.ankama.dofus.server.game.protocol.teleportation.TeleportDestination.Anomaly anomaly = 2;
+  }
+}
+
+message ZaapRespawnSaveRequest {
+}
+
+message ZaapRespawnUpdatedEvent {
+  int64 map_id = 1;
+}
+
+message TeleportPlayerAnswerRequest {
+  bool accept = 3;
+}
+
+message TeleportToBuddyAnswerRequest {
+  bool accept = 1;
+}

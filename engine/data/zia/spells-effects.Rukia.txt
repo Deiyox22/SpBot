@@ -1,0 +1,23 @@
+0 Coup de poing g1 [attack] AP3: 6 à 7 (dommages Neutre)
+413 Capture d'âmes g1 [not used] AP2: État Chercheur d'âmes (5 t.) ; État Capture d'âme lancée petite pierre (5 t.) ; État Capture d'âme lancée moyenne pierre (5 t.) ; État Capture d'âme lancée grande pierre (5 t.) ; État Capture d'âme lancée énorme pierre (5 t.) ; État Capture d'âme lancée gigantesque pierre (5 t.) ; 21722
+7453 Destin d'Ecaflip g4 [attack] AP4: 16 à 40 (dommages Terre)
+7454 Rekop g4 [attack] AP4: 11 à 35 (dommages BestElem) ; 23702
+7455 Griffe de Ceangal g4 [attack] AP3: 23 à 35 (dommages Terre) ; Repousse de 2 case(s) ; Avance de 4 case(s)
+7456 Griffe Joueuse g4 [attack] AP4: 28 à 33 (dommages Terre)
+7457 Réflexes g4 [attack] AP4: 33 à 37 (dommages BestElem)
+7458 Odorat g4 [not used] AP3: -3 PA (1 t.) ; 3 PM (1 t.) ; -3 PM (1 t.) ; 3 PA (1 t.) ; 3 PA (1 t.)
+7459 Trèfle g4 [boost] AP2: 12% Critique (5 t.) ; 30 Dommage (5 t.) ; 3% Dommages Finaux (5 t.)
+7461 Roue de la Fortune g4 [boost] AP2: 250 Puissance (2 t.) ; 7% Dommages Finaux (2 t.)
+7462 Langue Râpeuse g4 [attack] AP4: 18 à 27 (dommages Feu)
+7463 Topkaj g4 [attack] AP3: 23 à 35 (dommages Feu) ; 4% Critique (99 t.)
+7464 Roulette g4 [not used] AP1: 2 PA (1 t.) ; 2 PM (1 t.) ; 300 Agilité (1 t.) ; 300 Chance (1 t.) ; 300 Force (1 t.) ; 300 Intelligence (1 t.) ; 40% Critique (1 t.) ; 4 Portée (1 t.) ; 40 Dommage (1 t.) ; 80 Soin (1 t.) ; 1 PA (1 t.)
+7465 Tout ou Rien g4 [attack] AP3: 39 à 43 (dommages Eau) ; 19 à 21 (PV rendus)
+7466 Griffe Invocatrice g4 [for bosses: summon] AP3: Invoque : 45
+7467 Contrecoup g4 [not used] AP2: 14% Vitalité (20 t.)
+7468 Perception g4 [boost] AP2: Dévoile tous les objets invisibles ; 16 à 21 Dommage (2 t.) ; 2% Dommages Finaux (2 t.)
+7469 Pile ou Face g4 [attack] AP3: 8 à 20 (dommages Terre) ; 9 à 23 (PV rendus) ; +10 aux dégâts de base du sort 7469 (2 t.)
+7470 Bond du Félin g4 [not used] AP1: Téléporte sur la case ciblée
+7471 Bluff g4 [attack] AP3: 1 à 55 (dommages Eau) ; 1 à 55 (dommages Air)
+7472 Chance d'Ecaflip g4 [not used] AP2: 50% soigné de x1, sinon dégâts subis x2 (3 t.) ; 3% Dommages Finaux (3 t.)
+7516 Coffre Animé g1 [for bosses: summon] AP4: Tue la cible ; Invoque : 285
+7815 Esprit Félin g4 [attack] AP3: 37 à 51 (dommages Terre)

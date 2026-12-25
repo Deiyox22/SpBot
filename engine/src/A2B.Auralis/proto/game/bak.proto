@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.bak;
+
+option csharp_namespace = "Dofus.Game";
+
+enum BidAction {
+  BID_ACTION_BID_INVALID_ACTION = 0;
+  BID_ACTION_BID_CONSUME_BUFF = 1;
+  BID_ACTION_BID_CANCEL = 2;
+  BID_ACTION_BID_CREATE_KAMA = 3;
+  BID_ACTION_BID_CREATE_OGRINE = 4;
+  BID_ACTION_BID_BUY_KAMA = 5;
+  BID_ACTION_BID_BUY_OGRINE = 6;
+}
+
+message BakActionRequest {
+  int32 rate = 1;
+  int64 kamas = 2;
+  .com.ankama.dofus.server.game.protocol.bak.BidAction bid_action = 3;
+  int64 ogrines = 4;
+}
+
+message BakTransactionValidationRequest {
+  string transaction_uuid = 1;
+  string unknown2 = 2;
+}
+
+message BakConsumeBufferRequest {
+}
+
+message BakActionEvent {
+  .com.ankama.dofus.server.game.protocol.bak.BidAction bid_action = 1;
+  int64 ogrines = 2;
+  string transaction_uuid = 3;
+  int64 kamas = 4;
+  int32 rate = 5;
+}
+
+message BakBufferListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.bak.BufferInformation buffers = 1;
+}
+
+message BakCancelBidRequest {
+  enum BidCancellationType {
+    BID_CANCELLATION_TYPE_UNKNOWN_TYPE = 0;
+    BID_CANCELLATION_TYPE_CLASSIC_TYPE = 1;
+    BID_CANCELLATION_TYPE_FRAUD_TYPE = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.bak.BakCancelBidRequest.BidCancellationType bid_cancellation_type_value = 2;
+  int64 bid_id = 3;
+}
+
+message BakShopTokenRequest {
+}
+
+message BakApiKeyEvent {
+  string token = 1;
+}
+
+message BakBufferListRequest {
+}
+
+message BakTransactionValidationEvent {
+  enum BidValidation {
+    BID_VALIDATION_BID_GENERIC_ERROR = 0;
+    BID_VALIDATION_BID_BUFFER_OVERLOAD = 1;
+    BID_VALIDATION_BID_OFFER_DOESNT_EXIST = 2;
+    BID_VALIDATION_BID_OFFER_ALREADY_EXISTS = 3;
+    BID_VALIDATION_BID_NOT_ENOUGH_KAMAS = 4;
+    BID_VALIDATION_BID_NOT_ENOUGH_OGRINES = 5;
+    BID_VALIDATION_BID_SERVER_MAINTENANCE = 6;
+    BID_VALIDATION_BID_PLAYER_IN_DEBT = 7;
+    BID_VALIDATION_BID_OFFER_IS_YOURS = 8;
+    BID_VALIDATION_BID_VALIDATION_SUCCESS = 9;
+    BID_VALIDATION_BID_LINKED_OGRINES = 10;
+    BID_VALIDATION_VALUE_11 = 11;
+    BID_VALIDATION_VALUE_12 = 12;
+    BID_VALIDATION_BID_BOT_RESTRICTION = 13;
+    BID_VALIDATION_BID_MISSING_KAMAS = 14;
+    BID_VALIDATION_BID_MISSING_OGRINES = 15;
+  }
+  .com.ankama.dofus.server.game.protocol.bak.BidAction bid_action = 1;
+  .com.ankama.dofus.server.game.protocol.bak.BakTransactionValidationEvent.BidValidation result = 2;
+}
+
+message BakBuyValidationEvent {
+  .com.ankama.dofus.server.game.protocol.bak.BakTransactionValidationEvent transaction_validation = 2;
+  string email = 3;
+  int64 amount = 4;
+}
+
+message BufferInformation {
+  int64 unknown2 = 2;
+  int64 unknown4 = 4;
+}
+
+message BakApiTokenRequest {
+}
+
+message BakShopTokenEvent {
+  string token = 1;
+}

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.click;
+
+option csharp_namespace = "Dofus.Game";
+
+message ClickEventRequest {
+  int32 cell_id = 1;
+}
+
+message ClickStopListeningEvent {
+}
+
+message ClickPingEvent {
+  bool field_1 = 1;
+  int32 cell_id = 2;
+}
+
+message ClickStartListeningEvent {
+}

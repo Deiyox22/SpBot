@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alliance.recruitment;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message AllianceApplicationListRequest {
+  int64 limit = 3;
+  int64 timestamp = 4;
+}
+
+message AllianceRecruitmentInvalidateEvent {
+  map<int64, int64> unknown1 = 1;
+}
+
+message AllianceApplicationListenRequest {
+  bool state = 1;
+}
+
+message AllianceRecruitmentAutomaticJoinRequest {
+  string alliance_uid = 2;
+}
+
+message AllianceApplicationInformationEvent {
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation application_information = 2;
+}
+
+message AllianceRecruitmentInformationEvent {
+  .com.ankama.dofus.server.game.protocol.common.AllianceRecruitmentInformation information = 1;
+}
+
+message AllianceApplicationRequest {
+}
+
+message AllianceApplicationModifiedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation apply = 1;
+  int64 player_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialApplicationState state = 3;
+}
+
+message AllianceApplicationDeletedEvent {
+  bool success = 1;
+}
+
+message AllianceApplicationReceivedEvent {
+  string player_name = 1;
+  int64 player_id = 2;
+}
+
+message AllianceApplicationSubmitRequest {
+  string alliance_id = 1;
+  string application_text = 2;
+  string unknown3 = 3;
+}
+
+message AllianceApplicationUpdateRequest {
+  string application_text = 1;
+  string alliance_id = 2;
+}
+
+message AllianceApplicationListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation applies = 1;
+  int64 count = 2;
+  int64 total = 3;
+  int64 offset = 5;
+}
+
+message AllianceApplicationResponseEvent {
+  enum Unnamed_culw {
+    UNNAMED_CULW_VALUE_0 = 0;
+    UNNAMED_CULW_VALUE_1 = 1;
+    UNNAMED_CULW_VALUE_2 = 2;
+    UNNAMED_CULW_VALUE_3 = 3;
+    UNNAMED_CULW_VALUE_4 = 4;
+    UNNAMED_CULW_VALUE_5 = 5;
+    UNNAMED_CULW_VALUE_6 = 6;
+    UNNAMED_CULW_VALUE_7 = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.alliance.recruitment.AllianceApplicationResponseEvent.Unnamed_culw unknown1 = 1;
+  bool accepted = 2;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
+}
+
+message AllianceApplicationPresenceRequest {
+}
+
+message AllianceApplicationNoInformationEvent {
+}
+
+message AllianceApplicationPresenceEvent {
+  repeated int32 unknown1 = 1;
+  bool presence = 2;
+}
+
+message AllianceApplicationAnswerRequest {
+  int64 player_id = 3;
+  bool accepted = 4;
+}
+
+message AllianceRecruitmentInformationRequest {
+}
+
+message AllianceApplicationDeletionRequest {
+}
+
+message AllianceRecruitmentUpdateRequest {
+  .com.ankama.dofus.server.game.protocol.common.AllianceRecruitmentInformation information = 1;
+}

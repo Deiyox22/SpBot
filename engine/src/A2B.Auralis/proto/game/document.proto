@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.document;
+
+option csharp_namespace = "Dofus.Game";
+
+message DocumentReadingBeginEvent {
+  int32 document_id = 1;
+}
+
+message OpenGuideBookEvent {
+  int32 article_id = 1;
+}

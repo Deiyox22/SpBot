@@ -1,0 +1,225 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.contact;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum AddFailureReason {
+  ADD_FAILURE_REASON_UNKNOWN = 0;
+  ADD_FAILURE_REASON_OVER_QUOTA = 1;
+  ADD_FAILURE_REASON_NOT_FOUND = 2;
+  ADD_FAILURE_REASON_EGOCENTRIC = 3;
+  ADD_FAILURE_REASON_IS_DOUBLE = 4;
+  ADD_FAILURE_REASON_IS_CONFLICTING_DOUBLE = 5;
+}
+
+message BlockRequest {
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch player_search = 1;
+}
+
+message BlockListRequest {
+}
+
+message FriendAddedEvent {
+  .com.ankama.dofus.server.game.protocol.contact.FriendInformation friend = 1;
+}
+
+message FriendSetWarnOnConnectionRequest {
+  bool enable = 1;
+}
+
+message BlockEvent {
+  message Error {
+    .com.ankama.dofus.server.game.protocol.contact.AddFailureReason reason = 1;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.contact.ContactInformation blocked = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.contact.BlockEvent.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.contact.BlockEvent.Success success = 2;
+  }
+}
+
+message AcquaintanceListRequest {
+}
+
+message UnBlockRequest {
+  int64 account_id = 1;
+}
+
+message FriendSetStatusShareRequest {
+  bool share = 1;
+}
+
+message FriendDeleteRequest {
+  int64 account_id = 1;
+}
+
+message BlockListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.contact.ContactInformation blockeds = 1;
+}
+
+message ContactWarnOnAchievementCompleteSetRequest {
+  bool enable = 1;
+}
+
+message AcquaintanceAddedEvent {
+  bool unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.contact.AcquaintanceInformation acquaintance = 2;
+}
+
+message FriendListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.contact.FriendInformation friends = 1;
+}
+
+message FriendWarnOnConnectionStateEvent {
+  bool enable = 1;
+}
+
+message IgnoreRequest {
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch player_search = 1;
+}
+
+message FriendSetWarnOnLevelGainRequest {
+  bool enable = 1;
+}
+
+message ContactWarnOnAchievementCompleteStateEvent {
+  bool unknown1 = 1;
+  bool enable = 2;
+}
+
+message FriendStatusShareStateEvent {
+  bool enable = 1;
+  bool unknown2 = 2;
+}
+
+message ContactWarnOnPermanentDeathSetRequest {
+  bool enable = 1;
+}
+
+message FriendInformation {
+  message FriendOnlineInformation {
+    .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 1;
+    .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
+    int32 achievement_points = 3;
+    int32 smiley_id = 4;
+    bool haven_bag_shared = 5;
+    .com.ankama.dofus.server.game.protocol.common.GuildInformation guild = 7;
+    string character_name = 8;
+    int32 breed_id = 9;
+    .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 10;
+    int32 field_11 = 11;
+    .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 12;
+    int64 character_id = 13;
+    int32 level = 14;
+  }
+  .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 1;
+  .com.ankama.dofus.server.game.protocol.common.CharacterState state = 2;
+  int64 account_id = 3;
+  .com.ankama.dofus.server.game.protocol.contact.FriendInformation.FriendOnlineInformation online_information = 4;
+  int64 last_connection = 7;
+  int32 league_id = 8;
+}
+
+message ContactLevelUpEvent {
+  string name = 1;
+  int32 level = 2;
+  int64 character_id = 3;
+}
+
+message UnIgnoreEvent {
+  message Error {
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.common.AccountTag ignored_tag = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.contact.UnIgnoreEvent.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.contact.UnIgnoreEvent.Success success = 2;
+  }
+}
+
+message UnBlockEvent {
+  message Error {
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.common.AccountTag tag = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.contact.UnBlockEvent.Success success = 2;
+    .com.ankama.dofus.server.game.protocol.contact.UnBlockEvent.Error error = 3;
+  }
+}
+
+message ContactInformation {
+  .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 1;
+  int64 account_id = 3;
+}
+
+message AddContactFailureEvent {
+  .com.ankama.dofus.server.game.protocol.contact.AddFailureReason reason = 1;
+}
+
+message FriendWarnOnLevelGainStateEvent {
+  bool enable = 1;
+}
+
+message FriendAddFailureEvent {
+  .com.ankama.dofus.server.game.protocol.contact.AddFailureReason reason = 2;
+}
+
+message FriendDeletionResultEvent {
+  .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 1;
+  bool success = 2;
+}
+
+message WarnOnPermanentDeathStateEvent {
+  bool enable = 2;
+}
+
+message AcquaintanceListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.contact.AcquaintanceInformation acquaintances = 2;
+}
+
+message AcquaintanceInformation {
+  message OnlineInformation {
+    string character_name = 1;
+    int64 character_id = 2;
+    .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 3;
+    int32 mood_smiley_id = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.contact.AcquaintanceInformation.OnlineInformation online = 1;
+  .com.ankama.dofus.server.game.protocol.common.CharacterState state = 2;
+  .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 3;
+  int64 account_id = 4;
+}
+
+message IgnoreEvent {
+  message Error {
+    .com.ankama.dofus.server.game.protocol.contact.AddFailureReason reason = 1;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.contact.ContactInformation unknown1 = 1;
+    .com.ankama.dofus.server.game.protocol.contact.ContactInformation contact = 2;
+  }
+  bool unknown1 = 1;
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.contact.IgnoreEvent.Error error = 2;
+    .com.ankama.dofus.server.game.protocol.contact.IgnoreEvent.Success success = 3;
+  }
+}
+
+message FriendListRequest {
+}
+
+message UnIgnoreRequest {
+  int64 account_id = 1;
+}
+
+message FriendAddRequest {
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch target = 1;
+}

@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.cosmetic;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/character_management.proto";
+import "game/common.proto";
+
+message ColorPalette {
+  repeated int32 colors = 2;
+}
+
+message CharacterFillSlotColorsResponse {
+  message Success {
+    repeated int32 colors = 1;
+    int32 position = 2;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.cosmetic.CharacterFillSlotColorsResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.cosmetic.CharacterFillSlotColorsResponse.Error error = 2;
+  }
+}
+
+message CharacterUpdateBreedRequest {
+  int32 head_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
+  int32 body_id = 4;
+  int32 lineage_id = 5;
+  string name = 6;
+  repeated int32 colors = 7;
+  int32 breed = 8;
+}
+
+message CharacterColorsUpdatedEvent {
+  repeated int32 colors = 1;
+  int32 slot = 2;
+}
+
+message CharacterUpdateGenderRequest {
+  int32 head_id = 2;
+  string name = 3;
+  int32 body_id = 4;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
+  repeated int32 colors = 6;
+}
+
+message CharacterUpdatedBreedEvent {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 2;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 3;
+  string name = 4;
+  int32 breed_id = 5;
+}
+
+message CharacterUpdateColorsRequest {
+  repeated int32 colors = 1;
+  int32 slot = 2;
+}
+
+message CharacterColors {
+  int32 colors_slots_total = 1;
+  repeated .com.ankama.dofus.server.game.protocol.cosmetic.ColorPalette color_palettes = 2;
+  int32 colors_slots_unlocked = 3;
+}
+
+message CharacterUpdatedGenderEvent {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 2;
+  string name = 3;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 4;
+}
+
+message CharacterUpdatedNameEvent {
+  .com.ankama.dofus.server.game.protocol.character.management.NameCompliance detail = 1;
+  string name = 4;
+}
+
+message CharacterAppearancesResponse {
+  .com.ankama.dofus.server.game.protocol.cosmetic.CharacterColors character_colors = 1;
+}
+
+message CharacterFillSlotColorsRequest {
+  repeated int32 unknown1 = 1;
+  repeated int32 unknown2 = 2;
+}
+
+message CharacterUpdateLineageRequest {
+  int32 lineage_id = 1;
+}
+
+message CharacterAppearanceCollectionEvent {
+  .com.ankama.dofus.server.game.protocol.cosmetic.CharacterColors character_colors = 2;
+}
+
+message CharacterUpdateLineageResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+    RESULT_VALUE_4 = 4;
+    RESULT_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.cosmetic.CharacterUpdateLineageResponse.Result result = 1;
+}
+
+message CharacterAppearancesRequest {
+}
+
+message CharacterRenameRequest {
+  string name = 1;
+}
+
+message CharacterFaces {
+  int32 unknown1 = 1;
+  int32 unknown3 = 3;
+  repeated int32 faces = 4;
+}

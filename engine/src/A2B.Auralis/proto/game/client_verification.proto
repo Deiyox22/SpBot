@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.client.verification;
+
+option csharp_namespace = "Dofus.Game";
+
+message ServerVerificationEvent {
+}
+
+message ServerChallengeEvent {
+  string value = 2;
+}
+
+message ServerSessionReadyEvent {
+}
+
+message ClientChallengeProofRequest {
+  string proof = 1;
+}
+
+message YoshiRequest {
+}
+
+message ClientIdRequest {
+  string id = 1;
+}
+
+message ClientChallengeInitRequest {
+  string challenge_key = 1;
+}

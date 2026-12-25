@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.recruitment;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildRecruitmentUpdateRequest {
+  .com.ankama.dofus.server.game.protocol.common.GuildRecruitmentInformation recruitment = 1;
+}
+
+message GuildRecruitmentEvent {
+  .com.ankama.dofus.server.game.protocol.common.GuildRecruitmentInformation recruitment = 1;
+}
+
+message GuildRecruitmentInvalidateEvent {
+}

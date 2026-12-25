@@ -1,0 +1,19 @@
+# Build outputs
+**/bin/
+**/obj/
+**/publish/
+/dist/
+
+# Runtime and local data
+**/logs/
+web/local.js
+web/.env*
+web/.vercel/
+
+# IDE and OS files
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini

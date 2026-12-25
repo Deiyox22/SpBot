@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c111c">
+<title>SpBot · maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* SpBot mock-up: the app as a game screen.
+   The live view of the character fills the screen; a bar of icons opens windows over it, like the panels of an MMO. */
+:root{
+  --bg:#0c111c;--bg2:#10172a;--card:#151d31;--card2:#1d2741;--line:#26314d;--line2:#33405f;
+  --text:#e9edf6;--text2:#b9c2d6;--text3:#8590ab;
+  --accent:#c6f04a;--accentInk:#18210a;--accentSoft:#c6f04a1f;
+  --ok:#5fd39a;--warn:#f2b84b;--bad:#ff7a85;--info:#6cb6ff;--gold:#f5cf6b;
+  --head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:14px/1.45 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.mono{font-family:var(--mono)}
+
+/* ---------- the scene: the live view, always behind ---------- */
+.scene{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#1b2a3f 0%,#0e1626 60%,#0a0f1a 100%)}
+.scene svg{position:absolute;left:38%;top:47%;width:min(1300px,120vw);transform:translate(-50%,-50%)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c111c99 0%,transparent 22%,transparent 62%,#0c111ccc 100%);pointer-events:none}
+.tok{font:600 11px var(--mono)}
+
+/* ---------- top left: the character, as a game portrait ---------- */
+.hud-me{position:fixed;left:16px;top:16px;display:flex;gap:12px;align-items:center;padding:10px 16px 10px 10px;background:#10172ae6;border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);z-index:5;min-width:300px}
+.orb{position:relative;width:62px;height:62px;flex:none}
+.orb svg{position:absolute;inset:0}
+.orb b{position:absolute;inset:8px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#2b3a63,#182238);font:750 22px var(--head)}
+.orb i{position:absolute;right:-4px;bottom:-4px;font:600 10.5px var(--mono);font-style:normal;background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:1px 5px}
+.me-txt{flex:1;min-width:0}
+.me-name{display:flex;align-items:center;gap:8px;font:650 17px var(--head)}
+.me-where{color:var(--text3);font-size:12px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:5px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-top:4px}
+.bar>span{display:block;height:100%;border-radius:3px}
+.barl{display:flex;justify-content:space-between;font:500 10.5px var(--mono);color:var(--text3);margin-top:5px}
+.pill{font:600 11px var(--body);padding:2px 8px;border-radius:999px;background:#6cb6ff22;color:var(--info)}
+.pill.ok{background:#5fd39a22;color:var(--ok)}
+
+/* ---------- top right: team, PC, account ---------- */
+.hud-top{position:fixed;right:16px;top:16px;display:flex;gap:8px;z-index:5}
+.team{display:flex;gap:6px;padding:6px;background:#10172ae6;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px)}
+.mate{position:relative;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2);font:700 15px var(--head);border:1px solid transparent}
+.mate.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
+.mate i{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;border:2px solid var(--card2)}
+.chipbtn{height:56px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#10172ae6;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);font-weight:600}
+.chipbtn .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #5fd39a33}
+.chipbtn.round{width:56px;justify-content:center;padding:0}
+
+/* ---------- what it is doing, centre top ---------- */
+.doing{position:fixed;left:38%;top:100px;transform:translateX(-50%);z-index:4;text-align:center;pointer-events:none}
+.doing b{display:block;font:650 15px var(--head);text-shadow:0 1px 8px #000}
+.doing span{font-size:12.5px;color:var(--text2);text-shadow:0 1px 8px #000}
+
+/* ---------- bottom left: the journal, like a game chat ---------- */
+.chat{position:fixed;left:16px;bottom:16px;width:min(400px,30vw);max-height:210px;padding:10px 12px;background:#0c111cd9;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);z-index:5;display:flex;flex-direction:column}
+.chat-h{display:flex;gap:4px;margin-bottom:6px}
+.chat-h button{font-size:11.5px;padding:3px 9px;border-radius:999px;color:var(--text3)}
+.chat-h button.on{background:var(--card2);color:var(--text)}
+.chat ul{list-style:none;padding:0;overflow:auto;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.chat li{display:flex;gap:8px}
+.chat li time{font:400 11px var(--mono);color:var(--text3);padding-top:1px;flex:none}
+.c-win{color:var(--ok)}.c-bad{color:var(--bad)}.c-gold{color:var(--gold)}.c-info{color:var(--info)}
+
+/* ---------- the icon bar ---------- */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;z-index:6}
+.slots{display:flex;gap:4px;padding:6px;background:#0f1628f0;border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 40px -12px #000a,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(12px)}
+.sep{width:1px;margin:8px 3px;background:var(--line2)}
+.slot{position:relative;width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(180deg,#1d2843,#151d33);border:1px solid #2c3858;box-shadow:inset 0 1px 0 #ffffff12,inset 0 -2px 0 #0006;transition:transform .12s,border-color .12s}
+.slot:hover{transform:translateY(-2px);border-color:var(--line2)}
+.slot.on{border-color:var(--accent);background:linear-gradient(180deg,#26341f,#18200f);box-shadow:0 0 0 3px var(--accentSoft),inset 0 1px 0 #ffffff12}
+.slot svg{width:30px;height:30px;filter:drop-shadow(0 1px 0 #0008)}
+.slot.on svg{filter:drop-shadow(0 0 6px #c6f04a66)}
+.slot kbd{position:absolute;left:4px;top:2px;font:500 9.5px var(--mono);color:var(--text3)}
+.slot .badge{position:absolute;right:-4px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#2a0508;font:700 10px var(--mono);display:grid;place-items:center}
+.tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#05080f;border:1px solid var(--line2);padding:4px 9px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .12s}
+.slot:hover .tip{opacity:1}
+.go{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2a3550,#141c30);border:2px solid var(--line2);box-shadow:0 18px 40px -12px #000a;position:relative}
+.go:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--accent);border-right-color:transparent;opacity:.8}
+.go svg{width:28px;height:28px}
+.go small{position:absolute;bottom:-20px;font:600 11px var(--body);color:var(--text2);white-space:nowrap}
+
+/* ---------- windows ---------- */
+.win{position:fixed;z-index:8;width:440px;max-height:calc(100dvh - 210px);display:flex;flex-direction:column;background:#121a2ef7;border:1px solid var(--line2);border-radius:18px;box-shadow:0 30px 60px -20px #000c,inset 0 1px 0 #ffffff10;backdrop-filter:blur(14px);animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.win.wide{width:620px}
+.win-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line);cursor:grab}
+.win-h svg{width:24px;height:24px;flex:none}
+.win-h b{font:650 16px var(--head);flex:1}
+.win-h small{color:var(--text3);font-size:12px}
+.x{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--card2);color:var(--text2);font-size:16px}
+.win-b{padding:14px 16px 16px;overflow:auto}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.tabs button{flex:1;padding:7px;border-radius:9px;color:var(--text3);font-weight:500;font-size:13px}
+.tabs button.on{background:var(--card2);color:var(--text)}
+.h{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:14px 0 8px}
+.h:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff0b}
+.row:last-child{border:0}
+.grow{flex:1;min-width:0}
+.muted{color:var(--text3);font-size:12.5px}
+.btn{padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.btn.block{width:100%}
+.tog{width:40px;height:24px;border-radius:12px;background:var(--line2);position:relative;flex:none}
+.tog:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--text2);transition:left .15s}
+.tog.on{background:var(--accent)}.tog.on:after{left:19px;background:var(--accentInk)}
+.num{display:flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.num button{width:30px;height:30px;color:var(--text2)}
+.num span{min-width:46px;text-align:center;font:500 13px var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font-size:12.5px;font-weight:500}
+.chip.on{border-color:#c6f04a88;background:var(--accentSoft);color:var(--accent)}
+
+/* characteristics */
+.carac{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cv{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.cv svg{width:22px;height:22px;flex:none}
+.cv b{font:500 16px var(--mono);margin-left:auto}
+.cv span{font-size:13px;color:var(--text2)}
+/* spells */
+.spell{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px}
+.spell:hover{background:var(--bg2)}
+.sp-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--head);flex:none}
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.cell{aspect-ratio:1;border-radius:9px;background:var(--bg2);border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.cell i{width:58%;height:58%;border-radius:6px;display:block}
+.cell em{position:absolute;right:3px;bottom:1px;font:500 9.5px var(--mono);font-style:normal;color:var(--text2)}
+.doll{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gear{padding:8px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--text3)}
+.gear i{display:block;width:34px;height:34px;margin:0 auto 5px;border-radius:9px}
+/* activities */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.act{text-align:left;padding:11px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.act b{display:block;font:650 14px var(--head)}
+.act span{display:block;font-size:12px;color:var(--text3);line-height:1.35;margin-top:2px}
+.act.on{border-color:#c6f04a77;background:var(--accentSoft)}
+.field{width:100%;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line2);color:var(--text3);font-size:13px}
+/* team */
+.mates{display:grid;gap:8px}
+.mcard{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--info)}
+.mcard.ok{border-left-color:var(--accent)}.mcard.off{border-left-color:var(--line2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.kpis div{padding:10px;border-right:1px solid var(--line)}
+.kpis div:last-child{border:0}
+.kpis b{display:block;font:500 17px var(--mono)}
+.kpis span{font-size:11.5px;color:var(--text3)}
+
+
+/* activity: everything visible at once */
+.acts7{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.a7{padding:10px 4px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font:600 13px var(--head)}
+.a7.on{border-color:#c6f04a88;background:var(--accentSoft);color:var(--accent)}
+.pickrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{padding:8px 0;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--text2)}
+.seg button.on{background:var(--accentSoft);color:var(--accent);box-shadow:inset 0 0 0 1px #c6f04a66}
+
+/* ---------- the note about the mock-up ---------- */
+.note{position:fixed;right:16px;bottom:16px;z-index:4;width:250px;padding:12px 14px;border-radius:14px;background:#0c111cd9;border:1px dashed var(--line2);font-size:12px;color:var(--text3)}
+.note b{color:var(--text);display:block;margin-bottom:3px;font:650 13px var(--head)}
+
+/* ---------- phone ---------- */
+.more-sheet{display:none}
+@media (max-width:820px){
+  .scene svg{left:50%;top:34%;width:175vw}
+  .doing{left:50%}
+  .hud-me{left:10px;right:10px;top:10px;min-width:0;padding:8px 12px 8px 8px}
+  .orb{width:52px;height:52px}
+  .hud-top{top:auto;bottom:calc(96px + var(--safe-b));right:10px}
+  .hud-top .chipbtn{display:none}
+  .team{flex-direction:column}
+  .mate{width:40px;height:40px}
+  .doing{top:auto;bottom:calc(330px + var(--safe-b));width:90%}
+  .chat{left:10px;right:66px;width:auto;bottom:calc(96px + var(--safe-b));max-height:200px}
+  .dock{left:0;right:0;bottom:0;transform:none;gap:0;padding:8px 8px calc(8px + var(--safe-b));background:#0c111cf2;border-top:1px solid var(--line);justify-content:space-between;align-items:center}
+  .slots{background:none;border:0;box-shadow:none;padding:0;gap:3px;flex:1;justify-content:space-around}
+  .slots .desk,.sep{display:none}
+  .slot{width:50px;height:50px}
+  .slot kbd,.tip{display:none}
+  .go{width:60px;height:60px;margin-left:4px}
+  .go small{display:none}
+  .note{display:none}
+  .win,.win.wide{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:82dvh;border-radius:22px 22px 0 0;padding-bottom:var(--safe-b);animation:up .2s ease-out}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .win-h{cursor:default}
+  .win-h:before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:2px;background:var(--line2);transform:translateX(-50%)}
+  .inv{grid-template-columns:repeat(6,1fr)}
+  .kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .acts{grid-template-columns:1fr}
+  .cv{padding:9px 10px;gap:8px}.cv b{font-size:14px;white-space:nowrap}.cv span{font-size:12.5px}
+  .win{bottom:0;max-height:78dvh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- the live view (in the real app: the picture of the map from the relay) -->
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 700" id="iso"></svg></div>
+
+<div class="hud-me">
+  <div class="orb">
+    <svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="28" fill="none" stroke="#ffffff14" stroke-width="5"/><circle cx="31" cy="31" r="28" fill="none" stroke="#5fd39a" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="8" transform="rotate(-90 31 31)"/></svg>
+    <b>D</b><i>200</i>
+  </div>
+  <div class="me-txt">
+    <div class="me-name">Arkelia <span class="pill">En combat</span></div>
+    <div class="me-where">Alea · Laboratoire de Nileza · salle 3 / 5</div>
+    <div class="bar"><span style="width:96%;background:var(--ok)"></span></div>
+    <div class="bar"><span style="width:21%;background:var(--info)"></span></div>
+    <div class="barl"><span>4 373 PV</span><span>XP 21 %</span><span>Sac 67 %</span></div>
+  </div>
+</div>
+
+<div class="hud-top">
+  <div class="team" aria-label="Personnages">
+    <button class="mate on" title="Arkelia · en combat">D<i style="background:var(--info)"></i></button>
+    <button class="mate" title="Tharok · compagnon, actif">X<i style="background:var(--accent)"></i></button>
+    <button class="mate" title="Brumelle · MultiZia, arrêté">Z<i style="background:var(--text3)"></i></button>
+  </div>
+  <button class="chipbtn" onclick="openWin('pc')"><span class="dot"></span>2 PC</button>
+  <button class="chipbtn round" onclick="openWin('profil')" aria-label="Mon compte">A</button>
+</div>
+
+<div class="doing"><b>Flèche Explosive sur la case 297</b><span>Gagne le combat ce tour, en 2 sorts</span></div>
+
+<div class="chat">
+  <div class="chat-h"><button class="on">Résumé</button><button>Combats</button><button>Clés</button><button>Problèmes</button></div>
+  <ul>
+    <li><time>13:21</time><span class="c-info">Entre dans le Laboratoire de Nileza</span></li>
+    <li><time>13:24</time><span class="c-win">Combat gagné · 1 245 870 XP</span></li>
+    <li><time>13:25</time><span class="c-gold">★ Clef du Laboratoire obtenue (105)</span></li>
+    <li><time>13:27</time><span class="c-win">Combat gagné · salle 2</span></li>
+    <li><time>13:28</time><span>Tour 1 : 16 PA, 6 PM · vise 4 monstres</span></li>
+  </ul>
+</div>
+
+<div class="note"><b>Maquette</b>Icônes : game-icons.net (CC BY 3.0). Clique les icônes du bas : chaque fenêtre est une partie de l'app actuelle. Raccourcis clavier : C, S, I, B, A, O, J.</div>
+
+<nav class="dock" aria-label="Fenêtres">
+  <div class="slots" id="slots"></div>
+  <button class="go" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="none" stroke="#e9edf6" stroke-width="2.6" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg><small>Pause</small></button>
+</nav>
+
+<div id="wins"></div>
+
+<script>
+/* ---- the icons ---- */
+const L = '#c6f04a', W = '#e9edf6', M = '#8590ab';
+/* Icons: game-icons.net (Lorc, Delapouite), CC BY 3.0. */
+const ICON = {
+"team": "<svg viewBox=\"0 0 512 512\" fill=\"#6cb6ff\"><path  d=\"M389 40.84c18.5 0 35 18.79 35 44.03 0 25.33-16.5 44.03-35 44.03s-35-18.7-35-44.03c0-25.24 16.5-44.03 35-44.03zm-132.9 0c18.4 0 35 18.79 35 44.03 0 25.33-16.6 44.03-35 44.03-18.5 0-35.1-18.7-35.1-44.03 0-25.24 16.6-44.03 35.1-44.03zm-133 0c18.5 0 35 18.79 35 44.03 0 25.33-16.5 44.03-35 44.03s-35.09-18.7-35.09-44.03c0-25.24 16.59-44.03 35.09-44.03zm133 109.06c64 2 118 2 182.8 4.2 30.9 17.8 45.2 109 44.3 140.7l-17.6 17.7c-7.7-42.8-17.4-99.9-33.5-112.6v87.6l4.1 183.7H414l-16.7-184.7h-18l-16.7 184.7h-22.3l4.2-183.7-8-88.5h-29.3l-7.2 88.2 4.2 183.7h-22.3l-16.8-184.7h-18l-16.8 184.7h-22.2l4.2-183.7L205 199h-29.3l-8 88.5 4.2 183.7h-22.3l-16.7-184.7h-18L98.01 471.2h-22.2l4.2-183.7v-87.6c-16.2 12.7-25.9 69.8-33.6 112.6l-17.6-17.7c-.9-31.7 13.5-122.9 44.3-140.7 64.99-2.2 118.99-2.2 182.99-4.2z\"/></svg>",
+"carac": "<svg viewBox=\"0 0 512 512\" fill=\"#ff8a5c\"><path  d=\"M165.906 18.688C15.593 59.28-42.187 198.55 92.72 245.375h-1.095c.635.086 1.274.186 1.906.28 8.985 3.077 18.83 5.733 29.532 7.94C173.36 273.35 209.74 321.22 212.69 368c-33.514 23.096-59.47 62.844-59.47 62.844L179.5 469.53 138.28 493h81.97c-40.425-40.435-11.76-85.906 36.125-85.906 48.54 0 73.945 48.112 36.156 85.906h81.126l-40.375-23.47 26.283-38.686s-26.376-40.4-60.282-63.406c3.204-46.602 39.5-94.167 89.595-113.844 10.706-2.207 20.546-4.86 29.53-7.938.633-.095 1.273-.195 1.908-.28h-1.125c134.927-46.82 77.163-186.094-73.157-226.69-40.722 39.37 6.54 101.683 43.626 56.877 36.9 69.08 8.603 127.587-72.28 83.406-11.88 24.492-34.213 41.374-60.688 41.374-26.703 0-49.168-17.167-60.97-42-81.774 45.38-110.512-13.372-73.437-82.78 37.09 44.805 84.35-17.508 43.626-56.876zm90.79 35.92c-27.388 0-51.33 27.556-51.33 63.61 0 36.056 23.942 62.995 51.33 62.995 27.387 0 51.327-26.94 51.327-62.994 0-36.058-23.94-63.61-51.328-63.61z\"/></svg>",
+"sorts": "<svg viewBox=\"0 0 512 512\" fill=\"#b79cff\"><path  d=\"M319.61 20.654c13.145 33.114 13.144 33.115-5.46 63.5 33.114-13.145 33.116-13.146 63.5 5.457-13.145-33.114-13.146-33.113 5.457-63.498-33.114 13.146-33.113 13.145-63.498-5.459zM113.024 38.021c-11.808 21.04-11.808 21.04-35.724 24.217 21.04 11.809 21.04 11.808 24.217 35.725 11.808-21.04 11.808-21.04 35.724-24.217-21.04-11.808-21.04-11.808-24.217-35.725zm76.55 56.184c-.952 50.588-.95 50.588-41.991 80.18 50.587.95 50.588.95 80.18 41.99.95-50.588.95-50.588 41.99-80.18-50.588-.95-50.588-.95-80.18-41.99zm191.177 55.885c-.046 24.127-.048 24.125-19.377 38.564 24.127.047 24.127.046 38.566 19.375.047-24.126.046-24.125 19.375-38.564-24.126-.047-24.125-.046-38.564-19.375zm-184.086 83.88c-1.191.024-2.36.07-3.492.134-18.591 1.064-41.868 8.416-77.445 22.556L76.012 433.582c78.487-20.734 132.97-21.909 170.99-4.615V247.71c-18.076-8.813-31.79-13.399-46.707-13.737a91.166 91.166 0 0 0-3.629-.002zm122.686 11.42c-2.916-.026-5.81.011-8.514.098-12.81.417-27.638 2.215-45.84 4.522V427.145c43.565-7.825 106.85-4.2 171.244 7.566l-39.78-177.197c-35.904-8.37-56.589-11.91-77.11-12.123zm2.289 16.95c18.889.204 36.852 2.768 53.707 5.02l4.437 16.523c-23.78-3.75-65.966-4.906-92.467-.98l-.636-17.805c11.959-2.154 23.625-2.88 34.959-2.758zm-250.483 4.658l-10.617 46.004h24.094l10.326-46.004H71.158zm345.881 0l39.742 177.031 2.239 9.973 22.591-.152-40.855-186.852h-23.717zm-78.857 57.82c16.993.026 33.67.791 49.146 2.223l3.524 17.174c-32.645-3.08-72.58-2.889-102.995 0l-.709-17.174c16.733-1.533 34.04-2.248 51.034-2.223zm-281.793 6.18l-6.924 30.004h24.394l6.735-30.004H56.389zm274.418 27.244c4.656.021 9.487.085 14.716.203l2.555 17.498c-19.97-.471-47.115.56-59.728 1.05l-.7-17.985c16.803-.493 29.189-.828 43.157-.766zm41.476.447c8.268.042 16.697.334 24.121.069l2.58 17.74c-8.653-.312-24.87-.83-32.064-.502l-2.807-17.234a257.25 257.25 0 0 1 8.17-.073zm-326.97 20.309l-17.985 77.928 25.035-.17 17.455-77.758H45.313zm303.164 11.848c19.608-.01 38.66.774 56.449 2.572l2.996 20.787c-34.305-4.244-85.755-7.697-119.1-3.244l-.14-17.922c20.02-1.379 40.186-2.183 59.795-2.193zm-166.606 44.05c-30.112.09-67.916 6.25-115.408 19.76l-7.22 2.053 187.759-1.27v-6.347c-16.236-9.206-37.42-14.278-65.13-14.196zm134.41 6.174c-19.63.067-37.112 1.439-51.283 4.182v10.064l177.594-1.203c-44.322-8.634-89.137-13.17-126.31-13.043zM26 475v18h460v-18H26z\"/></svg>",
+"sac": "<svg viewBox=\"0 0 512 512\" fill=\"#f5cf6b\"><path  d=\"M186.438 20.56l-13.184 26.365c6.8-.26 13.626-.488 20.47-.686l3.84-7.68h116.874l3.77 7.54c6.838.187 13.658.408 20.456.66l-13.102-26.2H186.437zm69.56 42.742c-45.757.056-91.452 1.566-135.38 4.363-3.24 50.58-8.4 100.987-.786 145.824 89.297 12.395 180.102 12.985 272.764-.054 7.055-30.988 5.117-84.68-1.04-145.89-43.974-2.893-89.73-4.3-135.558-4.244zm153.783 5.54c6.42 64.12 9.113 119.825-1.135 155.22l-1.61 5.56-5.726.842c-98.8 14.528-195.613 13.81-290.605.002l-6.285-.914-1.246-6.23c-9.89-49.49-4.085-102.785-.664-154.42-4.89.354-9.765.72-14.602 1.107-8.596 58.568-9.39 116.957-.05 175.292 110.24 12.088 222.275 12.205 336.203-.01 8.502-57.83 8.29-116.25-.017-175.313-4.725-.4-9.485-.776-14.262-1.14zM255.966 92.3c32.526-.025 65.067 2.746 97.574 8.39l7.46 1.295v7.572c0 15.554 1.683 35.105-12.69 50.25-9.912 10.444-25.655 17.337-51.31 20.585v18.164h-82v-18.452c-23.992-3.37-39.352-10.175-49.363-20.185C150.807 145.093 151 125.56 151 109.56v-7.594l7.484-1.278c32.444-5.54 64.955-8.362 97.48-8.386zm.012 17.994c-28.96.022-57.913 2.444-86.858 6.996.265 12.28 1.635 22.296 9.243 29.904 5.914 5.914 16.952 11.416 36.637 14.582v-29.22h82v29.51c21.367-3.115 32.66-8.755 38.254-14.65 7.033-7.41 7.696-17.502 7.73-30.124-29-4.63-58.006-7.02-87.007-6.998zM233 150.56v30h46v-30h-46zm209.674 92.42c-.503 3.625-1.042 7.25-1.61 10.87.214 2.352.42 4.706.63 7.06L471 290.213v-22.24l-28.326-24.995zm-373.485.12L41 267.973v22.24l29.318-29.318c.205-2.327.406-4.655.616-6.982-.618-3.605-1.202-7.21-1.745-10.813zm354.634 20.397c-10.29 1.09-20.564 2.076-30.824 2.967v74.095h16v66h-16v80.615c10.318-.633 20.63-1.313 30.928-2.082 9.445-74.01 6.478-147.698-.104-221.596zm-335.576.03C81.725 338.09 78.58 412.1 88.06 485.1c10.324.79 20.638 1.504 30.94 2.145V406.56h-16v-66h16v-74.024c-10.266-.902-20.517-1.903-30.752-3.01zm286.752 4.4c-10.014.76-20.014 1.424-30 1.992v70.64h30v-72.632zm-238 .085v72.547h30v-70.55c-10.015-.568-20.014-1.237-30-1.997zm190 2.825c-47.65 2.173-94.984 2.19-142 .078v19.314c23.95-5.165 47.8-7.652 71.516-7.59 23.638.06 47.145 2.654 70.484 7.626v-19.43zM68.05 288.62L41 315.67v56.89h23.06c.376-27.987 1.88-55.975 3.99-83.94zm375.948.047c2.12 27.872 3.61 55.83 3.957 83.892H471v-56.89l-27.002-27.003zm-187.52 11.95c-23.68-.063-47.487 2.577-71.478 8.052v31.89h16v18.443c17.033 5.346 31.73 8.493 46 9.426v-2.87h18v2.868c14.27-.932 28.967-4.08 46-9.425V340.56h16v-31.866c-23.42-5.267-46.907-8.016-70.523-8.078zM121 358.558v30h22v-23h18v23h22v-30h-62zm208 0v30h22v-23h18v23h22v-30h-62zM201 377.8v28.76h-16v15.857c48.528 10.865 95.713 10.664 142 .045V406.56h-16V377.8c-16.332 4.747-31.283 7.52-46 8.326v11.433h-18v-11.434c-14.717-.806-29.668-3.58-46-8.326zM41 390.56v14h23.14c-.09-4.667-.143-9.334-.163-14H41zm407.012 0c-.027 4.663-.083 9.33-.18 14H471v-14h-22.988zM137 406.56v19.798c6.137 7.214 11.222 9.77 14.934 9.844 3.734.075 8.697-2.122 15.066-9.79V406.56h-6v7h-18v-7h-6zm208 0v19.798c6.137 7.214 11.222 9.77 14.934 9.844 3.734.075 8.697-2.122 15.066-9.79V406.56h-6v7h-18v-7h-6zm-304 16v35.154c5.596 5.51 8.677 8.25 11.846 9.306 2.454.818 7.713 1.15 15.045 1.317-1.544-15.25-2.586-30.51-3.204-45.778H41zm406.27 0c-.628 15.224-1.674 30.483-3.21 45.78 7.358-.168 12.635-.5 15.094-1.32 3.17-1.056 6.25-3.795 11.846-9.306V422.56h-23.73zM185 440.842v49.498c47.55 1.51 94.877 1.446 142-.074V440.9c-46.316 10.03-93.74 10.185-142-.057zm-48 9.123v38.318c10.01.54 20.01 1.008 30 1.408v-39.678c-4.86 2.786-10.01 4.293-15.43 4.184-5.192-.104-10.036-1.624-14.57-4.232zm208 0v39.654c10.01-.403 20.01-.878 30-1.412v-38.194c-4.86 2.786-10.01 4.293-15.43 4.184-5.192-.104-10.036-1.624-14.57-4.232z\"/></svg>",
+"banque": "<svg viewBox=\"0 0 512 512\" fill=\"#f2b84b\"><path  d=\"M146.857 20.842c-12.535-.036-24.268 2.86-37.285 9.424h.004C61.356 54.6 19.966 120.734 17.982 175.91l41.848 14.236c4.33-61.89 47.057-128.37 101.527-155.86h.002c4.423-2.23 8.822-4.162 13.185-5.8l-22.26-7.45c-1.83-.123-3.637-.19-5.428-.194zm59.34 20.19c-10.478-.09-22.832 3.093-36.424 9.943l.004-.004c-48.23 24.34-89.625 90.513-91.548 145.436l156.485 53.24c3.865-62.22 46.797-129.372 101.613-157.035h.002l.002-.003c4.303-2.168 8.584-4.056 12.832-5.666l-134.54-45.036c-2.652-.542-5.458-.847-8.427-.873zm174.97 58.323c-10.476-.09-22.83 3.092-36.42 9.94l-.005.002c-48.577 24.518-90.225 91.473-91.586 146.623l46.205 15.72c3.914-62.188 46.825-129.274 101.607-156.92 4.522-2.283 9.04-4.258 13.53-5.91l-26.544-8.884c-2.164-.35-4.423-.55-6.785-.57zm63.554 22.014c-10.267.093-22.094 3.353-35.333 10.034-47.158 23.8-87.777 87.587-91.362 141.75l174.55-73.726c-.404-39.01-10.754-61.304-24.415-71.082-2.347-1.68-4.867-3.057-7.55-4.137l-.01.034-4.735-1.584c-3.48-.887-7.195-1.327-11.144-1.29zM17.9 195.622l-.035 187.484L59.46 397.58V209.764L17.9 195.624zM78.15 216.12v187.962l156.282 54.37V269.288l-29.053-9.886v119.43l-101.054-34.082V225.025L78.15 216.12zm414.22 3.683L318.433 293.27v189.236l173.935-73.504v-189.2zm-369.354 11.582v99.947l63.675 21.477v-99.763l-63.674-21.662zm31.306 28.797c9.705 0 17.573 7.867 17.573 17.572 0 6.34-3.37 11.88-8.407 14.97v28.53h-18.69v-28.746c-4.838-3.13-8.048-8.562-8.048-14.754 0-9.705 7.867-17.572 17.572-17.572zm98.797 15.464v189.307l46.626 16.22V291.51l-46.627-15.864z\"/></svg>",
+"activite": "<svg viewBox=\"0 0 512 512\" fill=\"#c6f04a\"><path  d=\"M203.97 23l-18.032 4.844 11.656 43.468c-25.837 8.076-50.32 21.653-71.594 40.75L94.53 80.594l-13.218 13.22 31.376 31.374c-19.467 21.125-33.414 45.53-41.813 71.343l-42.313-11.343-4.843 18.063 42.25 11.313c-6.057 27.3-6.157 55.656-.345 83L23.72 308.78l4.843 18.064 41.812-11.22c6.693 21.225 17.114 41.525 31.25 59.876l-29.97 52.688-16.81 29.593 29.56-16.842 52.657-29.97c18.41 14.216 38.784 24.69 60.094 31.407l-11.22 41.844 18.033 4.81 11.218-41.905c27.345 5.808 55.698 5.686 83-.375l11.312 42.28 18.063-4.81-11.344-42.376c25.812-8.4 50.217-22.315 71.342-41.78l31.375 31.373 13.22-13.218-31.47-31.47c19.09-21.266 32.643-45.738 40.72-71.563l43.53 11.657 4.813-18.063-43.625-11.686c5.68-27.044 5.576-55.06-.344-82.063l43.97-11.78-4.813-18.063L440.908 197c-6.73-20.866-17.08-40.79-31.032-58.844l29.97-52.656 16.842-29.563-29.593 16.844-52.656 29.97c-17.998-13.875-37.874-24.198-58.657-30.906l11.783-44L309.5 23l-11.78 43.97c-27-5.925-55.02-6.05-82.064-.376L203.97 23zm201.56 85L297.25 298.313l-.75.437-40.844-40.875-148.72 148.72-2.186 1.25 109.125-191.75 41.78 41.78L405.532 108zm-149.686 10.594c21.858 0 43.717 5.166 63.594 15.47l-116.625 66.342-2.22 1.28-1.28 2.22-66.25 116.406c-26.942-52.04-18.616-117.603 25.03-161.25 26.99-26.988 62.38-40.468 97.75-40.468zm122.72 74.594c26.994 52.054 18.67 117.672-25.002 161.343-43.66 43.662-109.263 52.005-161.312 25.033l116.438-66.282 2.25-1.25 1.25-2.25 66.375-116.592z\"/></svg>",
+"comport": "<svg viewBox=\"0 0 512 512\" fill=\"#b9c2d6\"><path  d=\"M87 32v71h18V32H87zm160 0v345h18V32h-18zm160 0v167h18V32h-18zM50 121c-5.14 0-9 3.9-9 9v28c0 5.1 3.86 9 9 9h92c5.1 0 9-3.9 9-9v-28c0-5.1-3.9-9-9-9H50zm37 64v295h18V185H87zm283 32c-5.1 0-9 3.9-9 9v28c0 5.1 3.9 9 9 9h92c5.1 0 9-3.9 9-9v-28c0-5.1-3.9-9-9-9h-92zm37 64v199h18V281h-18zM210 395c-5.1 0-9 3.9-9 9v28c0 5.1 3.9 9 9 9h92c5.1 0 9-3.9 9-9v-28c0-5.1-3.9-9-9-9h-92zm37 64v21h18v-21h-18z\"/></svg>",
+"arrets": "<svg viewBox=\"0 0 512 512\" fill=\"#ff7a85\"><path  d=\"M352.7 21.04l-194.4.41L21.04 159.3l.41 194.4L159.3 491l194.4-.4L491 352.7l-.4-194.4L352.7 21.04zm-8 19.66l126.2 125.7.4 178.3-123.1 123.6-2.6 2.6-178.3.4L41.08 345.6l-.38-178.3L166.4 41.08l178.3-.38zm-7.5 18.01l-163.3.34L58.71 174.8l.34 163.3L174.8 453.3l163.3-.3 115.2-115.8-.3-163.3L337.2 58.71zM108.4 210.4c5.3 0 10.8.5 16.4 1.3 5.7.8 11.5 2 17.5 3.6v20.5c-5.3-2.4-10.5-4.2-15.6-5.4-5.1-1.2-9.9-1.8-14.4-1.8-6 0-10.4.8-13.25 2.5-2.87 1.6-4.3 4.2-4.3 7.7 0 2.6.96 4.6 2.87 6.1 1.95 1.4 5.48 2.7 10.58 3.7l10.6 2.1c10.8 2.2 18.5 5.5 23.1 9.9 4.5 4.5 6.8 10.8 6.8 18.9 0 10.7-3.2 18.7-9.5 24-6.4 5.2-16.1 7.8-29.2 7.8-6.1 0-12.3-.6-18.51-1.8-6.2-1.1-12.41-2.9-18.61-5.2v-21.1c6.2 3.3 12.19 5.8 17.96 7.5 5.82 1.6 11.46 2.4 16.76 2.4 5.5 0 9.7-.9 12.6-2.7 2.9-1.8 4.4-4.4 4.4-7.8 0-3.1-1-5.4-3-7.1-2-1.6-5.9-3.1-11.8-4.4l-9.7-2.1c-9.73-2.1-16.85-5.4-21.37-10-4.47-4.5-6.7-10.7-6.7-18.4 0-9.7 3.12-17.1 9.37-22.3 6.25-5.3 15.24-7.9 27-7.9zm187.7 0c15.6 0 27.8 4.5 36.7 13.5 8.9 8.9 13.3 21.2 13.3 37 0 15.7-4.4 28-13.3 37-8.9 8.9-21.1 13.4-36.7 13.4-15.6 0-27.8-4.5-36.7-13.4-8.9-9-13.3-21.3-13.3-37 0-15.8 4.4-28.1 13.3-37 8.9-9 21.1-13.5 36.7-13.5zm-141.9 1.8h89.6v18.9h-32.2v78.3h-25.1v-78.3h-32.3v-18.9zm205.8 0h41.6c12.3 0 21.8 2.8 28.4 8.3 6.7 5.4 10 13.2 10 23.4s-3.3 18.1-10 23.6c-6.6 5.4-16.1 8.2-28.4 8.2H385v33.7h-25v-97.2zm-63.9 16.4c-7.7 0-13.6 2.8-17.8 8.5-4.2 5.6-6.3 13.6-6.3 23.8 0 10.2 2.1 18.1 6.3 23.8 4.2 5.6 10.1 8.4 17.8 8.4 7.7 0 13.6-2.8 17.8-8.4 4.2-5.7 6.3-13.6 6.3-23.8 0-10.2-2.1-18.2-6.3-23.8-4.2-5.7-10.1-8.5-17.8-8.5zm88.9 1.8v27.1h13.9c4.9 0 8.6-1.2 11.3-3.5 2.6-2.4 3.9-5.8 3.9-10.1s-1.3-7.7-3.9-10c-2.7-2.4-6.4-3.5-11.3-3.5H385z\"/></svg>",
+"journal": "<svg viewBox=\"0 0 512 512\" fill=\"#e9d8b0\"><path  d=\"M103.432 17.844c-1.118.005-2.234.032-3.348.08-2.547.11-5.083.334-7.604.678-20.167 2.747-39.158 13.667-52.324 33.67-24.613 37.4 2.194 98.025 56.625 98.025.536 0 1.058-.012 1.583-.022v.704h60.565c-10.758 31.994-30.298 66.596-52.448 101.43-2.162 3.4-4.254 6.878-6.29 10.406l34.878 35.733-56.263 9.423c-32.728 85.966-27.42 182.074 48.277 182.074v-.002l9.31.066c23.83-.57 46.732-4.298 61.325-12.887 4.174-2.458 7.63-5.237 10.467-8.42h-32.446c-20.33 5.95-40.8-6.94-47.396-25.922-8.956-25.77 7.52-52.36 31.867-60.452 5.803-1.93 11.723-2.834 17.565-2.834v-.406h178.33c-.57-44.403 16.35-90.125 49.184-126 23.955-26.176 42.03-60.624 51.3-94.846l-41.225-24.932 38.272-6.906-43.37-25.807h-.005l.002-.002.002.002 52.127-8.85c-5.232-39.134-28.84-68.113-77.37-68.113C341.14 32.26 222.11 35.29 149.34 28.496c-14.888-6.763-30.547-10.723-45.908-10.652zm.464 18.703c13.137.043 27.407 3.804 41.247 10.63l.033-.07c4.667 4.735 8.542 9.737 11.68 14.985H82.92l10.574 14.78c10.608 14.83 19.803 31.99 21.09 42.024.643 5.017-.11 7.167-1.814 8.836-1.705 1.67-6.228 3.875-15.99 3.875-40.587 0-56.878-44.952-41.012-69.06C66.238 46.64 79.582 39.22 95.002 37.12c2.89-.395 5.863-.583 8.894-.573zM118.5 80.78h46.28c4.275 15.734 3.656 33.07-.544 51.51H131.52c1.9-5.027 2.268-10.574 1.6-15.77-1.527-11.913-7.405-24.065-14.62-35.74zm101.553 317.095c6.44 6.84 11.192 15.31 13.37 24.914 3.797 16.736 3.092 31.208-1.767 43.204-4.526 11.175-12.576 19.79-22.29 26h237.19c14.448 0 24.887-5.678 32.2-14.318 7.312-8.64 11.2-20.514 10.705-32.352-.186-4.473-.978-8.913-2.407-13.18l-69.91-8.205 42.017-20.528c-8.32-3.442-18.64-5.537-31.375-5.537H220.053zm-42.668.506c-1.152-.003-2.306.048-3.457.153-2.633.242-5.256.775-7.824 1.63-15.11 5.02-25.338 21.54-20.11 36.583 3.673 10.57 15.347 17.71 25.654 13.938l1.555-.57h43.354c.946-6.36.754-13.882-1.358-23.192-3.71-16.358-20.543-28.483-37.815-28.54z\"/></svg>",
+"defaites": "<svg viewBox=\"0 0 512 512\" fill=\"#e9edf6\"><path  d=\"M425.344 22.22c-9.027.085-18.7 5.826-24.344 19.405-11.143 26.803-31.93 59.156-58.563 93.47 10.57 8.694 19.85 18.92 27.5 30.31 35.1-26.57 68.882-46.81 98.125-56.75 44.6-15.16 12.02-69.72-35.343-35.343 26.91-27.842 11.107-51.27-7.376-51.093zm-341.22.03c-18.5.378-37.604 23.962-16.343 49.875C31.523 38.635-.802 85.48 37.095 102.813c28.085 12.844 62.54 35.66 99.062 64.343 8.125-12.5 18.207-23.61 29.78-32.937-26.782-35.743-48.44-69.835-61.78-98.47-4.515-9.69-12.22-13.66-20.03-13.5zm169.5 99.688c-67.104 0-121.31 54.21-121.31 121.312 0 44.676 24.04 83.613 59.905 104.656v56.406h18.718v-47.468c5.203 1.95 10.576 3.552 16.093 4.78v42.688h18.69v-40.03c2.614.167 5.247.25 7.905.25 2.637 0 5.25-.086 7.844-.25v40.03h18.686v-42.687c5.52-1.226 10.89-2.834 16.094-4.78v47.467h18.688V347.97c35.92-21.03 60-60.003 60-104.72 0-67.105-54.208-121.313-121.313-121.313zm-66.874 88.218c19.88 0 36 16.12 36 36s-16.12 36-36 36-36-16.12-36-36 16.12-36 36-36zm133.563 0c19.878 0 36 16.12 36 36s-16.122 36-36 36c-19.88 0-36-16.12-36-36s16.12-36 36-36zm-66.72 52.344l29.938 48.188h-59.874l29.938-48.188zm-107.28 70.563c-40.263 32.472-78.546 58.41-109.22 72.437-37.896 17.334-5.57 64.146 30.688 30.656-30.237 36.854 21.167 69.05 36.376 36.406 15.072-32.352 40.727-71.7 72.438-112.5-11.352-7.506-21.564-16.603-30.28-27zm213.156 1.718c-8.155 9.415-17.542 17.72-27.908 24.69 31.846 39.39 56.82 76.862 69.438 107.217 17.203 41.383 71.774 9.722 31.72-31.718 47.363 34.376 79.94-20.185 35.342-35.345-32.146-10.926-69.758-34.3-108.593-64.844z\"/></svg>",
+"jouer": "<svg viewBox=\"0 0 512 512\" fill=\"#5fd39a\"><path  d=\"M155.084 125.945c-.46 0-.926.01-1.397.034-5.646.285-12.097 2.464-20.707 8.204-21.824 14.55-51.912 60.395-67.834 110.005-15.92 49.61-18.046 102.25 5.936 132.966 4.142 5.306 13.387 8.93 23.756 8.846 10.216-.084 20.682-3.838 26.482-9.44 1.022-1.47 9.296-13.336 21.39-27.404 12.863-14.96 28.716-31.686 45.835-38.777 41.863-17.34 93.024-17.34 134.887 0 17.118 7.092 32.97 23.818 45.834 38.778 12.095 14.068 20.37 25.933 21.39 27.404 5.8 5.602 16.267 9.356 26.483 9.44 10.368.085 19.612-3.54 23.755-8.846 23.973-30.704 21.885-83.575 5.978-133.287-15.907-49.713-46.054-95.526-67.783-109.624-11.498-7.46-19.198-8.73-26.285-7.64-7.088 1.093-14.347 5.197-22.866 11.07-17.038 11.746-38.898 30.02-73.952 30.02-35.212 0-57.115-18.514-74.13-30.356-8.505-5.92-15.73-10.025-22.743-11.078-1.315-.198-2.65-.312-4.03-.317zm212.904 48.75a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zM135 183h18v32h32v18h-32v32h-18v-32h-32v-18h32v-32zm200.988 23.695a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm64 0a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm-32 32a16 16 0 0 1 16 16 16 16 0 0 1-16 16 16 16 0 0 1-16-16 16 16 0 0 1 16-16zm-160 7h32v18h-32v-18zm64 0h27.897v18h-27.897v-18z\"/></svg>",
+"plus": "<svg viewBox=\"0 0 512 512\" fill=\"#b9c2d6\"><path  d=\"M32 96v64h448V96H32zm0 128v64h448v-64H32zm0 128v64h448v-64H32z\"/></svg>",
+"pc": "<svg viewBox=\"0 0 512 512\" fill=\"#6cb6ff\"><path  d=\"M73 25v238h366V25H283v16h140v192H89V41h140V25H73zm174 0v16h18V25h-18zM107 59v156h298V59H107zM71.03 281l-43.5 174H484.5L441 281h-29.9l20 96h-99.6l16 64H163.8l20-64H80.93l19.97-96H71.03zm48.27 0l-2.9 14H147l2.3-14h-30zm48.4 0l-2.3 14h30.7l1.7-14h-30.1zm48.2 0l-1.7 14H247v-14h-31.1zm49.1 0v14h32.8l-1.7-14H265zm49.2 0l1.7 14h30.7l-2.3-14h-30.1zm48.5 0l2.3 14h30.6l-2.9-14h-30zm-250 32l-3 14h31.9l2.4-14h-31.3zm49.7 0l-2.4 14h32.1l1.7-14h-31.4zm49.5 0l-1.7 14H247v-14h-35.1zm53.1 0v14h36.8l-1.7-14H265zm53.2 0l1.7 14H352l-2.4-14h-31.4zm49.8 0l2.4 14h31.9l-3-14H368zm-262 32l-2.9 14h33.2l2.3-14H106zm51 0l-2.3 14h33.4l1.7-14H157zm50.9 0l-1.7 14H247v-14h-39.1zm57.1 0v14h40.8l-1.7-14H265zm57.2 0l1.7 14h33.4l-2.3-14h-32.8zm51.2 0l2.3 14h33.2l-2.9-14h-32.6zm-170.8 32l-14.4 46h136.3L313 377H202.6zM28 473v18h456v-18H28z\"/></svg>",
+"profil": "<svg viewBox=\"0 0 512 512\" fill=\"#b9c2d6\"><path  d=\"M250.882 22.802c-23.366 3.035-44.553 30.444-44.553 65.935 0 19.558 6.771 36.856 16.695 48.815l11.84 14.263-18.217 3.424c-12.9 2.425-22.358 9.24-30.443 20.336-8.085 11.097-14.266 26.558-18.598 44.375-7.843 32.28-9.568 71.693-9.842 106.436h42.868l11.771 157.836c29.894 6.748 61.811 6.51 90.602.025l10.414-157.86h40.816c-.027-35.169-.477-75.126-7.584-107.65-3.918-17.934-9.858-33.372-18.04-44.343-8.185-10.97-18.08-17.745-32.563-19.989l-18.592-2.88 11.736-14.704c9.495-11.897 15.932-28.997 15.932-48.082 0-37.838-23.655-65.844-49.399-65.844z\"/></svg>"
+};
+
+/* ---- the windows: each one is a part of today's app ---- */
+const SLOTS = [
+  // [key, name, shortcut, on phone in the bar]
+  ['team', 'Personnages', 'P', true], 0,
+  ['carac', 'Caractéristiques', 'C', false], ['sorts', 'Sorts', 'S', false], ['sac', 'Inventaire', 'I', true], ['banque', 'Banque', 'B', false], 0,
+  ['activite', 'Activité', 'A', true], ['comport', 'Comportement', 'O', false], ['arrets', 'Arrêts', 'R', false], 0,
+  ['journal', 'Journal', 'J', true], ['defaites', 'Défaites', 'D', false, 2], ['jouer', 'Jouer', 'G', false],
+  ['plus', 'Plus', '', 'phone'],
+];
+const T = (s) => s.replace(/\s+/g, ' ');
+const toggle = (on, label, sub = '') => `<div class="row"><div class="grow">${label}${sub ? `<div class="muted">${sub}</div>` : ''}</div><button class="tog ${on ? 'on' : ''}" onclick="this.classList.toggle('on')"></button></div>`;
+const num = (label, v) => `<div class="row"><div class="grow">${label}</div><div class="num"><button>−</button><span>${v}</span><button>+</button></div></div>`;
+const swatch = c => `<i style="background:${c}"></i>`;
+
+const WIN = {
+  team: ['Personnages', 'Tes 3 personnages', () => `
+    <div class="kpis"><div><b>2 / 3</b><span>En marche</span></div><div><b>2.9 G</b><span>XP par heure</span></div><div><b>667 k</b><span>Kamas / h</span></div><div><b>50</b><span>Boss vaincus</span></div></div>
+    <div class="mates">
+      <div class="mcard"><div class="mate on">D</div><div class="grow"><b>Arkelia</b> <span class="pill">En combat</span><div class="muted">Alea · Donjon · Laboratoire de Nileza</div></div></div>
+      <div class="mcard ok"><div class="mate">X</div><div class="grow"><b>Tharok</b> <span class="pill ok">Actif</span><div class="muted">Alea · compagnon de Arkelia</div></div></div>
+      <div class="mcard off"><div class="mate">Z</div><div class="grow"><b>Brumelle</b> <span class="pill" style="background:#ffffff10;color:var(--text3)">Arrêté</span><div class="muted">MultiZia · Farm</div></div><button class="btn">Démarrer</button></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" style="flex:1">Tout démarrer</button><button class="btn" style="flex:1">Tout arrêter</button></div>`],
+  carac: ['Caractéristiques', 'Niveau 200', () => {
+    const c = [['Vitalité', '4 373', '#5fd39a'], ['Sagesse', '474', '#b79cff'], ['Force', '102', '#c98b5a'], ['Intelligence', '1 033', '#ff8a5c'], ['Chance', '88', '#6cb6ff'], ['Agilité', '310', '#5fd39a'], ['PA', '16', '#f5cf6b'], ['PM', '6', '#6cb6ff'], ['Prospection', '1 033', '#f5cf6b'], ['Portée', '+4', '#b9c2d6']];
+    return `<div class="carac">${c.map(([n, v, col]) => `<div class="cv"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="${col}"/></svg><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+    <div class="h">Points à placer</div><div class="row"><div class="grow">Caractéristique à monter</div></div><div class="chips"><button class="chip on">Auto</button><button class="chip">Force</button><button class="chip">Intelligence</button><button class="chip">Chance</button><button class="chip">Agilité</button><button class="chip">Vitalité</button></div>`; }],
+  sorts: ['Sorts', '12 sorts', () => {
+    const s = [['Flèche Explosive', '4 PA · 1-8 PO · zone', '#ff8a5c', 'FE'], ['Flèche Punitive', '5 PA · 6-8 PO', '#ff7a85', 'FP'], ['Tir Éloigné', '3 PA · bonus portée', '#6cb6ff', 'TE'], ['Flèche Ralentissante', '3 PA · retire des PA', '#b79cff', 'FR'], ['Œil de Taupe', '3 PA · révèle, retire PO', '#5fd39a', 'OT']];
+    return `<div class="tabs"><button class="on">Utilisés</button><button>Tous</button></div>${s.map(([n, d, c, a]) => `<div class="spell"><div class="sp-ic" style="background:${c}22;color:${c}">${a}</div><div class="grow"><b>${n}</b><div class="muted">${d}</div></div><span class="mono muted">niv. 6</span></div>`).join('')}`; }],
+  sac: ['Inventaire', 'Sac 67 % · 28.4 M kamas', () => {
+    const cols = ['#6cb6ff', '#f5cf6b', '#5fd39a', '#ff8a5c', '#b79cff', '#c98b5a', '#ff7a85', '#8590ab'];
+    return `<div class="tabs"><button class="on">Équipement</button><button>Sac</button><button>Clés</button><button>Dofus</button></div>
+    <div class="doll">${['Coiffe', 'Cape', 'Amulette', 'Anneau', 'Ceinture', 'Bottes', 'Arme', 'Bouclier'].map((n, i) => `<div class="gear">${swatch(cols[i])}${n}</div>`).join('')}</div>
+    <div class="h">Sac</div><div class="inv">${Array.from({ length: 24 }, (_, i) => `<div class="cell">${i < 17 ? swatch(cols[i % 8] + '99') + `<em>${[12, 3, 140, 1, 55, 8, 2, 31][i % 8]}</em>` : ''}</div>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><div class="grow">Stuff automatique</div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>`; }],
+  banque: ['Banque', 'Dépôt automatique', () => `
+    <div class="kpis" style="grid-template-columns:1fr 1fr"><div><b>67 %</b><span>Sac rempli</span></div><div><b>28.4 M</b><span>Kamas</span></div></div>
+    ${num('Déposer quand le sac est à', '90 %')}${toggle(false, 'Déposer aussi les équipements')}
+    <button class="btn primary block" style="margin-top:12px">Déposer maintenant</button>
+    <div class="muted" style="margin-top:8px">Le dépôt se fait dès qu'il sort de combat.</div>`],
+  activite: ['Activité', 'Ce que fait Arkelia', () => `
+    <div class="acts7">${[['Auto', 'auto'], ['Farm', 'farm'], ['Donjon', 'don', 1], ['Parcours', 'route'], ['Table', 'table'], ['Songes', 'dream'], ['Récolte', 'harv']].map(([n, k, on]) => `<button class="a7 ${on ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="muted" style="margin:8px 0 0">Le donjon choisi en boucle tant qu'il a des clés.</div>
+    <div class="h">Donjon</div><div class="pickrow"><div class="grow"><b>Laboratoire de Nileza</b><div class="muted">niv. 200 · 105 clés</div></div><button class="btn">Changer</button></div>
+    <div class="h">Tourment</div><div class="seg">${['Normal', 'T1', 'T2', 'T3', 'T4', 'T5'].map((t, i) => `<button class="${i ? '' : 'on'}">${t}</button>`).join('')}</div>`],
+  comport: ['Comportement', 'Arkelia', () => `
+    ${toggle(true, 'Démarrage automatique en jeu')}${toggle(false, 'Mule', 'Suit le chef et passe ses tours')}${toggle(true, 'Challenges faciles')}${toggle(true, 'Délai humain en combat')}${num('Délai moyen', '600 ms')}
+    <div class="h">Risque avant d'attaquer</div><div class="chips"><button class="chip">Prudent</button><button class="chip on">Normal</button><button class="chip">Audacieux</button><button class="chip">Sans limite</button></div>`],
+  arrets: ['Arrêts', 'S\'arrêter après (0 = jamais)', () => `
+    <div class="h">Bientôt</div><div class="chips"><button class="chip">Après ce combat</button><button class="chip">Après ce donjon</button></div>
+    <div class="h">Limites</div>${num('Combats', 0)}${num('Minutes', 0)}${num('Défaites', 3)}${num('Sac plein à', '0 %')}`],
+  journal: ['Journal', 'Aujourd\'hui', () => `
+    <div class="tabs"><button class="on">Résumé</button><button>Combats</button><button>Clés</button><button>Problèmes</button><button>Technique</button></div>
+    ${[['13:28', 'Combat en cours', 'Tour 1 · vise 4 monstres', 'info'], ['13:27', 'Combat gagné', 'Salle 2 du Laboratoire', 'ok'], ['13:25', 'Clef du Laboratoire', '105 au total', 'gold'], ['13:24', 'Combat gagné', '+1 245 870 XP', 'ok'], ['13:21', 'Entre dans le donjon', 'Laboratoire de Nileza', 'info'], ['13:02', 'Banque', '142 ressources déposées', 'info']].map(([t, a, b, c]) => `<div class="row"><span class="mono muted" style="width:42px">${t}</span><i style="width:8px;height:8px;border-radius:50%;background:var(--${c === 'gold' ? 'gold' : c === 'ok' ? 'ok' : 'info'})"></i><div class="grow"><b>${a}</b><div class="muted">${b}</div></div></div>`).join('')}`],
+  defaites: ['Défaites', '2 groupes évités', () => `
+    ${[['Krakal ×2, Droséràle ×3', 'Laboratoire de Nileza · 1 victoire, 2 défaites'], ['Dodox, Ternystique ×4', 'Salle 4 · 0 victoire, 1 défaite']].map(([a, b]) => `<div class="row"><div class="grow"><b>${a}</b><div class="muted">${b}</div></div><button class="btn">Oublier</button></div>`).join('')}
+    <button class="btn block" style="margin-top:10px">Oublier toutes les défaites</button>`],
+  jouer: ['Jouer à Alea', 'Dans SpBot', () => `<div class="muted" style="margin-bottom:12px">Ouvre le jeu dans la fenêtre de SpBot. Le bot continue de jouer pendant ce temps.</div><button class="btn primary block">Ouvrir le jeu</button>`],
+  pc: ['Sur ce PC', '2 relais en ligne', () => `${[['Relais Alea', 'Arkelia, Tharok'], ['Relais Zia', 'Brumelle']].map(([a, b]) => `<div class="row"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></span><div class="grow"><b>${a}</b><div class="muted">${b}</div></div><span class="pill ok">En ligne</span></div>`).join('')}<div class="h">SpBot</div><div class="row"><div class="grow">Version à jour</div><button class="btn">Vérifier</button></div><div class="row"><div class="grow">Certificat Zia installé</div></div>`],
+  profil: ['Mon compte', 'Connecté', () => `<div class="row"><div class="grow">Mises à jour</div><span class="badge" style="position:static;background:var(--accent);color:var(--accentInk);padding:1px 7px;border-radius:9px;font:700 11px var(--mono)">1</span></div><div class="row"><div class="grow">Signaler un bug</div></div><div class="row"><div class="grow">Demander un serveur</div></div><div class="row"><div class="grow">Se déconnecter</div></div><div class="muted" style="margin-top:10px;font-size:11.5px">Icônes : game-icons.net (Lorc, Delapouite), licence CC BY 3.0.</div>`],
+  plus: ['Plus', '', () => `<div class="acts" style="grid-template-columns:repeat(3,1fr)">${['carac', 'sorts', 'banque', 'comport', 'arrets', 'defaites', 'jouer', 'pc', 'profil'].map(k => `<button class="act" style="text-align:center" onclick="openWin('${k}')">${ICON[k].replace('<svg', '<svg width="34" height="34" style="display:block;margin:0 auto"')}<b style="font-size:12.5px;margin-top:4px">${WIN[k][0]}</b></button>`).join('')}</div>`],
+};
+
+/* ---- the bar ---- */
+const open = new Set();
+function drawBar() {
+  $('slots').innerHTML = SLOTS.map(s => !s ? '<div class="sep"></div>' : `<button class="slot ${open.has(s[0]) ? 'on' : ''} ${s[3] === true ? '' : s[3] === 'phone' ? 'phone' : 'desk'}" onclick="openWin('${s[0]}')" aria-label="${s[1]}">${ICON[s[0]]}${s[2] ? `<kbd>${s[2]}</kbd>` : ''}${s[4] ? `<span class="badge">${s[4]}</span>` : ''}<span class="tip">${s[1]}${s[2] ? ' · ' + s[2] : ''}</span></button>`).join('');
+}
+const $ = id => document.getElementById(id);
+const phone = () => matchMedia('(max-width:820px)').matches;
+let z = 10, place = 0;
+function openWin(k) {
+  if (open.has(k)) return closeWin(k);
+  if (phone()) [...open].forEach(closeWin);
+  open.add(k);
+  const [title, sub, body] = WIN[k], w = document.createElement('section');
+  w.className = 'win' + (k === 'sac' || k === 'team' ? ' wide' : ''); w.id = 'w-' + k; w.style.zIndex = ++z;
+  // windows open on the right, so the fight stays in view; each new one a little lower and to the left
+  const width = w.classList.contains('wide') ? 620 : 440;
+  w.style.left = Math.max(16, innerWidth - width - 16 - (place % 3) * 46) + 'px'; w.style.top = 88 + (place % 3) * 36 + 'px'; place++;
+  w.innerHTML = `<div class="win-h">${ICON[k]}<b>${title}</b><small>${sub}</small><button class="x" onclick="closeWin('${k}')" aria-label="Fermer">✕</button></div><div class="win-b">${body()}</div>`;
+  w.addEventListener('pointerdown', () => w.style.zIndex = ++z);
+  drag(w);
+  $('wins').append(w); drawBar();
+}
+function closeWin(k) { open.delete(k); $('w-' + k)?.remove(); drawBar(); }
+function drag(w) {
+  const h = w.querySelector('.win-h');
+  h.addEventListener('pointerdown', e => {
+    if (phone() || e.target.closest('button')) return;
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    const mv = ev => { w.style.left = ev.clientX - sx + 'px'; w.style.top = Math.max(8, ev.clientY - sy) + 'px'; };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+}
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'Escape') { const last = [...open].pop(); if (last) closeWin(last); return; }
+  const s = SLOTS.find(s => s && s[2] && s[2].toLowerCase() === e.key.toLowerCase());
+  if (s) openWin(s[0]);
+});
+
+/* ---- the scene: an iso map with the fight (in the real app, the map picture from the relay) ---- */
+(function scene() {
+  const g = [], cx = 600, cy = 330, tw = 54, th = 27;
+  for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) {
+    if (Math.abs(i) + Math.abs(j) > 10) continue;
+    const x = cx + (i - j) * tw / 2, y = cy + (i + j) * th / 2, v = (i * 7 + j * 13) % 5;
+    g.push(`<path d="M${x} ${y - th / 2}L${x + tw / 2} ${y}L${x} ${y + th / 2}L${x - tw / 2} ${y}z" fill="${['#1f3250', '#22385a', '#1c2d48', '#243a5c', '#203352'][Math.abs(v)]}" stroke="#ffffff10"/>`);
+  }
+  const tok = (i, j, c, t) => { const x = cx + (i - j) * tw / 2, y = cy + (i + j) * th / 2; return `<ellipse cx="${x}" cy="${y}" rx="17" ry="8.5" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y - 20}" r="15" fill="#0c111c" stroke="${c}" stroke-width="2.5"/><text x="${x}" y="${y - 16}" text-anchor="middle" fill="${c}" class="tok">${t}</text>`; };
+  $('iso').innerHTML = g.join('') + tok(2, 3, '#c6f04a', 'DE') + tok(3, 1, '#6cb6ff', 'DX') + tok(-3, -1, '#ff7a85', 'KR') + tok(-2, -3, '#ff7a85', 'DR') + tok(-4, -3, '#ff7a85', 'DR') + tok(-1, -4, '#ff7a85', 'DO')
+    + `<path d="M${cx + (-1) * tw / 2} ${cy + 5 * th / 2 - 20}Q ${cx - 120} ${cy - 40} ${cx + (-2 + 3) * tw / 2} ${cy + (-5) * th / 2}" fill="none" stroke="#c6f04a" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>`;
+})();
+drawBar();
+if (!phone()) { openWin('activite'); }
+</script>
+<style>@media (min-width:821px){.slot.phone{display:none}}</style>
+</body>
+</html>

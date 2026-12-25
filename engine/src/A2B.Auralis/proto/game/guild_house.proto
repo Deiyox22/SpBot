@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.house;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildHousesEvent {
+  string unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.House houses = 2;
+}
+
+message GuildHouseRemoveEvent {
+  bool second_hand = 1;
+  repeated string unknown2 = 2;
+  int32 house_id = 3;
+  int32 instance_id = 4;
+}
+
+message GuildHouseUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.House house = 1;
+}

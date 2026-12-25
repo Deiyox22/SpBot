@@ -1,0 +1,12 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+7469 Pile ou Face g4 AP3 range 0-7+ unlimited
+7471 Bluff g4 AP3 range 1-4 unlimited 3/target
+7465 Tout ou Rien g4 AP3 range 0-3 2/turn no-los
+7463 Topkaj g4 AP3 range 1-5+ unlimited
+7462 Langue Râpeuse g4 AP4 range 1-4+ unlimited
+7815 Esprit Félin g4 AP3 range 1-1 unlimited 2/target no-los
+7457 Réflexes g4 AP4 range 1-4 3/turn line
+7456 Griffe Joueuse g4 AP4 range 1-4+ 3/turn line no-los
+7455 Griffe de Ceangal g4 AP3 range 1-3 unlimited line
+7454 Rekop g4 AP4 range 1-4+ unlimited
+7453 Destin d'Ecaflip g4 AP4 range 1-1 unlimited

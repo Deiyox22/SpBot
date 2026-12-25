@@ -1,0 +1,2 @@
+// The site's server (Supabase): its address and its public key, made to be in a web page (what each player sees is set by the database's rules).
+window.A2B_CLOUD = { url: "https://mxgpkvduyyyafhgotxlq.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14Z3BrdmR1eXl5YWZoZ290eGxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzg0NjgsImV4cCI6MjExMjc1NDQ2OH0.KEMtd9Wty6Su0reerOuhMXF7XQ1KTNKAlcuDWATk4IY" };

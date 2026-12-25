@@ -1,0 +1,227 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.dungeon;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message DungeonMatchmakingInvitationStatesEvent {
+  enum State {
+    STATE_ACCEPTED = 0;
+    STATE_WAITING = 1;
+  }
+  message Character {
+    int32 breed = 1;
+    .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationStatesEvent.State state = 3;
+  }
+  bool field_1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationStatesEvent.Character characters = 2;
+  int64 duration = 3;
+  int32 dungeon_id = 4;
+}
+
+message DungeonMatchmakingRefuseDungeonRequest {
+}
+
+message DungeonSurrenderCooldownEvent {
+  int64 unknown1 = 1;
+  int64 cooldown = 2;
+}
+
+message DungeonSurrenderRequest {
+  bool give_up = 1;
+}
+
+message DungeonExitRequest {
+}
+
+message DungeonMatchmakingAcceptDungeonResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_PLAYER_OCCUPIED = 1;
+    RESULT_INTERNAL_ERROR = 2;
+    RESULT_DUNGEON_CRITERION_NOK = 3;
+    RESULT_KEY_NEEDED = 4;
+    RESULT_NO_WAITING_INVITATION = 5;
+    RESULT_CANNOT_REMOVE_COMPANION = 6;
+    RESULT_PLAYER_CANNOT_TELEPORT = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingAcceptDungeonResponse.Result result = 1;
+}
+
+message DungeonMatchmakingInvitationResultEvent {
+  message Success {
+    int32 dungeon_id = 1;
+  }
+  message Fail {
+    bool unknown1 = 1;
+    bool field_2 = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationResultEvent.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationResultEvent.Fail fail = 2;
+  }
+}
+
+message DungeonMatchmakingInformationRequest {
+}
+
+message DungeonSurrenderPendingEvent {
+  repeated bool votes = 1;
+  int64 duration = 3;
+}
+
+message DungeonMatchmakingJoinedEvent {
+  message Targeted {
+    repeated int32 dungeon_ids = 1;
+  }
+  message Random {
+  }
+  message Completing {
+    int32 unknown2 = 2;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Targeted targeted = 2;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Completing completing = 4;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Random random = 5;
+  }
+}
+
+message DungeonJoinMatchmakingRequest {
+  enum LevelSlice {
+    LEVEL_SLICE_VALUE_0 = 0;
+    LEVEL_SLICE_VALUE_1 = 1;
+    LEVEL_SLICE_VALUE_2 = 2;
+    LEVEL_SLICE_VALUE_3 = 3;
+    LEVEL_SLICE_VALUE_4 = 4;
+    LEVEL_SLICE_VALUE_5 = 5;
+    LEVEL_SLICE_VALUE_6 = 6;
+    LEVEL_SLICE_VALUE_7 = 7;
+  }
+  message Targeted {
+    repeated int32 dungeon_ids = 2;
+  }
+  message Random {
+    repeated .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.LevelSlice slices = 1;
+  }
+  message Completing {
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Random random = 2;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Completing completing = 3;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Targeted targeted = 4;
+  }
+}
+
+message Unnamed_csug {
+  bool field_1 = 1;
+}
+
+message DungeonMatchmakingAcceptDungeonRequest {
+}
+
+message DungeonLeaveMatchmakingRequest {
+}
+
+message DungeonJoinMatchmakingResponse {
+  enum Reason {
+    REASON_VALUE_0 = 0;
+    REASON_VALUE_1 = 1;
+    REASON_EMPTY_SLICE = 2;
+    REASON_VALUE_3 = 3;
+    REASON_VALUE_4 = 4;
+    REASON_BAD_REQUIRED_LEVEL = 5;
+    REASON_VALUE_6 = 6;
+    REASON_ALREADY_QUEUED = 7;
+    REASON_NOT_SUBSCRIBED = 8;
+    REASON_NO_DUNGEON_LEFT = 9;
+    REASON_INTERNAL_ERROR = 10;
+    REASON_INVALID_REQUEST = 11;
+    REASON_NOT_LEADER = 12;
+    REASON_VALUE_13 = 13;
+    REASON_UPCOMING_SHUTDOWN = 14;
+    REASON_DUNGEON_CRITERION = 15;
+    REASON_KEY_MISSING = 16;
+    REASON_VALUE_17 = 17;
+    REASON_VALUE_18 = 18;
+    REASON_ALREADY_IN_COLOSSEUM = 19;
+    REASON_VALUE_20 = 20;
+    REASON_VALUE_21 = 21;
+  }
+  message Success {
+  }
+  message Failed {
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Reason error = 1;
+  }
+  message Banned {
+    int64 duration = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Failed failed = 1;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Banned banned = 3;
+    .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Success success = 4;
+  }
+}
+
+message DungeonMatchmakingInformationResponse {
+  message Reward {
+    message Won {
+      string field_3 = 3;
+      int32 dungeon_id = 4;
+    }
+    message Lost {
+      string field_1 = 1;
+    }
+    oneof content {
+      .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward.Lost lost = 1;
+      .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward.Won won = 3;
+    }
+  }
+  message Dungeon {
+    int32 bonus = 1;
+    bool in_anomaly = 2;
+    repeated int64 no_key_characters = 3;
+    repeated int64 no_criterion_characters = 4;
+    int32 dungeon_id = 5;
+    repeated int64 saved_characters = 6;
+  }
+  int64 reward_reset_delay = 1;
+  repeated .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward rewards = 2;
+  int64 ban_duration = 3;
+  repeated .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Dungeon dungeons = 4;
+}
+
+message DungeonMatchmakingExitEvent {
+  enum Result {
+    RESULT_NONE = 0;
+    RESULT_GROUP_CHANGED = 1;
+    RESULT_USER_DISCONNECTED = 3;
+    RESULT_NOT_SUBSCRIBED = 4;
+    RESULT_UPCOMING_SHUTDOWN = 5;
+    RESULT_VALUE_6 = 6;
+    RESULT_COLOSSEUM_REGISTER = 7;
+    RESULT_VALUE_8 = 8;
+    RESULT_VALUE_9 = 9;
+  }
+  .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingExitEvent.Result result = 1;
+}
+
+message DungeonMatchmakingBanEvent {
+  enum Reason {
+    REASON_GROUP_LEFT = 0;
+    REASON_INVITATION_REFUSED = 1;
+  }
+  int64 duration = 2;
+  .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingBanEvent.Reason reason = 3;
+}
+
+message DungeonSurrenderEndedEvent {
+  enum Result {
+    RESULT_FAVORABLE = 0;
+    RESULT_NOT_FAVORABLE = 1;
+    RESULT_EXPIRED = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.dungeon.DungeonSurrenderEndedEvent.Result result = 1;
+}

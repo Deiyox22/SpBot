@@ -1,0 +1,146 @@
+[
+  {
+    "id": 76,
+    "name": "Palais du roi Nidas",
+    "why": "Combat du boss perdu",
+    "foes": "Lévitrof, Paspartou",
+    "times": 1,
+    "last": "2026-12-24T15:52:46.7733325Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 107,
+    "name": "Belvédère d'Ilyzaelle",
+    "why": "Combat du boss perdu",
+    "foes": "Ilyzaelle, Crâme, Ectorche, Esprigné",
+    "times": 1,
+    "last": "2026-12-24T15:45:57.9819601Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 95,
+    "name": "Défi du Chalœil",
+    "why": "Combat du boss perdu",
+    "foes": "12 Dé, Chalœil, Cavalier Chanceux, Soldat de Fortune",
+    "times": 1,
+    "last": "2026-12-24T15:43:14.1809355Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 165,
+    "name": "Autel de la Déchireuse",
+    "why": "Déchireuse : il faut la Réaction Saisonnière de l'Autel de la Chasse, avec un monstre qui dépend de la saison : à faire à la main",
+    "foes": "",
+    "times": 0,
+    "last": "2026-12-24T15:39:46.4084996Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 135,
+    "name": "Rituel de Kabahal",
+    "why": "Kabahal : seuls ses Bras démoniaques le blessent : il faut le placer à côté d'un bras : à faire à la main",
+    "foes": "",
+    "times": 0,
+    "last": "2026-12-24T15:39:46.4080357Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 109,
+    "name": "Tour de Solar",
+    "why": "Solar se tue seulement sous Nécronyx (sinon toute l'équipe meurt) et ses monstres ressuscitent sans Nécronyx : à faire à la main",
+    "foes": "",
+    "times": 0,
+    "last": "2026-12-24T15:39:46.4075145Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 103,
+    "name": "Chambre de Tal Kasha",
+    "why": "Tal Kasha : il faut la faire passer sur 3 glyphes de 3 monstres différents : à faire à la main",
+    "foes": "",
+    "times": 0,
+    "last": "2026-12-24T15:39:46.4065584Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 136,
+    "name": "Bataille de l'Aurore Pourpre",
+    "why": "Combat du boss perdu",
+    "foes": "L'Éternel Conflit, Brâklotin, Bonraphin",
+    "times": 1,
+    "last": "2026-12-24T15:39:46.1421222Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 117,
+    "name": "Arbre de Mort",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 2,
+    "last": "2026-12-24T15:08:20Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 114,
+    "name": "Sanctuaire de Torkélonia",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 2,
+    "last": "2026-12-24T15:06:00Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 106,
+    "name": "Manoir des Katrepat",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 2,
+    "last": "2026-12-24T15:04:32Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 83,
+    "name": "Trône de la Cour Sombre",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 2,
+    "last": "2026-12-24T15:00:54Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 68,
+    "name": "Salons privés de Klime",
+    "why": "Le bot n'arrive pas à blesser le boss",
+    "foes": "Klime",
+    "times": 3,
+    "last": "2026-12-24T14:58:08Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 69,
+    "name": "Forgefroide de Missiz Frizz",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 5,
+    "last": "2026-12-24T14:48:47Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 31,
+    "name": "Antre du Kralamoure Géant",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 5,
+    "last": "2026-12-24T14:45:53Z",
+    "who": "Deix-One"
+  },
+  {
+    "id": 58,
+    "name": "Tanière Givrefoux",
+    "why": "Combat du boss perdu",
+    "foes": "",
+    "times": 5,
+    "last": "2026-12-24T14:41:23Z",
+    "who": "Deix-One"
+  }
+]

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.tinsel;
+
+option csharp_namespace = "Dofus.Game";
+
+enum TinselSelectError {
+  TINSEL_SELECT_ERROR_UNDEFINED = 0;
+  TINSEL_SELECT_ERROR_INVALID = 1;
+  TINSEL_SELECT_ERROR_ALREADY = 2;
+}
+
+message TitleSelectErrorEvent {
+  .com.ankama.dofus.server.game.protocol.tinsel.TinselSelectError reason = 1;
+}
+
+message TitlesAndOrnamentsEvent {
+  repeated int32 ornament_ids = 1;
+  repeated int32 title_ids = 2;
+}
+
+message OrnamentSelectedEvent {
+  int32 ornament_id = 1;
+}
+
+message TitleLostEvent {
+  int32 title_id = 1;
+}
+
+message TitleGainedEvent {
+  int32 title_id = 1;
+}
+
+message OrnamentSelectErrorEvent {
+  .com.ankama.dofus.server.game.protocol.tinsel.TinselSelectError reason = 1;
+}
+
+message TitleSelectedEvent {
+  int32 title_id = 1;
+}
+
+message OrnamentGainedEvent {
+  int32 ornament_id = 1;
+}
+
+message OrnamentLostEvent {
+  int32 ornament_id = 1;
+}

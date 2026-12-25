@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.treasure.hunt;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum TreasureHuntType {
+  TREASURE_HUNT_TYPE_CLASSIC = 0;
+  TREASURE_HUNT_TYPE_PORTAL = 1;
+  TREASURE_HUNT_TYPE_LEGENDARY = 2;
+}
+
+message TreasureHuntFlagRemoveRequest {
+  int32 index = 1;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 2;
+}
+
+message TreasureHuntFlagRequest {
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 1;
+  int32 index = 2;
+}
+
+message TreasureHuntDigAnswerEvent {
+  enum TreasureHuntDigResult {
+    TREASURE_HUNT_DIG_RESULT_ERROR_UNDEFINED = 0;
+    TREASURE_HUNT_DIG_RESULT_NEW_HINT = 1;
+    TREASURE_HUNT_DIG_RESULT_FINISHED = 2;
+    TREASURE_HUNT_DIG_RESULT_WRONG = 3;
+    TREASURE_HUNT_DIG_RESULT_LOST = 4;
+    TREASURE_HUNT_DIG_RESULT_ERROR_IMPOSSIBLE = 5;
+    TREASURE_HUNT_DIG_RESULT_WRONG_AND_YOU_KNOW_IT = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntDigAnswerEvent.TreasureHuntDigResult result = 1;
+  int32 wrong_flag_count = 2;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 3;
+}
+
+message TreasureHuntFinishedEvent {
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 1;
+}
+
+message TreasureHuntAnswerEvent {
+  enum TreasureHuntAnswerResult {
+    TREASURE_HUNT_ANSWER_RESULT_ERROR_UNDEFINED = 0;
+    TREASURE_HUNT_ANSWER_RESULT_ERROR_NO_QUEST_FOUND = 1;
+    TREASURE_HUNT_ANSWER_RESULT_ERROR_ALREADY_HAVE_QUEST = 2;
+    TREASURE_HUNT_ANSWER_RESULT_ERROR_NOT_AVAILABLE = 3;
+    TREASURE_HUNT_ANSWER_RESULT_ERROR_DAILY_LIMIT_EXCEEDED = 4;
+    TREASURE_HUNT_ANSWER_RESULT_OK = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 1;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntAnswerEvent.TreasureHuntAnswerResult result_value = 2;
+}
+
+message TreasureHuntLegendaryRequest {
+  int32 legendary_id = 1;
+}
+
+message TreasureHuntLegendaryEvent {
+  repeated int32 available_legendary_ids = 2;
+}
+
+message TreasureHuntFlagAnswerEvent {
+  enum FlagResult {
+    FLAG_RESULT_ERROR_UNDEFINED = 0;
+    FLAG_RESULT_OK = 1;
+    FLAG_RESULT_WRONG = 2;
+    FLAG_RESULT_TOO_MANY = 3;
+    FLAG_RESULT_ERROR_IMPOSSIBLE = 4;
+    FLAG_RESULT_WRONG_INDEX = 5;
+    FLAG_RESULT_SAME_MAP = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntFlagAnswerEvent.FlagResult result = 1;
+  int32 index = 2;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 3;
+}
+
+message TreasureHuntEvent {
+  message TreasureHuntStep {
+    message FollowDirectionToPOI {
+      .com.ankama.dofus.server.game.protocol.common.Direction direction = 1;
+      int32 poi_label_id = 2;
+    }
+    message FollowDirectionToHint {
+      .com.ankama.dofus.server.game.protocol.common.Direction direction = 1;
+      int32 npc_id = 3;
+    }
+    message FollowDirection {
+      .com.ankama.dofus.server.game.protocol.common.Direction direction = 1;
+      int32 map_count = 2;
+    }
+    message Fight {
+    }
+    message Dig {
+    }
+    oneof step {
+      .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep.FollowDirectionToHint follow_direction_to_hint = 1;
+      .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep.Fight fight = 2;
+      .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep.Dig dig = 3;
+      .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep.FollowDirection follow_direction = 4;
+      .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep.FollowDirectionToPOI follow_direction_to_poi = 5;
+    }
+  }
+  message TreasureHuntFlag {
+    enum State {
+      STATE_UNKNOWN = 0;
+      STATE_OK = 1;
+      STATE_WRONG = 2;
+    }
+    int64 map_id = 1;
+    .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntFlag.State state = 2;
+  }
+  message TreasureHuntPortalInfo {
+    enum TreasureHuntPortalType {
+      TREASURE_HUNT_PORTAL_TYPE_NONE = 0;
+      TREASURE_HUNT_PORTAL_TYPE_ENUTROSOR = 1;
+      TREASURE_HUNT_PORTAL_TYPE_SRAMBAD = 2;
+      TREASURE_HUNT_PORTAL_TYPE_XELORIUM = 3;
+      TREASURE_HUNT_PORTAL_TYPE_ECAFLIPUS = 4;
+    }
+    .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntPortalInfo.TreasureHuntPortalType portal_type = 1;
+  }
+  int32 total_step_count = 1;
+  int32 available_retry_count = 2;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType hunt_type = 3;
+  int32 stage_count = 4;
+  repeated .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntStep known_steps = 5;
+  int32 current_stage = 6;
+  repeated .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntFlag flags = 7;
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntPortalInfo treasure_hunt_portal_info = 9;
+  int64 start_map_id = 10;
+}
+
+message TreasureHuntGiveUpRequest {
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 1;
+}
+
+message TreasureHuntDigRequest {
+  .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 1;
+}
+
+message PortalUseRequest {
+  int32 portal_id = 1;
+}

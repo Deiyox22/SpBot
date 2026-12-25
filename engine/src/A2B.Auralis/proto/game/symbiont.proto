@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.symbiont;
+
+option csharp_namespace = "Dofus.Game";
+
+enum MimicryResult {
+  MIMICRY_RESULT_ERROR = 0;
+  MIMICRY_RESULT_PLAYER_BUSY = 1;
+  MIMICRY_RESULT_HOST_NOT_MIMICKABLE = 2;
+  MIMICRY_RESULT_HOST_WRAPPED = 3;
+  MIMICRY_RESULT_DUPLICATE = 4;
+  MIMICRY_RESULT_SUCCESS = 5;
+}
+
+message MimicryResponse {
+  .com.ankama.dofus.server.game.protocol.symbiont.MimicryResult result = 1;
+  .com.ankama.dofus.server.game.protocol.symbiont.MimicryResult unknown2 = 2;
+  int32 unknown3 = 3;
+}
+
+message MimicryFreeRequest {
+  enum Unnamed_cpia {
+    UNNAMED_CPIA_VALUE_0 = 0;
+    UNNAMED_CPIA_VALUE_1 = 1;
+    UNNAMED_CPIA_VALUE_2 = 2;
+    UNNAMED_CPIA_VALUE_3 = 3;
+    UNNAMED_CPIA_VALUE_4 = 4;
+    UNNAMED_CPIA_VALUE_5 = 5;
+    UNNAMED_CPIA_VALUE_6 = 6;
+  }
+  int32 object_uid = 1;
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.symbiont.MimicryFreeRequest.Unnamed_cpia unknown3 = 3;
+}
+
+message MimicryRequest {
+  int32 mimicry_uid = 1;
+  bool unknown2 = 2;
+  int32 host_uid = 3;
+}
+
+message WrapperObjectDissociateRequest {
+  int32 object_uid = 1;
+  int32 position = 2;
+}
+
+message MimicryFreeResponse {
+  .com.ankama.dofus.server.game.protocol.symbiont.MimicryResult result = 1;
+}

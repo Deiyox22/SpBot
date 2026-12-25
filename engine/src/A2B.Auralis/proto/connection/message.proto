@@ -1,0 +1,276 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.connection.protocol;
+
+option csharp_namespace = "Dofus.Connection";
+
+enum GameType {
+  GAME_TYPE_CLASSIC_MONO_ACCOUNT = 0;
+  GAME_TYPE_CLASSIC = 1;
+  GAME_TYPE_PIONEER_MONO_ACCOUNT = 2;
+  GAME_TYPE_PIONEER = 3;
+  GAME_TYPE_TOURNAMENT = 4;
+  GAME_TYPE_EPIC = 5;
+  GAME_TYPE_TEMPORIS = 6;
+}
+
+message LoginMessage {
+  oneof content {
+    .com.ankama.dofus.server.connection.protocol.Request request = 1;
+    .com.ankama.dofus.server.connection.protocol.Response response = 2;
+    .com.ankama.dofus.server.connection.protocol.Event event = 3;
+  }
+}
+
+message Request {
+  string uuid = 1;
+  oneof content {
+    .com.ankama.dofus.server.connection.protocol.Ping ping = 2;
+    .com.ankama.dofus.server.connection.protocol.IdentificationRequest identification = 3;
+    .com.ankama.dofus.server.connection.protocol.SelectServerRequest select_server = 4;
+    .com.ankama.dofus.server.connection.protocol.ForceAccountRequest force_account = 5;
+    .com.ankama.dofus.server.connection.protocol.ReleaseAccountRequest release_account = 6;
+    .com.ankama.dofus.server.connection.protocol.FriendListRequest friend_list_request = 7;
+    .com.ankama.dofus.server.connection.protocol.AcquaintanceServersRequest acquaintance_servers_request = 8;
+  }
+}
+
+message Response {
+  string uuid = 1;
+  oneof content {
+    .com.ankama.dofus.server.connection.protocol.Pong pong = 2;
+    .com.ankama.dofus.server.connection.protocol.IdentificationResponse identification = 3;
+    .com.ankama.dofus.server.connection.protocol.SelectServerResponse select_server = 4;
+    .com.ankama.dofus.server.connection.protocol.ForceAccountResponse force_account = 5;
+    .com.ankama.dofus.server.connection.protocol.FriendListResponse friend_list = 6;
+    .com.ankama.dofus.server.connection.protocol.AcquaintanceServersResponse acquaintance_servers_response = 7;
+  }
+}
+
+message Event {
+  oneof content {
+    .com.ankama.dofus.server.connection.protocol.UpdateServerEvent update_server_event = 1;
+  }
+}
+
+message Ping {
+}
+
+message Pong {
+}
+
+message UpdateServerEvent {
+  .com.ankama.dofus.server.connection.protocol.ServerInformation server_information = 1;
+}
+
+message IdentificationRequest {
+  string device_identifier = 1;
+  oneof identification_type {
+    .com.ankama.dofus.server.connection.protocol.TokenRequest token_request = 3;
+    .com.ankama.dofus.server.connection.protocol.LoginRequest login_request = 4;
+  }
+  string client_version = 5;
+}
+
+message TokenRequest {
+  message Shield {
+    int64 certificate_id = 1;
+    string certificate_hash = 2;
+  }
+  string token = 1;
+  .com.ankama.dofus.server.connection.protocol.TokenRequest.Shield shield_value = 2;
+}
+
+message LoginRequest {
+  string login = 1;
+}
+
+message IdentificationResponse {
+  message Success {
+    message Rights {
+      bool show_force_account = 1;
+      bool show_console = 2;
+      bool unlimited_access = 3;
+      bool view_ids = 4;
+    }
+    int64 account_id = 1;
+    string account_nickname = 2;
+    string account_tag = 3;
+    .com.ankama.dofus.server.connection.protocol.ServerList server_list = 4;
+    string subscription_end_date = 5;
+    .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Success.Rights rights_value = 6;
+    int32 fight_reconnection_server_id = 7;
+    .com.ankama.dofus.server.connection.protocol.ForceAccountStatus force_account_status = 8;
+    .com.ankama.dofus.server.connection.protocol.AccountEntry inactive_characters = 9;
+  }
+  message Error {
+    enum Reason {
+      REASON_UNKNOWN_AUTH_ERROR = 0;
+      REASON_ALREADY_CONNECTED = 1;
+      REASON_OTP_TIMEOUT = 2;
+      REASON_BANNED = 3;
+      REASON_INVALID_SHIELD_CERTIFICATE = 4;
+      REASON_LOCKED = 5;
+      REASON_CREDENTIALS_RESET = 6;
+      REASON_WRONG_CREDENTIALS = 7;
+      REASON_EMAIL_UNVALIDATED = 8;
+      REASON_ANONYMOUS_IP_FORBIDDEN = 9;
+      REASON_NICKNAME_REGISTRATION = 10;
+      REASON_UNAUTHORIZED = 11;
+      REASON_INVALID_CLIENT_VERSION = 12;
+      REASON_OUTDATED_CLIENT_VERSION = 13;
+      REASON_HAAPI_BANNED = 14;
+    }
+    .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Error.Reason reason_value = 1;
+    string ban_end_date = 2;
+    string required_version = 3;
+  }
+  oneof result {
+    .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Success success = 1;
+    .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Error error = 2;
+  }
+}
+
+message SelectServerRequest {
+  int32 server = 1;
+}
+
+message SelectServerResponse {
+  enum SelectServerError {
+    SELECT_SERVER_ERROR_REFUSED = 0;
+    SELECT_SERVER_ERROR_SUBSCRIBER_ONLY = 1;
+    SELECT_SERVER_ERROR_SINGLE_ACCOUNT_VERIFIED_ONLY = 2;
+    SELECT_SERVER_ERROR_MAINTENANCE = 3;
+    SELECT_SERVER_ERROR_NOT_ALLOWED = 4;
+  }
+  message Success {
+    string token = 1;
+    string host = 2;
+    repeated int32 ports = 3;
+  }
+  oneof result {
+    .com.ankama.dofus.server.connection.protocol.SelectServerResponse.Success success = 1;
+    .com.ankama.dofus.server.connection.protocol.SelectServerResponse.SelectServerError select_server_error = 2;
+  }
+}
+
+message ServerList {
+  message ServerType {
+    .com.ankama.dofus.server.connection.protocol.GameType game_type = 1;
+    int32 max_characters = 2;
+  }
+  repeated .com.ankama.dofus.server.connection.protocol.ServerInformation servers = 1;
+  repeated .com.ankama.dofus.server.connection.protocol.ServerList.ServerType server_types = 2;
+  bool character_warning = 3;
+}
+
+message ServerInformation {
+  enum ServerAccessibility {
+    SERVER_ACCESSIBILITY_ACCESSIBLE = 0;
+    SERVER_ACCESSIBILITY_SUBSCRIBE_RESTRICTION = 1;
+    SERVER_ACCESSIBILITY_MONO_ACCOUNT_RESTRICTION = 2;
+    SERVER_ACCESSIBILITY_UNKNOWN = 3;
+  }
+  .com.ankama.dofus.server.connection.protocol.Server server = 1;
+  .com.ankama.dofus.server.connection.protocol.ServerInformation.ServerAccessibility accessibility_value = 2;
+  repeated .com.ankama.dofus.server.connection.protocol.CharacterInformation characters = 3;
+}
+
+message Server {
+  enum Status {
+    STATUS_ONLINE = 0;
+    STATUS_MAINTENANCE = 1;
+  }
+  int32 id = 1;
+  .com.ankama.dofus.server.connection.protocol.Server.Status status = 2;
+  .com.ankama.dofus.server.connection.protocol.GameType type = 3;
+}
+
+message ForceAccountRequest {
+  int64 account_id = 1;
+}
+
+message ForceAccountResponse {
+  oneof content {
+    .com.ankama.dofus.server.connection.protocol.ForceAccountStatus success = 2;
+    .com.ankama.dofus.server.connection.protocol.ForceAccountError error = 3;
+  }
+}
+
+message ForceAccountStatus {
+  bool is_forced = 1;
+  int64 forced_account_id = 2;
+  string account_nickname = 3;
+  string account_tag = 4;
+  .com.ankama.dofus.server.connection.protocol.ServerList server_list = 5;
+}
+
+message ForceAccountError {
+}
+
+message ReleaseAccountRequest {
+}
+
+message CharacterInformation {
+  enum Gender {
+    GENDER_MALE = 0;
+    GENDER_FEMALE = 1;
+  }
+  string name = 1;
+  int32 breed = 2;
+  .com.ankama.dofus.server.connection.protocol.CharacterInformation.Gender gender = 3;
+  int32 level = 4;
+  string last_connection_date = 5;
+}
+
+message FriendListRequest {
+}
+
+message FriendListResponse {
+  enum FriendListError {
+    FRIEND_LIST_ERROR_UNKNOWN = 0;
+    FRIEND_LIST_ERROR_FLOODING = 1;
+  }
+  message FriendList {
+    message Friend {
+      string nickname = 1;
+      string tag = 2;
+      repeated int32 servers = 3;
+    }
+    repeated .com.ankama.dofus.server.connection.protocol.FriendListResponse.FriendList.Friend friends = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.connection.protocol.FriendListResponse.FriendList friends = 1;
+    .com.ankama.dofus.server.connection.protocol.FriendListResponse.FriendListError friend_list_error = 2;
+  }
+}
+
+message AcquaintanceServersRequest {
+  string nickname = 1;
+  string tag = 2;
+}
+
+message AcquaintanceServersResponse {
+  message Servers {
+    repeated int32 servers_value = 1;
+  }
+  message Error {
+    enum AcquaintanceServersErrorReason {
+      ACQUAINTANCE_SERVERS_ERROR_REASON_UNKNOWN = 0;
+      ACQUAINTANCE_SERVERS_ERROR_REASON_NO_RESULT = 1;
+      ACQUAINTANCE_SERVERS_ERROR_REASON_FLOOD = 2;
+      ACQUAINTANCE_SERVERS_ERROR_REASON_INVALID_ACCOUNT = 3;
+    }
+    .com.ankama.dofus.server.connection.protocol.AcquaintanceServersResponse.Error.AcquaintanceServersErrorReason reason_value = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.connection.protocol.AcquaintanceServersResponse.Servers servers = 1;
+    .com.ankama.dofus.server.connection.protocol.AcquaintanceServersResponse.Error error = 2;
+  }
+}
+
+message AccountEntry {
+  string inactive_since = 1;
+  string deletion_date = 2;
+  repeated int32 spared_servers = 3;
+}

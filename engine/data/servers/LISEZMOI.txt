@@ -1,0 +1,14 @@
+Un fichier par nouveau serveur : <nom>.json (le nom en minuscules, ex. nouveau.json).
+Alea, RetroZia et MultiZia n'en ont pas besoin : le bot y fait exactement ce qu'il fait aujourd'hui.
+
+{ "nom": "Nouveau", "modele": "alea", "sans": ["table", "dreams"], "avec": [] }
+
+modele : "alea" ou "zia", le jeu dont il est le plus proche.
+sans   : ce que ce serveur n'a pas. Le bot ne le lance jamais (il farme à la place) et l'app ne le propose pas.
+avec   : ce qu'il a en plus d'un autre modèle.
+
+Activités : auto, farm, dungeon, route, table, dreams, harvest
+Fonctions : keys, tourment, companion, challenges, capture, gear-wisdom, gear-stats, raise-stats, risk, rest, bank, bank-command
+
+Le bot vérifie aussi le protocole du serveur : une activité dont les messages n'existent pas y est coupée toute seule.
+Un fichier n'ajoute jamais de message que le bot a le droit d'envoyer.

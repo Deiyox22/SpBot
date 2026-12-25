@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ladder.experience;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/ladder.proto";
+
+message LadderExperienceSearchResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.experience.LadderExperienceEntry ladder_experience_entries = 2;
+}
+
+message LadderExperienceSearchRequest {
+  int32 server_id = 1;
+  string search_name = 2;
+}
+
+message LadderExperienceTopResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.experience.LadderExperienceEntry ladder_experience_entries = 1;
+}
+
+message LadderExperienceCurrentRequest {
+  int32 server_id = 1;
+}
+
+message LadderExperienceTopRequest {
+  int32 server_id = 2;
+}
+
+message LadderExperienceCurrentResponse {
+  .com.ankama.dofus.server.game.protocol.ladder.experience.LadderExperienceEntry ladder_experience_entry = 1;
+}
+
+message LadderExperienceEntry {
+  int64 rank = 1;
+  int64 points = 2;
+  .com.ankama.dofus.server.game.protocol.ladder.LadderCharacterInformation ladder_character_information = 3;
+}

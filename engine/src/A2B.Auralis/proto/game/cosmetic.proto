@@ -1,0 +1,322 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.cosmetic;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/appearance.proto";
+import "game/common.proto";
+
+enum CosmeticInventoryAddObjectsResponseResult {
+  COSMETIC_INVENTORY_ADD_OBJECTS_RESPONSE_RESULT_ERROR = 0;
+  COSMETIC_INVENTORY_ADD_OBJECTS_RESPONSE_RESULT_DUPLICATE = 1;
+  COSMETIC_INVENTORY_ADD_OBJECTS_RESPONSE_RESULT_SUCCESS = 2;
+}
+
+enum ObjectSlot {
+  OBJECT_SLOT_AMULET = 0;
+  OBJECT_SLOT_RING_LEFT = 1;
+  OBJECT_SLOT_RING_RIGHT = 2;
+  OBJECT_SLOT_BELT = 3;
+  OBJECT_SLOT_BOOTS = 4;
+  OBJECT_SLOT_PETMOUNT = 5;
+  OBJECT_SLOT_DRAGOTURKEY = 6;
+  OBJECT_SLOT_RHINEETLE = 7;
+  OBJECT_SLOT_SEEMYOOL = 8;
+  OBJECT_SLOT_CAPE = 9;
+  OBJECT_SLOT_HAT = 10;
+  OBJECT_SLOT_PET = 11;
+  OBJECT_SLOT_SHIELD = 12;
+  OBJECT_SLOT_BOW = 13;
+  OBJECT_SLOT_WAND = 14;
+  OBJECT_SLOT_STAFF = 15;
+  OBJECT_SLOT_DAGGER = 16;
+  OBJECT_SLOT_SCYTHE = 17;
+  OBJECT_SLOT_AXE = 18;
+  OBJECT_SLOT_LANCE = 19;
+  OBJECT_SLOT_HAMMER = 20;
+  OBJECT_SLOT_SHOVEL = 21;
+  OBJECT_SLOT_SWORD = 22;
+  OBJECT_SLOT_DISGUISE = 23;
+  OBJECT_SLOT_WINGS = 24;
+  OBJECT_SLOT_SHOULDERS = 25;
+}
+
+enum CosmeticKind {
+  COSMETIC_KIND_ITEM = 0;
+  COSMETIC_KIND_HEAD = 1;
+  COSMETIC_KIND_BODY = 2;
+  COSMETIC_KIND_IDLE = 3;
+}
+
+enum OutfitKind {
+  OUTFIT_KIND_SAVED = 0;
+  OUTFIT_KIND_DRAFT = 1;
+}
+
+message OutfitUpdateRequest {
+  string name = 2;
+  bool favorite = 3;
+  int32 pictogram_id = 4;
+  string outfit_uuid = 5;
+}
+
+message OutfitSaveRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind outfit_kind = 2;
+  string name = 3;
+  int32 field_4 = 4;
+}
+
+message OutfitEquipColorsResponse {
+  string unknown1 = 1;
+  bool success = 2;
+}
+
+message OutfitEntityLookChangedEvent {
+  string outfit_uuid = 1;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook entity_look = 2;
+}
+
+message OutfitEquipResponse {
+  enum Error {
+    ERROR_COOLDOWN = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_INVALID_STATE = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_VALUE_4 = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfit = 1;
+  bool success = 2;
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitEquipResponse.Error error = 3;
+}
+
+message OutfitSaveResponse {
+  string unknown1 = 1;
+  bool unknown2 = 2;
+}
+
+message CosmeticInventoryPopObjectsResponse {
+  message Removed {
+    repeated int32 unknown1 = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticInventoryPopObjectsResponse.Removed> removed = 2;
+}
+
+message OutfitEquipObjectBestSlotResponse {
+  bool success = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot slot = 2;
+}
+
+message OutfitEquipOrnamentResponse {
+  bool success = 1;
+}
+
+message OutfitEquipRequest {
+  string unknown1 = 1;
+  string outfit_uuid = 2;
+  string unknown3 = 3;
+}
+
+message OutfitOpenDraftRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind outfit_kind = 1;
+}
+
+message OutfitsLoadedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfits = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.Outfit current = 2;
+}
+
+message CosmeticInventoryPopObjectsRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 1;
+  repeated int32 ids = 2;
+}
+
+message OutfitRemoveResponse {
+  bool success = 1;
+  bool unknown2 = 2;
+}
+
+message OutfitInvisibilityActivationResponse {
+  bool success = 1;
+}
+
+message OutfitUseRideColorsResponse {
+  bool success = 1;
+}
+
+message OutfitEquipFaceRequest {
+  int32 head_id = 1;
+  int32 unknown2 = 2;
+}
+
+message OutfitEquipBodyResponse {
+  int64 unknown1 = 1;
+  bool unknown2 = 2;
+  bool success = 3;
+}
+
+message OutfitEquipBodyRequest {
+  enum Unnamed_cuja {
+    UNNAMED_CUJA_VALUE_0 = 0;
+    UNNAMED_CUJA_VALUE_1 = 1;
+    UNNAMED_CUJA_VALUE_2 = 2;
+    UNNAMED_CUJA_VALUE_3 = 3;
+    UNNAMED_CUJA_VALUE_4 = 4;
+    UNNAMED_CUJA_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitEquipBodyRequest.Unnamed_cuja unknown1 = 1;
+  int32 body_id = 2;
+}
+
+message OutfitRefreshLookRequest {
+}
+
+message OutfitEquipColorsRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.ColorPalette color_palette = 1;
+}
+
+message OutfitRemoveRequest {
+  string outfit_uuid = 1;
+}
+
+message OutfitUseRideColorsRequest {
+  bool enable = 1;
+}
+
+message CosmeticInventoryAddObjectsRequest {
+  repeated int32 object_uids = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind unknown3 = 3;
+}
+
+message OutfitDraftResponse {
+  .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfit = 1;
+}
+
+message OutfitEquipFaceResponse {
+  bool success = 1;
+}
+
+message OutfitEquipObjectBestSlotRequest {
+  int32 item_id = 1;
+  int32 skin_id = 2;
+}
+
+message OutfitEquipObjectRequest {
+  int32 skin_id = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot slot = 3;
+  int32 item_id = 4;
+}
+
+message OutfitEquipTitleResponse {
+  bool success = 2;
+}
+
+message OutfitUpdateResponse {
+  bool success = 1;
+  bool unknown2 = 2;
+}
+
+message OutfitEquipOrnamentRequest {
+  int32 ornament_id = 1;
+}
+
+message OutfitEquipIdleRequest {
+  int32 idle_id = 1;
+}
+
+message OutfitInvisibilityActivationRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot object_slot = 1;
+  bool invisible = 2;
+}
+
+message OutfitEquipObjectResponse {
+  bool success = 1;
+}
+
+message CosmeticInventoriesLoadedEvent {
+  repeated int32 body_ids = 1;
+  repeated int32 idle_ids = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItem items = 3;
+  repeated int32 head_ids = 4;
+}
+
+message OutfitEquipIdleResponse {
+  bool unknown1 = 1;
+  bool success = 2;
+  int32 unknown3 = 3;
+}
+
+message OutfitDuplicateRequest {
+  string name = 1;
+  int32 pictogram_id = 2;
+  string outfit_uuid = 3;
+}
+
+message OutfitCreateEmptyRequest {
+  .com.ankama.dofus.server.game.protocol.cosmetic.ColorPalette color_palette = 1;
+  int32 pictogram_id = 2;
+  int32 head_id = 3;
+  int32 unknown5 = 5;
+  int32 unknown6 = 6;
+  int32 unknown7 = 7;
+  string name = 8;
+}
+
+message OutfitEquipAuraRequest {
+  int32 emote_id = 1;
+}
+
+message OutfitEquipTitleRequest {
+  int32 title_id = 1;
+  repeated int64 unknown2 = 2;
+  int32 unknown3 = 3;
+}
+
+message CosmeticInventoryAddedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectItem object = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 2;
+  repeated int32 unknown3 = 3;
+  repeated int32 unknown4 = 4;
+}
+
+message OutfitCreationResponse {
+  .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfit_created = 1;
+  bool success = 2;
+}
+
+message Outfit {
+  message SkinOutfit {
+    int32 skin_id = 1;
+    int32 unknown2 = 2;
+  }
+  int32 body_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook entity_look = 2;
+  string uuid = 3;
+  .com.ankama.dofus.server.game.protocol.cosmetic.ColorPalette color_palette = 4;
+  map<int32, .com.ankama.dofus.server.game.protocol.cosmetic.Outfit.SkinOutfit> objects = 5;
+  int32 title_id = 6;
+  int32 emote_id = 7;
+  int32 idle_id = 8;
+  string name = 9;
+  bool field_10 = 10;
+  int32 head_id = 12;
+  bool unknown13 = 13;
+  int32 icon_id = 14;
+  string last_modified = 15;
+  repeated .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot object_slots = 16;
+  int32 ornament_id = 17;
+}
+
+message OutfitEquipAuraResponse {
+  bool success = 1;
+}
+
+message CosmeticInventoryAddObjectsResponse {
+  map<int32, .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticInventoryAddObjectsResponseResult> results = 1;
+}
+
+message OutfitAuraChangedEvent {
+  int32 emote_id = 1;
+}

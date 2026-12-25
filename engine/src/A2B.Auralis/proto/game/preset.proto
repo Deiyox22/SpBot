@@ -1,0 +1,371 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.preset;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message PresetRenameResponse {
+  enum PresetRenameResult {
+    PRESET_RENAME_RESULT_SUCCESS = 0;
+    PRESET_RENAME_RESULT_PRESET_NOT_FOUND = 1;
+    PRESET_RENAME_RESULT_ERROR_NAME_SIZE = 2;
+    PRESET_RENAME_RESULT_UNKNOWN_ERROR = 3;
+    PRESET_RENAME_RESULT_FEATURE_DISABLED = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.preset.PresetRenameResponse.PresetRenameResult unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.preset.PresetRenameResponse.PresetRenameResult result = 2;
+}
+
+message PresetDeleteResponse {
+  bool is_success = 1;
+}
+
+message PresetSaveResponse {
+  bool is_success = 1;
+}
+
+message PresetUseRequest {
+  string preset_uuid = 1;
+  .com.ankama.dofus.server.game.protocol.common.PresetType preset_type = 2;
+}
+
+message PresetSetFavoriteResponse {
+  bool unknown1 = 1;
+  bool unknown3 = 3;
+}
+
+message ForgettableSpellPresetCreateResponse {
+  enum ForgettableSpellPresetCreateError {
+    FORGETTABLE_SPELL_PRESET_CREATE_ERROR_FEATURE_DISABLED = 0;
+    FORGETTABLE_SPELL_PRESET_CREATE_ERROR_MAX_QUANTITY = 1;
+    FORGETTABLE_SPELL_PRESET_CREATE_ERROR_INVALID_NAME_SIZE = 2;
+    FORGETTABLE_SPELL_PRESET_CREATE_ERROR_PRESET_NOT_FOUND = 3;
+    FORGETTABLE_SPELL_PRESET_CREATE_ERROR_UNKNOWN = 4;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo unknown1 = 1;
+    .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo unknown2 = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetCreateResponse.ForgettableSpellPresetCreateError forgettable_spell_preset_create_error = 1;
+    .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetCreateResponse.Success success = 3;
+  }
+}
+
+message CharacterPresetInfoRequest {
+  string preset_uuid = 1;
+}
+
+message PresetListEvent {
+  map<string, .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo> forgettable_spell_preset_infos = 1;
+  map<string, .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo> character_preset_infos = 2;
+}
+
+message PresetStatUpdateRequest {
+  enum Unnamed_cqoq {
+    UNNAMED_CQOQ_VALUE_0 = 0;
+    UNNAMED_CQOQ_VALUE_1 = 1;
+    UNNAMED_CQOQ_VALUE_2 = 2;
+    UNNAMED_CQOQ_VALUE_3 = 3;
+    UNNAMED_CQOQ_VALUE_4 = 4;
+    UNNAMED_CQOQ_VALUE_5 = 5;
+    UNNAMED_CQOQ_VALUE_6 = 6;
+    UNNAMED_CQOQ_VALUE_7 = 7;
+    UNNAMED_CQOQ_VALUE_8 = 8;
+  }
+  .com.ankama.dofus.server.game.protocol.preset.PresetStatUpdateRequest.Unnamed_cqoq unknown1 = 1;
+  string preset_uuid = 2;
+  map<int32, int32> stats = 3;
+}
+
+message ForgettableSpellPresetSetRequest {
+  string uuid = 1;
+  .com.ankama.dofus.server.game.protocol.preset.PresetOrigin origin = 2;
+}
+
+message ForgettableSpellPresetCreateRequest {
+  string name = 1;
+  int32 symbol_id = 2;
+  .com.ankama.dofus.server.game.protocol.preset.PresetOrigin origin = 3;
+}
+
+message SpellPositions {
+  repeated int32 positions = 1;
+}
+
+message PresetLook {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look_with_outfit = 1;
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look_without_outfit = 2;
+}
+
+message CharacterPresetCreateRequest {
+  int32 symbol_id = 1;
+  .com.ankama.dofus.server.game.protocol.preset.PresetOrigin origin = 2;
+  string name = 3;
+}
+
+message ForgettableSpellPresetInfoRequest {
+  string preset_uuid = 2;
+}
+
+message PresetSymbolUpdateRequest {
+  string preset_uuid = 2;
+  int32 symbol_id = 3;
+  .com.ankama.dofus.server.game.protocol.common.PresetType preset_type = 4;
+}
+
+message PresetSetFavoriteRequest {
+  string preset_uuid = 1;
+  bool is_favorite = 2;
+  .com.ankama.dofus.server.game.protocol.common.PresetType preset_type = 3;
+}
+
+message CharacterPresetResetRequest {
+  string uuid = 1;
+}
+
+message PresetItemUpdateEvent {
+  map<string, int32> unknown1 = 1;
+  bool unknown2 = 2;
+  map<string, int32> unknown3 = 3;
+  bool unknown4 = 4;
+  int32 item_uid = 5;
+}
+
+message ForgettableSpellInfo {
+  .com.ankama.dofus.server.game.protocol.preset.SpellPositions unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.preset.SpellPositions unknown3 = 3;
+  bool is_missing = 4;
+}
+
+message PresetEquipmentUpdateRequest {
+  message SetItem {
+    int32 item_uid = 2;
+    int32 position = 3;
+  }
+  message RemoveItem {
+    int32 position = 2;
+  }
+  message SetRide {
+  }
+  message RemoveRide {
+    repeated int64 unknown2 = 2;
+  }
+  string character_preset_uuid = 2;
+  oneof action {
+    .com.ankama.dofus.server.game.protocol.preset.PresetEquipmentUpdateRequest.RemoveItem remove_item = 3;
+    .com.ankama.dofus.server.game.protocol.preset.PresetEquipmentUpdateRequest.SetItem set_item = 4;
+  }
+}
+
+message CharacterPresetInfoResponse {
+  .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo info = 1;
+  bool is_success = 2;
+}
+
+message PresetUseResponse {
+  enum PresetUseResult {
+    PRESET_USE_RESULT_OK = 0;
+    PRESET_USE_RESULT_ERROR_COOLDOWN = 1;
+    PRESET_USE_RESULT_ERROR_BAD_PRESET_UUID = 2;
+    PRESET_USE_RESULT_ERROR_INVALID_STATE = 3;
+    PRESET_USE_RESULT_ERROR_UNKNOWN = 4;
+    PRESET_USE_RESULT_ERROR_INVALID_DATA = 5;
+    PRESET_USE_RESULT_MISSING_SPELLS = 6;
+  }
+  message MissingEquipments {
+    repeated int32 missing_item_gids = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.preset.PresetUseResponse.PresetUseResult preset_use_result = 1;
+    .com.ankama.dofus.server.game.protocol.preset.PresetUseResponse.MissingEquipments missing_equipments = 3;
+  }
+}
+
+message PresetSpellUpdateRequest {
+  enum PresetSpellUpdateTarget {
+    PRESET_SPELL_UPDATE_TARGET_CHARACTER = 0;
+    PRESET_SPELL_UPDATE_TARGET_FORGETTABLE_BASE = 1;
+    PRESET_SPELL_UPDATE_TARGET_FORGETTABLE_SPELL = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.preset.SpellPreset spell_preset = 2;
+  string preset_uuid = 3;
+  .com.ankama.dofus.server.game.protocol.preset.PresetSpellUpdateRequest.PresetSpellUpdateTarget target_value = 4;
+}
+
+message CharacterPresetSetResponse {
+  .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo unknown1 = 1;
+  bool is_success = 2;
+  .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo unknown3 = 3;
+}
+
+message ForgettableSpellPresetInfo {
+  string unknown1 = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellInfo> forgettable_spell_infos = 2;
+  int32 symbol_id = 3;
+  string unknown4 = 4;
+  string unknown5 = 5;
+  bool is_favorite = 6;
+  .com.ankama.dofus.server.game.protocol.preset.SpellPreset spell_preset = 7;
+}
+
+message CharacterPresetCurrentStateResponse {
+  .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo preset = 2;
+}
+
+message PresetSymbolUpdateResponse {
+  bool is_success = 1;
+}
+
+message PresetLineageUpdateRequest {
+  int32 lineage_id = 2;
+  string preset_uuid = 3;
+}
+
+message PresetSpellUpdateResponse {
+  bool is_success = 1;
+}
+
+message CharacterPresetResetResponse {
+  bool is_success = 2;
+  .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo preset_info = 3;
+}
+
+message ForgettableSpellPresetInfoResponse {
+  .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo info = 1;
+  bool is_success = 2;
+}
+
+message CharacterPresetCurrentStateRequest {
+  bool unknown1 = 1;
+}
+
+message PresetOutfitUpdateResponse {
+  .com.ankama.dofus.server.game.protocol.preset.PresetLook updated_look = 2;
+  bool is_success = 3;
+}
+
+message SpellPreset {
+  map<int32, .com.ankama.dofus.server.game.protocol.preset.SpellPositions> spell_positionses = 2;
+}
+
+message CharacterPresetSetRequest {
+  .com.ankama.dofus.server.game.protocol.preset.PresetOrigin origin = 1;
+  string uuid = 2;
+}
+
+message PresetOutfitUpdateRequest {
+  string preset_uuid = 1;
+  string outfit_uuid = 2;
+  map<int64, string> unknown3 = 3;
+}
+
+message CharacterPresetInfo {
+  int32 lineage_id = 1;
+  string name = 2;
+  int32 icon_id = 3;
+  string uuid = 4;
+  string outfit_uuid = 5;
+  .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo characteristics_info = 6;
+  map<int32, .com.ankama.dofus.server.game.protocol.common.EquipmentItem> equipment_items = 7;
+  .com.ankama.dofus.server.game.protocol.preset.SpellPreset spell_preset = 8;
+  .com.ankama.dofus.server.game.protocol.preset.PresetLook preset_look = 9;
+  string last_modification_date = 10;
+  bool is_favorite = 11;
+}
+
+message PresetStatUpdateResponse {
+  bool is_success = 2;
+  .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo characteristics_info = 3;
+}
+
+message ForgettableSpellPresetResetRequest {
+  string uuid = 1;
+}
+
+message PresetEquipmentUpdateResponse {
+  message EquipmentRefresh {
+    .com.ankama.dofus.server.game.protocol.preset.PresetLook preset_look = 2;
+    .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo characteristics_info = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.preset.PresetEquipmentUpdateResponse.EquipmentRefresh equipment_refresh_value = 1;
+  bool is_success = 3;
+}
+
+message ForgettableSpellPresetSetResponse {
+  .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo preset_info = 1;
+  bool is_success = 2;
+}
+
+message ForgettableSpellPresetResetResponse {
+  .com.ankama.dofus.server.game.protocol.preset.ForgettableSpellPresetInfo preset_info = 1;
+  bool is_success = 2;
+}
+
+message PresetRenameRequest {
+  string preset_uuid = 1;
+  string name = 2;
+  .com.ankama.dofus.server.game.protocol.common.PresetType preset_type = 3;
+}
+
+message PresetLineageUpdateResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.preset.SpellPreset spell_preset = 1;
+    .com.ankama.dofus.server.game.protocol.preset.PresetLook preset_look = 2;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.preset.PresetLineageUpdateResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.preset.PresetLineageUpdateResponse.Error error = 3;
+  }
+}
+
+message PresetOrigin {
+  message EmptyPreset {
+  }
+  message PlayerCopy {
+  }
+  message PresetClone {
+    string preset_uuid_to_clone = 1;
+  }
+  oneof origin {
+    .com.ankama.dofus.server.game.protocol.preset.PresetOrigin.PresetClone clone = 1;
+    .com.ankama.dofus.server.game.protocol.preset.PresetOrigin.EmptyPreset empty = 2;
+    .com.ankama.dofus.server.game.protocol.preset.PresetOrigin.PlayerCopy player = 3;
+  }
+}
+
+message CharacterPresetCreateResponse {
+  enum CharacterPresetCreateError {
+    CHARACTER_PRESET_CREATE_ERROR_MAX_QUANTITY = 0;
+    CHARACTER_PRESET_CREATE_ERROR_INVALID_NAME_SIZE = 1;
+    CHARACTER_PRESET_CREATE_ERROR_PRESET_NOT_FOUND = 2;
+    CHARACTER_PRESET_CREATE_ERROR_UNKNOWN = 3;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.preset.CharacterPresetInfo preset_info = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.preset.CharacterPresetCreateResponse.CharacterPresetCreateError character_preset_create_error = 2;
+    .com.ankama.dofus.server.game.protocol.preset.CharacterPresetCreateResponse.Success success = 3;
+  }
+}
+
+message PresetSaveRequest {
+  enum Unnamed_cqsb {
+    UNNAMED_CQSB_VALUE_0 = 0;
+    UNNAMED_CQSB_VALUE_1 = 1;
+    UNNAMED_CQSB_VALUE_2 = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.common.PresetType type = 1;
+  .com.ankama.dofus.server.game.protocol.preset.PresetSaveRequest.Unnamed_cqsb unknown2 = 2;
+  string uuid = 3;
+}
+
+message PresetDeleteRequest {
+  string preset_uuid = 1;
+  .com.ankama.dofus.server.game.protocol.common.PresetType preset_type = 2;
+}

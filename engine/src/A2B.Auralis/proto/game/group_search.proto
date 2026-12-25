@@ -1,0 +1,322 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.group.search;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum LobbyResult {
+  LOBBY_RESULT_VALUE_0 = 0;
+  LOBBY_RESULT_VALUE_1 = 1;
+  LOBBY_RESULT_INVALID_AUTHOR = 2;
+  LOBBY_RESULT_INVALID_TAGS = 3;
+  LOBBY_RESULT_INVALID_DESCRIPTION = 4;
+  LOBBY_RESULT_NOT_OWNED = 5;
+  LOBBY_RESULT_LOBBY_ALREADY_OWNED = 6;
+  LOBBY_RESULT_INVALID_GROUP_SIZE = 7;
+  LOBBY_RESULT_INVALID_ACTIVITY_TYPE = 8;
+  LOBBY_RESULT_DISABLED = 9;
+  LOBBY_RESULT_ALREADY_LOBBY_MEMBER = 10;
+  LOBBY_RESULT_PLAYER_DELAYED = 11;
+  LOBBY_RESULT_MUTED_AUTHOR = 12;
+  LOBBY_RESULT_ALREADY_APPLYING = 13;
+  LOBBY_RESULT_DUNGEON_NOT_FOUND = 14;
+  LOBBY_RESULT_MONSTER_NOT_FOUND = 15;
+  LOBBY_RESULT_MONSTER_NO_BOUNTY_QUEST = 16;
+  LOBBY_RESULT_INVALID_LEVEL = 17;
+  LOBBY_RESULT_INVALID_QUEST = 18;
+  LOBBY_RESULT_NOT_RAID_CAPTAIN = 19;
+  LOBBY_RESULT_INVALID_RAID = 20;
+  LOBBY_RESULT_DUNGEON_UNAVAILABLE = 21;
+  LOBBY_RESULT_LOBBY_FULL_WITH_PARTY_MEMBERS = 22;
+  LOBBY_RESULT_VALUE_23 = 23;
+}
+
+message FreeBlacklistedPlayerResponse {
+  enum Error {
+    ERROR_DISABLED = 0;
+    ERROR_INVALID_PLAYER = 1;
+    ERROR_NOT_OWNED = 2;
+  }
+  message FreePlayersResult {
+    repeated .com.ankama.dofus.server.game.protocol.group.search.FreeBlacklistedPlayerResponse.FreePlayerResult free_player_results = 1;
+  }
+  message FreePlayerResult {
+    bool unknown1 = 1;
+    bool unknown2 = 2;
+    string unknown3 = 3;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.group.search.FreeBlacklistedPlayerResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.group.search.FreeBlacklistedPlayerResponse.FreePlayersResult free_players_result = 3;
+  }
+}
+
+message LobbyListenStopResponse {
+}
+
+message LobbyLeaveRequest {
+  string lobby_uid = 1;
+}
+
+message LobbyListenStopRequest {
+}
+
+message OwnedLobby {
+  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation blacklisted_players = 1;
+  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation applicants = 2;
+  .com.ankama.dofus.server.game.protocol.group.search.Lobby lobby = 3;
+}
+
+message SubscribedLobby {
+  enum Status {
+    STATUS_REJECTED = 0;
+    STATUS_VALUE_1 = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.SubscribedLobby.Status unknown1 = 1;
+  string unknown2 = 2;
+  string unknown3 = 3;
+}
+
+message LobbyApplicationEvent {
+  string lobby_uid = 1;
+  bool unknown2 = 2;
+}
+
+message LobbyLeaveResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_DISABLED = 1;
+    RESULT_BLACKLISTED = 2;
+    RESULT_INVALID_PLAYER = 3;
+    RESULT_INVALID_ANNOUNCE = 4;
+    RESULT_NOT_IN_LOBBY = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyLeaveResponse.Result result = 1;
+}
+
+message LobbyApplyAnswerEvent {
+  string lobby_uid = 1;
+  bool accepted = 2;
+}
+
+message Lobby {
+  int32 group_size = 1;
+  string description = 2;
+  repeated int32 tag_ids = 4;
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation player_information = 5;
+  int32 type_id = 6;
+  int32 min_level = 7;
+  bool unknown8 = 8;
+  repeated int32 success_ids = 9;
+  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation player_informations = 10;
+  int32 activity_id = 12;
+  bool is_auto_join = 13;
+  bool unknown14 = 14;
+  string uid = 15;
+  string creation_date = 16;
+}
+
+message LobbyCreationRequest {
+  int32 type_id = 1;
+  string description = 2;
+  int32 group_size = 3;
+  bool is_auto_join = 4;
+  int32 activity_id = 5;
+  repeated int32 unknown6 = 6;
+  bool suspend_applications = 7;
+  int32 min_level = 8;
+  repeated int32 tag_ids = 9;
+  bool add_group_member = 10;
+}
+
+message LobbyMemberKickRequest {
+  string member_uid = 1;
+}
+
+message LobbyFilterCardRequest {
+  enum Tab {
+    TAB_WAITING = 0;
+    TAB_ACCEPTED = 1;
+    TAB_REJECTED = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyFilterCardRequest.Tab tab = 2;
+}
+
+message LobbyMemberKickResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_DISABLED = 1;
+    RESULT_NOT_OWNED = 2;
+    RESULT_NOT_IN_LOBBY = 3;
+    RESULT_VALUE_4 = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyMemberKickResponse.Result result = 2;
+}
+
+message LobbyListRequest {
+}
+
+message LobbyApplyReceivedEvent {
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation lobby_player_information = 1;
+}
+
+message LobbyMemberJoinedEvent {
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation lobby_player_information = 1;
+  string lobby_uid = 2;
+}
+
+message LobbyOwnedRequest {
+}
+
+message LobbyApplicantRemovedEvent {
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation lobby_player_information = 1;
+}
+
+message LobbyOwnedResponse {
+  .com.ankama.dofus.server.game.protocol.group.search.OwnedLobby owned_lobby = 1;
+}
+
+message LobbyDeletedEvent {
+  string lobby_uid = 1;
+}
+
+message LobbyDeletionResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_DISABLED = 1;
+    RESULT_INVALID_PLAYER = 2;
+    RESULT_NOT_AUTHOR = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyDeletionResponse.Result result = 1;
+}
+
+message LobbyEditionResponse {
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyResult result = 1;
+}
+
+message FreeBlacklistedPlayerRequest {
+  repeated string player_uids = 1;
+}
+
+message LobbyDeletionRequest {
+  string lobby_uid = 1;
+  string unknown2 = 2;
+}
+
+message LobbyCardInactiveWhileApplyingEvent {
+}
+
+message LobbyUpdatedEvent {
+  string description = 1;
+  string lobby_uid = 2;
+  repeated int32 tag_ids = 3;
+}
+
+message LobbyMemberLeftEvent {
+  string member_uid = 1;
+  string lobby_uid = 2;
+  string unknown3 = 3;
+}
+
+message LobbyApplyResponse {
+  enum Result {
+    RESULT_APPLIED = 0;
+    RESULT_ACCEPTED = 1;
+    RESULT_DISABLED = 2;
+    RESULT_INVALID_PLAYER = 3;
+    RESULT_INVALID_ANNOUNCE = 4;
+    RESULT_CRITERIA_NOT_MET = 5;
+    RESULT_LOBBY_FULL_APPLY = 6;
+    RESULT_LOBBY_FULL_MEMBER = 7;
+    RESULT_APPLY_COOLDOWN = 8;
+    RESULT_BLACKLISTED = 9;
+    RESULT_ALREADY_APPLYING = 10;
+    RESULT_PLAYER_FULL_APPLY = 11;
+    RESULT_ALREADY_LOBBY_MEMBER = 12;
+    RESULT_ALREADY_LOBBY_OWNER = 13;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyApplyResponse.Result result = 1;
+}
+
+message LobbyApplyAnswerResponse {
+  enum Result {
+    RESULT_REJECTED = 0;
+    RESULT_ACCEPTED = 1;
+    RESULT_DISABLED = 2;
+    RESULT_NOT_OWNED = 3;
+    RESULT_LOBBY_FULL = 4;
+    RESULT_NOT_APPLICANT = 5;
+    RESULT_INVALID_PLAYER = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyApplyAnswerResponse.Result result = 1;
+}
+
+message LobbyCreationResponse {
+  .com.ankama.dofus.server.game.protocol.group.search.LobbyResult result = 1;
+  repeated int64 not_added_party_member_ids = 2;
+  .com.ankama.dofus.server.game.protocol.group.search.Lobby lobby = 4;
+}
+
+message LobbyApplyRequest {
+  string lobby_uid = 1;
+}
+
+message LobbyListResponse {
+  enum Error {
+    ERROR_DISABLED = 0;
+    ERROR_LOCKED = 1;
+    ERROR_INVALID_PLAYER = 2;
+  }
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.group.search.SubscribedLobby subscribed_lobbies = 1;
+    repeated .com.ankama.dofus.server.game.protocol.group.search.Lobby lobbies = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.group.search.LobbyListResponse.Error error = 2;
+    .com.ankama.dofus.server.game.protocol.group.search.LobbyListResponse.Success success = 4;
+  }
+}
+
+message LobbyBlacklistFreeEvent {
+  string lobby_uid = 1;
+}
+
+message LobbyEditionRequest {
+  repeated int32 tag_ids = 2;
+  string description = 3;
+}
+
+message LobbyPlayerInformation {
+  string application_date_string = 1;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
+  int32 breed = 3;
+  string uid = 4;
+  int64 character_id = 5;
+  int32 level = 6;
+  string name = 7;
+}
+
+message LobbyApplyAnswerRequest {
+  bool accept = 1;
+  string unknown2 = 2;
+  string player_uid = 3;
+  int64 unknown4 = 4;
+}
+
+message LobbyFilteredCardResponse {
+  message Success {
+    repeated string field_1 = 1;
+  }
+  message Failed {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.group.search.LobbyFilteredCardResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.group.search.LobbyFilteredCardResponse.Failed failed = 2;
+  }
+}
+
+message LobbyKickedEvent {
+  string lobby_uid = 1;
+}

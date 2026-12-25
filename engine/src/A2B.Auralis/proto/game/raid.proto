@@ -1,0 +1,707 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.raid;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum RunningRaidParticipantState {
+  RUNNING_RAID_PARTICIPANT_STATE_LEFT_RAID = 0;
+  RUNNING_RAID_PARTICIPANT_STATE_OFFLINE = 1;
+  RUNNING_RAID_PARTICIPANT_STATE_IN_FIGHT = 2;
+  RUNNING_RAID_PARTICIPANT_STATE_ONLINE = 3;
+}
+
+message RaidLadderStopListeningResponse {
+  int64 unknown1 = 1;
+}
+
+message RunningRaidUpdatedEvent {
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidState running_raid_state = 1;
+  string raid_id = 3;
+}
+
+message RunningRaidRestartedEvent {
+  string raid_id = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaid running_raid = 3;
+}
+
+message RunningRaidState {
+  message GoalState {
+    message Valid {
+    }
+    message Invalid {
+    }
+    message Count {
+      int32 progress = 1;
+    }
+    oneof content {
+      .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Count count = 1;
+      .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Valid valid = 2;
+      .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Invalid invalid = 3;
+    }
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState> goal_states = 1;
+  int32 lives = 2;
+  map<int32, int32> variables = 3;
+  int32 score = 4;
+}
+
+message RaidLadderEntry {
+  int32 score = 2;
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidLadderCharacter raid_ladder_characters = 3;
+  int64 duration = 4;
+  int32 rank = 6;
+  .com.ankama.dofus.server.game.protocol.raid.RaidGuild raid_guild = 7;
+}
+
+message RaidStartCanceledEvent {
+  message ParticipantRefused {
+    .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_information = 1;
+  }
+  message MissingAnswers {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  message DisconnectedParticipants {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  message SubscriptionsMissing {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  message FailedToStartRaid {
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.SubscriptionsMissing subscriptions_missing = 1;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.FailedToStartRaid failed_to_start_raid = 2;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.DisconnectedParticipants disconnected_participants = 3;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.MissingAnswers missing_answers = 4;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.ParticipantRefused participant_refused = 5;
+  }
+}
+
+message RaidActiveEvent {
+  .com.ankama.dofus.server.game.protocol.raid.RaidActive raid_active = 1;
+}
+
+message RaidLadderRewardsObtainedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidLadderReward raid_ladder_rewards = 1;
+}
+
+message RaidCharacterUpdateStatusEvent {
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus character_status = 1;
+  string participant_id = 2;
+  string raid_id = 3;
+}
+
+message RunningRaidRestartRequest {
+}
+
+message RunningRaidCaptainUpdatedEvent {
+  string unknown1 = 1;
+  string raid_id = 2;
+  string captain_id = 3;
+}
+
+message RaidUpdateCaptainRequest {
+  string captain_id = 1;
+  string raid_id = 2;
+}
+
+message RaidUpdateDescriptionResponse {
+  enum Unnamed_cqfx {
+    UNNAMED_CQFX_VALUE_0 = 0;
+    UNNAMED_CQFX_VALUE_1 = 1;
+    UNNAMED_CQFX_VALUE_2 = 2;
+    UNNAMED_CQFX_VALUE_3 = 3;
+    UNNAMED_CQFX_VALUE_4 = 4;
+    UNNAMED_CQFX_VALUE_5 = 5;
+    UNNAMED_CQFX_VALUE_6 = 6;
+    UNNAMED_CQFX_VALUE_7 = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidUpdateDescriptionResponse.Unnamed_cqfx unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidUpdateDescriptionResponse.Unnamed_cqfx unknown3 = 3;
+}
+
+message RunningRaidParticipantsHealthUpdatedEvent {
+  string raid_id = 1;
+  map<string, int32> participant_healths = 2;
+}
+
+message GuildRaidShowResponse {
+  enum Error {
+    ERROR_GUILD_REQUIRED = 0;
+  }
+  message Success {
+    map<string, .com.ankama.dofus.server.game.protocol.raid.RaidStarting> raid_startings = 1;
+    map<string, .com.ankama.dofus.server.game.protocol.raid.RaidFinished> raid_finished = 3;
+    map<string, .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution> raid_in_constitutions = 4;
+    map<string, .com.ankama.dofus.server.game.protocol.raid.RaidInProgress> raid_in_progresses = 5;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.raid.GuildRaidShowResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.raid.GuildRaidShowResponse.Error error = 2;
+  }
+}
+
+message RaidRemovePlayerFromBlockListRequest {
+  string field_1 = 1;
+  string field_2 = 2;
+}
+
+message RaidGuild {
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 1;
+  string name = 2;
+  string guild_id = 3;
+}
+
+message RaidJoinRequest {
+  int32 group_id = 1;
+  int32 unknown2 = 2;
+  string raid_id = 3;
+}
+
+message PlayerRaidShowAndListenRequest {
+}
+
+message RaidInvitationAnswerRequest {
+  bool is_accepted = 1;
+}
+
+message RunningRaidFinishedEvent {
+  enum RewardState {
+    REWARD_STATE_VALUE_0 = 0;
+    REWARD_STATE_TO_CLAIM = 1;
+    REWARD_STATE_VALUE_2 = 2;
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RunningRaidFinishedEvent.RewardState> rewards = 1;
+  int64 duration = 3;
+  int32 score = 4;
+  bool is_new_high_score = 5;
+  repeated int32 validated_goals = 6;
+}
+
+message RaidJoinResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_GUILD_REQUIRED = 1;
+    RESULT_NO_RAID_IN_CONSTITUTION = 2;
+    RESULT_INVALID_GROUP = 3;
+    RESULT_RAID_OR_GROUP_FULL = 4;
+    RESULT_IS_IN_BLOCK_LIST = 5;
+    RESULT_ALREADY_IN_RAID = 6;
+    RESULT_IS_IN_ANOTHER_RAID = 7;
+    RESULT_VALUE_8 = 8;
+    RESULT_RAID_IS_STARTING = 9;
+    RESULT_SUBSCRIPTION_REQUIRED = 10;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidJoinResponse.Result unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidJoinResponse.Result error = 2;
+}
+
+message RunningRaidParticipantStateUpdatedEvent {
+  string participant_id = 1;
+  string raid_id = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidParticipantState state = 4;
+}
+
+message RaidLadderUpdatedEvent {
+  int32 guild_raid_id = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry raid_ladder_entry = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RaidLadder raid_ladder = 3;
+}
+
+message RunningRaid {
+  message Participant {
+    .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 1;
+    int32 health = 2;
+    int32 group_id = 3;
+    .com.ankama.dofus.server.game.protocol.raid.RunningRaidParticipantState state = 4;
+  }
+  string end_date = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidState state = 2;
+  string captain_id = 3;
+  int32 guild_raid_id = 4;
+  map<string, .com.ankama.dofus.server.game.protocol.raid.RunningRaid.Participant> participants = 5;
+}
+
+message RaidRemoveParticipantResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_REQUIRE_RAID = 1;
+    RESULT_RAID_IN_PROGRESS = 2;
+    RESULT_NOT_CAPTAIN = 3;
+    RESULT_TARGET_NOT_IN_RAID = 4;
+    RESULT_RAID_IS_STARTING = 5;
+    RESULT_VALUE_6 = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidRemoveParticipantResponse.Result error = 1;
+}
+
+message RaidNote {
+  message Author {
+    int64 field_1 = 1;
+    string name = 2;
+  }
+  string date = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidNote.Author author = 3;
+  string content = 4;
+}
+
+message PlayerRaidStopListeningRequest {
+}
+
+message RunningRaidRestartResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NOT_IN_RAID = 1;
+    RESULT_IMPOSSIBLE_FOR_THIS_RAID = 2;
+    RESULT_NOT_CAPTAIN = 3;
+    RESULT_RESTART_FAILED = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidRestartResponse.Result error = 1;
+}
+
+message RunningRaidLeaveRequest {
+}
+
+message RaidStartedEvent {
+  .com.ankama.dofus.server.game.protocol.common.PartyWarning party_warning = 1;
+  int32 raid_id = 2;
+  string answer_deadline = 3;
+}
+
+message RaidMoveGroupRequest {
+  int32 field_2 = 2;
+}
+
+message RaidLadderResetEvent {
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> raid_ladders = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> raid_ladder_entries = 2;
+}
+
+message RaidStartRequest {
+}
+
+message RaidRemovePlayerFromBlockListResponse {
+  enum Unnamed_cqhr {
+    UNNAMED_CQHR_VALUE_0 = 0;
+    UNNAMED_CQHR_VALUE_1 = 1;
+    UNNAMED_CQHR_VALUE_2 = 2;
+    UNNAMED_CQHR_VALUE_3 = 3;
+    UNNAMED_CQHR_VALUE_4 = 4;
+    UNNAMED_CQHR_VALUE_5 = 5;
+    UNNAMED_CQHR_VALUE_6 = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidRemovePlayerFromBlockListResponse.Unnamed_cqhr unknown1 = 1;
+}
+
+message RaidParticipant {
+  enum Unnamed_cqhu {
+    UNNAMED_CQHU_VALUE_0 = 0;
+    UNNAMED_CQHU_VALUE_1 = 1;
+    UNNAMED_CQHU_VALUE_2 = 2;
+    UNNAMED_CQHU_VALUE_3 = 3;
+    UNNAMED_CQHU_VALUE_4 = 4;
+    UNNAMED_CQHU_VALUE_5 = 5;
+    UNNAMED_CQHU_VALUE_6 = 6;
+    UNNAMED_CQHU_VALUE_7 = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_information = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidParticipant.Unnamed_cqhu unknown2 = 2;
+  bool is_captain = 3;
+  bool is_guest = 4;
+  int32 group_id = 5;
+}
+
+message RunningRaidUpdateCaptainRequest {
+  string captain_id = 1;
+}
+
+message RaidLeaveResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_REQUIRE_RAID = 1;
+    RESULT_IMPOSSIBLE_WHILE_CAPTAIN = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidLeaveResponse.Result result = 1;
+}
+
+message GuildRaidShowRequest {
+}
+
+message RaidInvitationResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_REQUIRE_RAID = 1;
+    RESULT_RAID_FULL = 2;
+    RESULT_TARGET_NOT_FOUND = 3;
+    RESULT_TARGET_IS_OCCUPIED = 4;
+    RESULT_TARGET_HAS_RAID = 5;
+    RESULT_INVITATION_IMPOSSIBLE_FOR_EXTERN = 6;
+    RESULT_NO_RAID_IN_CONSTITUTION = 7;
+    RESULT_TARGET_IS_IN_YOUR_RAID = 8;
+    RESULT_TARGET_IS_BLOCKED = 9;
+    RESULT_TARGET_IS_DISCONNECTED = 10;
+    RESULT_TARGET_SUBSCRIPTION_REQUIRED = 11;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidInvitationResponse.Result result = 1;
+}
+
+message ShowAndListenRunningRaidResponse {
+  enum Result {
+    RESULT_VALUE_0 = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.raid.RunningRaid running_raid = 1;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.raid.ShowAndListenRunningRaidResponse.Result result = 1;
+    .com.ankama.dofus.server.game.protocol.raid.ShowAndListenRunningRaidResponse.Success success = 2;
+  }
+}
+
+message RaidStartAnswerResponse {
+  enum Result {
+    RESULT_VALUE_0 = 0;
+    RESULT_OCCUPIED_CANNOT_ACCEPT = 1;
+    RESULT_VALUE_2 = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidStartAnswerResponse.Result result = 2;
+}
+
+message StopListeningRunningRaidRequest {
+}
+
+message RunningRaidFinishResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NOT_IN_RAID = 1;
+    RESULT_IMPOSSIBLE_FOR_THIS_RAID = 2;
+    RESULT_NOT_CAPTAIN = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidFinishResponse.Result result = 1;
+}
+
+message RunningRaidLeaveResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NOT_IN_RAID = 1;
+    RESULT_TARGET_IS_OCCUPIED = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidLeaveResponse.Result result = 1;
+}
+
+message RaidLadderShowAndListenRequest {
+}
+
+message RaidLadderReward {
+  string unknown1 = 1;
+  int32 unknown2 = 2;
+  map<int32, int32> unknown3 = 3;
+  repeated int32 unknown4 = 4;
+  repeated int32 unknown5 = 5;
+}
+
+message RaidInvitationAnswerResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NO_PENDING_INVITATION = 1;
+    RESULT_RAID_FULL = 2;
+    RESULT_ALREADY_IN_RAID = 3;
+    RESULT_NO_RAID_IN_CONSTITUTION = 4;
+    RESULT_IS_IN_BLOCK_LIST = 5;
+    RESULT_VALUE_6 = 6;
+    RESULT_RAID_IS_STARTING = 7;
+    RESULT_SUBSCRIPTION_REQUIRED = 8;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidInvitationAnswerResponse.Result result = 1;
+  .com.ankama.dofus.server.game.protocol.raid.RaidActive raid_active = 2;
+}
+
+message RaidPurchaseResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_UNKNOWN_RAID = 1;
+    RESULT_MISSING_RIGHT = 2;
+    RESULT_NOT_ENOUGH_MONEY = 3;
+    RESULT_CAPTAIN_HAS_ACTIVE_RAID = 4;
+    RESULT_INVALID_GROUP = 5;
+    RESULT_GUILD_REQUIRED = 6;
+    RESULT_VALUE_7 = 7;
+    RESULT_RAID_DEACTIVATED = 8;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidPurchaseResponse.Result result = 1;
+}
+
+message RaidMoveGroupResponse {
+  enum Unnamed_cqjg {
+    UNNAMED_CQJG_VALUE_0 = 0;
+    UNNAMED_CQJG_VALUE_1 = 1;
+    UNNAMED_CQJG_VALUE_2 = 2;
+    UNNAMED_CQJG_VALUE_3 = 3;
+    UNNAMED_CQJG_VALUE_4 = 4;
+    UNNAMED_CQJG_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidMoveGroupResponse.Unnamed_cqjg unknown1 = 1;
+}
+
+message RaidStartResponse {
+  enum Error {
+    ERROR_NONE = 0;
+    ERROR_NO_RAID_IN_CONSTITUTION = 1;
+    ERROR_MISSING_CAPTAIN = 2;
+    ERROR_MALFORMED_RAID = 3;
+    ERROR_NOT_CAPTAIN = 4;
+    ERROR_RAID_DEACTIVATED = 5;
+    ERROR_NOT_MEMBER = 6;
+    ERROR_SUBSCRIPTIONS_MISSING = 7;
+  }
+  message Success {
+    string unknown1 = 1;
+    string unknown2 = 2;
+  }
+  message DisconnectedParticipants {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  message SubscriptionsMissing {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  message RemoteParticipants {
+    repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.SubscriptionsMissing subscriptions_missing = 1;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.Error error = 2;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.RemoteParticipants remote_participants = 3;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.DisconnectedParticipants disconnected_participants = 4;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.Success success = 5;
+  }
+}
+
+message RaidLadderShowAndListenResponse {
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> last_week_ladder_entries = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> current_week_ladder_entries = 2;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> last_week_ladders = 3;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> current_week_ladders = 4;
+}
+
+message RunningRaidUpdateCaptainResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NOT_IN_RAID = 1;
+    RESULT_NOT_CAPTAIN = 2;
+    RESULT_TARGET_IS_DISCONNECTED = 3;
+    RESULT_TARGET_HAS_LEFT_RAID = 4;
+    RESULT_INVALID_TARGET = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaidUpdateCaptainResponse.Result result = 1;
+}
+
+message PlayerRaidShowAndListenResponse {
+  message Finished {
+    .com.ankama.dofus.server.game.protocol.raid.RaidFinished raid_finished = 1;
+    .com.ankama.dofus.server.game.protocol.raid.RaidGuild raid_guild = 2;
+  }
+  message RaidResult {
+    int32 high_score = 1;
+    repeated int32 unlocked_rewards = 2;
+  }
+  message ClaimedRewards {
+    repeated int32 reward_ids = 1;
+    int32 guild_raid_id = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidActive raid_active = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.PlayerRaidShowAndListenResponse.RaidResult> raid_results = 2;
+  map<string, .com.ankama.dofus.server.game.protocol.raid.PlayerRaidShowAndListenResponse.Finished> finished = 4;
+  .com.ankama.dofus.server.game.protocol.raid.PlayerRaidShowAndListenResponse.ClaimedRewards claimed_rewards = 5;
+}
+
+message RaidStartAnswerRequest {
+  bool accepted = 2;
+}
+
+message RaidInConstitution {
+  repeated .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_informations = 1;
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidParticipant raid_participants = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RaidNote raid_note = 3;
+  int32 raid_id = 4;
+}
+
+message RaidPurchasedEvent {
+  .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution raid_in_constitution = 1;
+  string raid_uuid = 2;
+}
+
+message RaidUpdatedEvent {
+  string raid_uuid = 2;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution raid_in_constitution = 1;
+    .com.ankama.dofus.server.game.protocol.raid.RaidInProgress raid_in_progress = 3;
+    .com.ankama.dofus.server.game.protocol.raid.RaidFinished raid_finished = 4;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStarting raid_starting = 5;
+  }
+}
+
+message RaidClaimRewardResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_NO_REWARD_TO_CLAIM = 1;
+    RESULT_REWARDS_ALREADY_CLAIMED = 2;
+    RESULT_INVALID_RAID = 3;
+    RESULT_INVENTORY_FULL = 4;
+    RESULT_SUBSCRIPTION_REQUIRED = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidClaimRewardResponse.Result result = 1;
+}
+
+message RaidLeaveRequest {
+}
+
+message RaidClaimRewardsRequest {
+  int32 raid_id = 2;
+}
+
+message RaidInactiveEvent {
+}
+
+message OptionalPlayerInformation {
+  message Unknown {
+    string uid = 2;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation.Unknown unknown = 3;
+    .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 4;
+  }
+}
+
+message RaidInvitationEvent {
+  .com.ankama.dofus.server.game.protocol.raid.RaidGuild raid_guild = 1;
+  .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 2;
+  int32 raid_id = 3;
+}
+
+message RaidKickParticipantRequest {
+  string participant_id = 1;
+  bool field_2 = 2;
+  string raid_uuid = 3;
+}
+
+message PlayerRaidStopListeningResponse {
+}
+
+message RaidPendingRewardEvent {
+  repeated int32 raid_ids = 1;
+}
+
+message RaidUpdateDescriptionRequest {
+  string description = 2;
+  string raid_uuid = 3;
+}
+
+message RaidInvitationRequest {
+  int64 player_id = 1;
+}
+
+message ShowAndListenRunningRaidRequest {
+  string raid_uuid = 1;
+}
+
+message RaidLadderStopListeningRequest {
+  map<string, string> unknown1 = 1;
+}
+
+message RunningRaidFinishRequest {
+}
+
+message RaidPurchaseRequest {
+  int32 group_id = 1;
+  int32 raid_id = 2;
+}
+
+message PlayerInformation {
+  int64 player_id = 1;
+  int32 level = 2;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 3;
+  int32 breed = 4;
+  string unknown5 = 5;
+  string uid = 6;
+  string player_name = 7;
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus character_status = 8;
+}
+
+message RaidStarting {
+  repeated string ready_participant_ids = 1;
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidParticipant raid_participants = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RaidNote raid_note = 3;
+  string start_date = 4;
+  int32 guild_raid_id = 5;
+}
+
+message RaidInProgress {
+  int32 guild_raid_id = 1;
+  string field_2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidParticipant raid_participants = 3;
+  .com.ankama.dofus.server.game.protocol.raid.RaidNote raid_note = 4;
+}
+
+message StopListeningRunningRaidResponse {
+}
+
+message RaidFinished {
+  int64 final_time = 1;
+  bool unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidParticipant raid_participants = 3;
+  .com.ankama.dofus.server.game.protocol.raid.RaidNote raid_note = 4;
+  int32 guild_raid_id = 5;
+  repeated int32 validated_goals = 6;
+  string field_7 = 7;
+  int32 final_score = 8;
+}
+
+message RaidLadderCharacter {
+  bool unknown1 = 1;
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 3;
+  string unknown4 = 4;
+  bool unknown5 = 5;
+  int32 unknown6 = 6;
+}
+
+message RaidActive {
+  .com.ankama.dofus.server.game.protocol.raid.RaidGuild raid_guild = 1;
+  string raid_uid = 3;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution raid_in_constitution = 2;
+    .com.ankama.dofus.server.game.protocol.raid.RaidStarting raid_starting = 4;
+    .com.ankama.dofus.server.game.protocol.raid.RaidInProgress raid_in_progress = 5;
+  }
+}
+
+message RunningRaidJoinedEvent {
+  .com.ankama.dofus.server.game.protocol.raid.RunningRaid running_raid = 1;
+  string raid_id = 2;
+}
+
+message RaidUpdateCaptainResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_GUILD_REQUIRED = 1;
+    RESULT_RAID_NOT_FOUND = 2;
+    RESULT_NOT_CAPTAIN_AND_MISSING_RIGHT = 3;
+    RESULT_EXTERN_CANNOT_BE_CAPTAIN = 4;
+    RESULT_TARGET_NOT_IN_RAID = 5;
+    RESULT_TARGET_IS_ALREADY_CAPTAIN = 6;
+    RESULT_RAID_IS_STARTING = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.raid.RaidUpdateCaptainResponse.Result error = 1;
+}
+
+message RaidLadder {
+  repeated .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry entries = 1;
+  int32 participants_count = 3;
+  int32 unknown4 = 4;
+}

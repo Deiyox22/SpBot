@@ -1,0 +1,414 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.party;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum PartyMemberInFightCause {
+  PARTY_MEMBER_IN_FIGHT_CAUSE_UNKNOWN = 0;
+  PARTY_MEMBER_IN_FIGHT_CAUSE_MONSTER_ATTACK = 1;
+  PARTY_MEMBER_IN_FIGHT_CAUSE_PLAYER_ATTACK = 2;
+  PARTY_MEMBER_IN_FIGHT_CAUSE_MEMBER_ATTACKED_PLAYERS = 3;
+  PARTY_MEMBER_IN_FIGHT_CAUSE_MEMBER_CHALLENGE = 4;
+}
+
+enum PartyType {
+  PARTY_TYPE_UNDEFINED = 0;
+  PARTY_TYPE_CLASSICAL = 1;
+  PARTY_TYPE_ARENA = 2;
+}
+
+message PartyInvitationCancelledEvent {
+  int64 guest_id = 1;
+  int32 party_id = 3;
+  int64 canceller_id = 4;
+}
+
+message AutoFollowActivationRequest {
+}
+
+message FightAutoReadyActivationResponse {
+  enum FightAutoReadyActivationResult {
+    FIGHT_AUTO_READY_ACTIVATION_RESULT_SUCCESS = 0;
+    FIGHT_AUTO_READY_ACTIVATION_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.FightAutoReadyActivationResponse.FightAutoReadyActivationResult result_value = 1;
+}
+
+message PartyRestrictedEvent {
+  int32 party_id = 1;
+  bool restricted = 2;
+}
+
+message PartyNewMemberEvent {
+  int32 party_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.Character member = 2;
+}
+
+message FightAutoJoinDeactivatedResponse {
+  enum FightAutoJoinDeactivatedResult {
+    FIGHT_AUTO_JOIN_DEACTIVATED_RESULT_SUCCESS = 0;
+    FIGHT_AUTO_JOIN_DEACTIVATED_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.FightAutoJoinDeactivatedResponse.FightAutoJoinDeactivatedResult unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.party.FightAutoJoinDeactivatedResponse.FightAutoJoinDeactivatedResult result = 2;
+}
+
+message PartyGuest {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.PartyEntity entities = 2;
+  int64 player_id = 3;
+  string name = 4;
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 5;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 6;
+  int32 breed = 7;
+  int64 inviter_id = 8;
+}
+
+message FightAutoJoinActivationResponse {
+  enum FightAutoJoinActivationResult {
+    FIGHT_AUTO_JOIN_ACTIVATION_RESULT_SUCCESS = 0;
+    FIGHT_AUTO_JOIN_ACTIVATION_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.FightAutoJoinActivationResponse.FightAutoJoinActivationResult result_value = 1;
+}
+
+message PartyInvitationCancelledForGuestEvent {
+  int64 canceller_id = 1;
+  int32 party_id = 2;
+}
+
+message AutoFollowDeactivatedEvent {
+  int64 player_id = 1;
+}
+
+message PartyMemberInFightEvent {
+  int64 member_account_id = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyMemberInFightCause reason = 2;
+  string member_name = 3;
+  .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates standard_fight_map = 4;
+  int32 unknown5 = 5;
+  int32 fight_id = 6;
+  int64 member_id = 7;
+  int32 time_before_start = 8;
+}
+
+message PartyNameSetErrorEvent {
+  enum PartyNameError {
+    PARTY_NAME_ERROR_UNDEFINED_ERROR = 0;
+    PARTY_NAME_ERROR_INVALID = 1;
+    PARTY_NAME_ERROR_ALREADY_USED = 2;
+    PARTY_NAME_ERROR_UNALLOWED_RIGHTS = 3;
+    PARTY_NAME_ERROR_UNALLOWED_NOW = 4;
+  }
+  int32 party_id = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyNameSetErrorEvent.PartyNameError result = 2;
+}
+
+message PartyPledgeLoyaltyRequest {
+  int32 party_id = 1;
+  bool loyal = 2;
+  int32 unknown3 = 3;
+}
+
+message PartyDeletedEvent {
+  int32 party_id = 2;
+}
+
+message PartyKickEndedEvent {
+  enum Result {
+    RESULT_FAVORABLE = 0;
+    RESULT_NOT_FAVORABLE = 1;
+    RESULT_EXPIRED = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.party.PartyKickEndedEvent.Result result = 1;
+  int64 kicked_id = 2;
+}
+
+message PartyInvitationCancelRequest {
+  int32 party_id = 1;
+  int32 unknown2 = 2;
+  int64 player_id = 3;
+}
+
+message PartyKickRefuseRequest {
+}
+
+message FightAutoJoinActivationRequest {
+}
+
+message PartyMemberUpdateLightEvent {
+  int32 companion_index = 1;
+  int32 unknown2 = 2;
+  int64 player_id = 3;
+  int32 party_id = 4;
+  .com.ankama.dofus.server.game.protocol.common.PartyUpdateCommonsInformation commons_information = 5;
+}
+
+message PartyKickOnCooldownEvent {
+  int64 cooldown = 1;
+}
+
+message FightAutoJoinDeactivationRequest {
+}
+
+message PartyInvitationDetailsRequest {
+  int32 unknown1 = 1;
+  int32 party_id = 2;
+}
+
+message PartyMemberUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.Character member = 2;
+  int32 party_id = 3;
+}
+
+message AutoFollowActivationResponse {
+  enum AutoFollowActivationResult {
+    AUTO_FOLLOW_ACTIVATION_RESULT_SUCCESS = 0;
+    AUTO_FOLLOW_ACTIVATION_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.AutoFollowActivationResponse.AutoFollowActivationResult result_value = 2;
+}
+
+message FightAutoReadyDeactivatedEvent {
+  int64 player_id = 1;
+}
+
+message PartyFollowStatusUpdateEvent {
+  bool followed = 1;
+  bool unknown2 = 2;
+  int64 player_id = 3;
+  int32 party_id = 4;
+  bool success = 5;
+}
+
+message PartyLocateMembersRequest {
+  int32 unknown1 = 1;
+  repeated string unknown2 = 2;
+  int32 unknown3 = 3;
+}
+
+message LeaderFollowUpdateRequest {
+  bool enabled = 1;
+}
+
+message FightAutoJoinActivatedEvent {
+  int64 player_id = 1;
+}
+
+message PartyNewGuestEvent {
+  int32 party_id = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyGuest guest = 2;
+}
+
+message LeaderTeleportationEvent {
+  bool unknown1 = 1;
+  .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates map = 2;
+  .com.ankama.dofus.server.game.protocol.common.Teleporter unknown3 = 3;
+  int64 unknown4 = 4;
+}
+
+message PartyLeaderUpdateEvent {
+  int32 party_id = 1;
+  int64 party_leader_id = 2;
+}
+
+message PartyInvitationDetailsEvent {
+  string from_player_name = 1;
+  int64 from_player_id = 2;
+  int32 party_id = 3;
+  repeated .com.ankama.dofus.server.game.protocol.party.PartyGuest guests = 4;
+  string party_name = 5;
+  .com.ankama.dofus.server.game.protocol.party.PartyType party_type = 6;
+  int64 leader_id = 7;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character members = 8;
+}
+
+message PartyJoinEvent {
+  message Dungeon {
+    int32 dungeon_id = 1;
+    int64 field_2 = 2;
+  }
+  int32 max_participants = 1;
+  string party_name = 2;
+  int32 party_id = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character members = 4;
+  bool restricted = 5;
+  repeated .com.ankama.dofus.server.game.protocol.party.PartyGuest guests = 6;
+  .com.ankama.dofus.server.game.protocol.party.PartyJoinEvent.Dungeon dungeon = 7;
+  int64 leader_id = 8;
+  .com.ankama.dofus.server.game.protocol.party.PartyType party_type = 9;
+}
+
+message PartyMemberRemoveEvent {
+  int64 unknown1 = 1;
+  int32 party_id = 2;
+  int64 member_id = 3;
+}
+
+message PartyStopFollowMemberRequest {
+  int32 party_id = 1;
+  int64 unknown2 = 2;
+  int64 player_id = 3;
+}
+
+message FightAutoReadyActivatedEvent {
+  int64 unknown1 = 1;
+  int64 player_id = 2;
+}
+
+message AutoFollowDeactivationRequest {
+}
+
+message PartyNameUpdateEvent {
+  int32 party_id = 2;
+  string name = 4;
+}
+
+message FightAutoReadyDeactivationRequest {
+}
+
+message FightAutoReadyActivationRequest {
+}
+
+message PartyInvitationRefusedEvent {
+  int32 party_id = 1;
+  int64 guest_id = 2;
+}
+
+message PartyInvitationRefuseRequest {
+  int32 party_id = 1;
+}
+
+message PartyPendingKickEvent {
+  int64 duration = 1;
+  repeated bool votes = 2;
+  int64 kicked_id = 3;
+}
+
+message AutoFollowDeactivationResponse {
+  enum AutoFollowDeactivationResult {
+    AUTO_FOLLOW_DEACTIVATION_RESULT_SUCCESS = 0;
+    AUTO_FOLLOW_DEACTIVATION_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.AutoFollowDeactivationResponse.AutoFollowDeactivationResult result_value = 2;
+}
+
+message PartyJoinErrorEvent {
+  enum PartyJoinError {
+    PARTY_JOIN_ERROR_UNKNOWN = 0;
+    PARTY_JOIN_ERROR_PLAYER_NOT_FOUND = 1;
+    PARTY_JOIN_ERROR_PARTY_NOT_FOUND = 2;
+    PARTY_JOIN_ERROR_PARTY_FULL = 3;
+    PARTY_JOIN_ERROR_PLAYER_BUSY = 4;
+    PARTY_JOIN_ERROR_PLAYER_ALREADY_INVITED = 5;
+    PARTY_JOIN_ERROR_PLAYER_TOO_SOLICITED = 6;
+    PARTY_JOIN_ERROR_PLAYER_LOYAL = 7;
+    PARTY_JOIN_ERROR_UNMODIFIABLE = 8;
+    PARTY_JOIN_ERROR_UNMET_CRITERION = 9;
+    PARTY_JOIN_ERROR_NOT_ENOUGH_ROOM = 10;
+    PARTY_JOIN_ERROR_COMPOSITION_CHANGED = 11;
+    PARTY_JOIN_ERROR_PLAYER_IN_TUTORIAL = 12;
+  }
+  int32 party_id = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyJoinErrorEvent.PartyJoinError reason = 2;
+}
+
+message LeaderFollowUpdatedEvent {
+  bool enabled = 1;
+}
+
+message PartyInvitationEvent {
+  int32 party_id = 1;
+  int64 player_id = 2;
+  int64 unknown3 = 3;
+  string from_name = 4;
+  .com.ankama.dofus.server.game.protocol.party.PartyType party_type = 5;
+  int32 max_participants = 6;
+  string unknown7 = 7;
+}
+
+message PartyInvitationRequest {
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch target = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyType party_type = 3;
+}
+
+message PartyKickRequest {
+  int32 party_id = 1;
+  int64 player_id = 2;
+}
+
+message FightAutoJoinDeactivatedEvent {
+  int64 player_id = 1;
+}
+
+message FightAutoReadyDeactivationResponse {
+  enum FightAutoReadyDeactivationResult {
+    FIGHT_AUTO_READY_DEACTIVATION_RESULT_SUCCESS = 0;
+    FIGHT_AUTO_READY_DEACTIVATION_RESULT_ERROR = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.party.FightAutoReadyDeactivationResponse.FightAutoReadyDeactivationResult result_value = 1;
+}
+
+message PartyKickedByEvent {
+  int32 unknown2 = 2;
+  int64 kicker_id = 3;
+  int32 unknown4 = 4;
+}
+
+message PartyNameSetRequest {
+  enum Unnamed_cqwl {
+    UNNAMED_CQWL_VALUE_0 = 0;
+    UNNAMED_CQWL_VALUE_1 = 1;
+    UNNAMED_CQWL_VALUE_2 = 2;
+    UNNAMED_CQWL_VALUE_3 = 3;
+    UNNAMED_CQWL_VALUE_4 = 4;
+    UNNAMED_CQWL_VALUE_5 = 5;
+    UNNAMED_CQWL_VALUE_6 = 6;
+  }
+  string name = 1;
+  .com.ankama.dofus.server.game.protocol.party.PartyNameSetRequest.Unnamed_cqwl unknown2 = 2;
+  int32 party_id = 3;
+}
+
+message AutoFollowActivatedEvent {
+  int64 player_id = 1;
+}
+
+message PartyLeaveRequest {
+  int32 party_id = 2;
+}
+
+message PartyInvitationAcceptRequest {
+  int32 party_id = 1;
+  string unknown2 = 2;
+}
+
+message PartyAbdicateThroneRequest {
+  int32 party_id = 1;
+  int64 player_id = 2;
+}
+
+message PartyLoyaltyStatusEvent {
+  bool loyal = 1;
+  int32 party_id = 2;
+}
+
+message LeaderPositionEvent {
+  .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates map = 1;
+  int32 cell_id = 2;
+  int64 player_id = 3;
+}
+
+message PartyFollowMemberRequest {
+  int64 player_id = 1;
+  bool all_members = 2;
+  int32 party_id = 3;
+  bool unknown4 = 4;
+}
+
+message PartyLeaveEvent {
+  int32 party_id = 1;
+}

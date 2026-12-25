@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol;
+
+option csharp_namespace = "Dofus.Game";
+
+import "google/protobuf/any.proto";
+
+message GameMessage {
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.GameResponse game_response = 1;
+    .com.ankama.dofus.server.game.protocol.GameRequest game_request = 2;
+    .com.ankama.dofus.server.game.protocol.GameEvent game_event = 3;
+  }
+}
+
+message GameRequest {
+  int32 uid = 1;
+  .google.protobuf.Any content = 2;
+}
+
+message GameResponse {
+  int32 uid = 1;
+  .google.protobuf.Any content = 2;
+}
+
+message GameEvent {
+  .google.protobuf.Any content = 1;
+}

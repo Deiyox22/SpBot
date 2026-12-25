@@ -1,0 +1,1474 @@
++ Alea12242 (12242): payload
++ Alea12243 (12243): action, payload
++ Alea12178 (12178): 
++ Alea12179 (12179): 
++ Alea12180 (12180): type, activityId, tourment, mode
++ Alea12181 (12181): 
++ Alea12182 (12182): 
++ Alea12183 (12183): uid
++ Alea12184 (12184): uid
++ Alea12185 (12185): action, characterId
++ Alea12186 (12186): channel
++ Alea12187 (12187): open, repostSecondsLeft
++ Alea12188 (12188): 
++ Alea12189 (12189): present
++ Alea12190 (12190): 
++ Alea12191 (12191): request, refusal, uid
++ Alea12192 (12192): kind, uid, type, activityId, tourment, mode
+~ TaxCollectorMovementMessage (1421):
+    before movementType:Byte, basicInfos:TaxCollectorBasicInformations, playerId:VarUhLong, playerName:UTF
+    now    
+~ TaxCollectorAttackedMessage (4265):
+    before firstNameId:VarUhShort, lastNameId:VarUhShort, worldX:Short, worldY:Short, mapId:Double, subAreaId:VarUhShort, guild:BasicGuildInformations
+    now    firstNameId:VarShort, lastNameId:VarShort, worldX:Short, worldY:Short, mapId:Double, subAreaId:VarShort
+~ TaxCollectorAttackedResultMessage (7476):
+    before deadOrAlive:Boolean, basicInfos:TaxCollectorBasicInformations, guild:BasicGuildInformations
+    now    deadOrAlive:Boolean
++ Alea12158 (12158): action, payload
++ Alea12159 (12159): payload
++ Alea12160 (12160): payload
++ Alea12150 (12150): enabled
++ Alea12151 (12151): enabled
++ Alea12205 (12205): supported, enabled, vip, vipExpiresAt, activeCharacterId, partnerCharacterId, revision, permissions, scopedContextActive, reason, lootToActive
++ Alea12201 (12201): 
+~ KolizeumForgeBanOfferMessage (12090):
+    before bansPerPlayer:uint, maxBansReceived:uint, placementTimeLeft:int, targets:Array, picks:Array
+    now    bansPerPlayer:UnsignedByte, maxBansReceived:UnsignedByte, placementTimeLeft:VarShort
+~ KolizeumForgeBanRequestMessage (12091):
+    before targetId:Number, spellId:int, ban:Boolean
+    now    targetId:VarUhLong, spellId:VarShort, ban:Boolean
+~ KolizeumForgeBanStateMessage (12092):
+    before placementTimeLeft:int, picks:Array
+    now    placementTimeLeft:VarShort
++ Alea12340 (12340): 
++ Alea12341 (12341): 
++ Alea12102 (12102): targetId, spellId
++ Alea12103 (12103): data
++ Alea12155 (12155): requestId, action, payload
++ Alea12156 (12156): requestId, payload
++ Alea12157 (12157): payload
+~ CharacterBuildInspectionMessage (12080):
+    before target:CharacterMinimalPlusLookInformations, equipment:?, ascensionRank:int, sex:Boolean, powerLevel:int, characteristicIds:?, statBase:?, statAdditional:?, statEquipment:?, statAlignment:?, statContext:?, statTotal:?, spellIds:?, spellForgePresent:?, spellModifiers:?
+    now    target:CharacterMinimalPlusLookInformations
++ Alea12109 (12109): data
++ Alea12110 (12110): 
++ Alea12140 (12140): 
++ Alea12141 (12141): kind, minutes
++ Alea12346 (12346): breedId, activeLineageId, leveledUpLineageId, leveledUpNewLevel
++ Alea12347 (12347): lineageId
++ Alea12348 (12348): 
++ Alea12161 (12161): payload
++ Alea12162 (12162): payload
++ Alea12221 (12221): objectGID
++ Alea12222 (12222): objectGID, lastSaleAt
++ Alea12104 (12104): ticket
++ Alea12219 (12219): payload
++ Alea12220 (12220): action, payload
++ Alea12105 (12105): data
++ Alea12106 (12106): data
++ Alea12107 (12107): requestId, targetId
++ Alea12108 (12108): requestId, targetId, target
++ Alea12168 (12168): kind, tickMask, dungeonIds
++ Alea12169 (12169): 
++ Alea12170 (12170): propositionId, ready
++ Alea12171 (12171): tickMask
++ Alea12172 (12172): open, state, kind, tickMask, waitedSeconds, estimate, banSecondsLeft, resetSecondsLeft, endReason, joinRefusal
++ Alea12173 (12173): 
++ Alea12174 (12174): id, kind, dungeonId, tourment, mode, stake, keyGid, secondsLeft
++ Alea12175 (12175): id, characterId, answer
++ Alea12176 (12176): id, outcome, dungeonId
++ Alea12177 (12177): live, dungeonId, tourment, mode, leaveIsFree
+~ DungeonFinderCatalogMessage (12060):
+    before dungeonIds:Array, keyGids:Array, owned:Array, enabled:Array, bossMonsterIds:Array, dungeonCompleted:Array, successAchievementIds:Array, successCompleted:Array, ranks:Array, bestDurations:Array, trousseauActive:Boolean, trousseauSecondsLeft:int
+    now    
++ Alea12225 (12225): requestId, dungeonId, tourment, pushLevel, mode
++ Alea12226 (12226): commonTier, entryKeyGid, continuationKeyGid
+~ TourmentCatalogMessage (12085):
+    before enabled:Boolean, maxPushLevel:int, pushHpStepPercent:int, pushDamageStepPercent:int, tierHpPercents:Array, tierDamagePercents:Array, tierStakes:Array, tierRewardBonusPercents:Array, dungeonIds:Array, open:Array, bestTourments:Array, bestPushLevels:Array, hasModes:Boolean, dungeonLevels:Array, supportsNiveau200:Array, nativeStakeFactorPermilles:Array, niveau200BestTourments:Array, niveau200BestPushLevels:Array
+    now    enabled:Boolean, maxPushLevel:VarShort, pushHpStepPercent:VarShort, pushDamageStepPercent:VarShort
+~ TourmentLaunchRequestMessage (12052):
+    before dungeonId:int, tourment:int, pushLevel:int, mode:uint
+    now    dungeonId:VarUhShort, tourment:UnsignedByte, pushLevel:VarUhShort
++ Alea12223 (12223): 
++ Alea12224 (12224): 
++ Alea12153 (12153): objectUID, pool
+~ GuildInformationsGeneralMessage (6044):
+    before abandonnedPaddock:Boolean, level:UnsignedByte, expLevelFloor:VarUhLong, experience:VarUhLong, expNextLevelFloor:VarUhLong, creationDate:Int, nbTotalMembers:VarUhShort, nbConnectedMembers:VarUhShort, Kamas:Number, Ogrines:Number, boosts:vec, transactions:vec
+    now    abandonnedPaddock:Boolean, level:UnsignedByte, expLevelFloor:VarUhLong, experience:VarUhLong, expNextLevelFloor:VarUhLong, creationDate:Int, nbTotalMembers:VarShort, nbConnectedMembers:VarShort
+~ GuildRecruitmentInformation (2397):
+    before flags:flags, guildId:VarUhInt, recruitmentType:Byte, recruitmentTitle:UTF, recruitmentText:UTF, selectedLanguages:vec, selectedCriterion:vec, minLevel:Short, minSuccess:VarUhInt, lastEditPlayerName:UTF, lastEditDate:Double
+    now    flags:flags, socialId:VarInt, recruitmentType:UnsignedByte, recruitmentTitle:UTF, recruitmentText:UTF
+~ GuildInfosUpgradeMessage (1989):
+    before maxTaxCollectorsCount:Byte, taxCollectorsCount:Byte, taxCollectorLifePoints:VarUhShort, taxCollectorDamagesBonuses:VarUhShort, taxCollectorPods:VarUhShort, taxCollectorProspecting:VarUhShort, taxCollectorWisdom:VarUhShort, boostPoints:VarUhShort, spellId:vec, spellLevel:vec
+    now    maxTaxCollectorsCount:UnsignedByte, taxCollectorsCount:UnsignedByte, taxCollectorLifePoints:VarUhShort, taxCollectorDamagesBonuses:VarUhShort, taxCollectorPods:VarUhShort, taxCollectorProspecting:VarUhShort, taxCollectorWisdom:VarUhShort, boostPoints:VarUhShort
++ Alea12112 (12112): 
++ Alea12113 (12113): 
++ Alea12114 (12114): 
++ Alea12115 (12115): 
++ Alea12116 (12116): 
++ Alea12152 (12152): style, color, template
+~ TourmentCrushPreviewMessage (12093):
+    before json:UTF
+    now    Json:UTF
++ Alea12246 (12246): dungeonId, tourment, pushLevel, mode, returnOnly
++ Alea12247 (12247): enabled, fieldCap, queueCopies, lockSteps, bossLootLines
++ Alea12248 (12248): fightId, queueTotal, killed, waiting, fieldCap, bossEntryKills, nextLockKills, floorPercent
+~ PowerLevelMessage (12058):
+    before contextualIds:Array, powers:Array
+    now    
++ Alea12165 (12165): 
+~ DraftOfferMessage (12054):
+    before level:Short, isSpellDraft:Boolean, pendingCount:UnsignedByte, rerollsLeft:VarUhLong, banState:UnsignedByte, freezeState:UnsignedByte, freezeUses:UnsignedByte, pickLimit:UnsignedByte, handTicket:Int, offerMode:UnsignedByte, slotCount:Byte, freeRerollLeft:uint, cacaoRerollLeft:uint, naturalRerollLeft:uint, jetonBalance:Number, jetonRelanceCost:uint, runNaturalLeft:uint, handRerollsUsed:uint, handRerollCap:uint, nextRerollSource:uint, naturalBans:uint, ivoireBans:uint, banLabels:Array, banActive:Array, hasBanList:Boolean, banKeys:Array, hasBanKeys:Boolean, hasTourmentRelances:Boolean, tourmentBalance:Number, tourmentUsed:uint, tourmentEnabled:Boolean, tourmentCap:uint, hasRerollBalances:Boolean, naturalBalance:uint, characterBoundBalance:uint, kind1:Byte, rarity1:Byte, iconId1:Byte, bonus1:UnsignedShort, spellId1:Short, label1:UTF, kind2:Byte, rarity2:Byte, iconId2:Byte, bonus2:UnsignedShort, spellId2:Short, label2:UTF, kind3:Byte, rarity3:Byte, iconId3:Byte, bonus3:UnsignedShort, spellId3:Short, label3:UTF, kind4:uint, rarity4:uint, iconId4:uint, bonus4:uint, spellId4:int, label4:String, kind5:uint, rarity5:uint, iconId5:uint, bonus5:uint, spellId5:int, label5:String, kind6:uint, rarity6:uint, iconId6:uint, bonus6:uint, spellId6:int, label6:String
+    now    level:Short, isSpellDraft:Boolean, pendingCount:UnsignedByte, rerollsLeft:VarLong, banState:UnsignedByte, freezeState:UnsignedByte, freezeUses:UnsignedByte, pickLimit:UnsignedByte, handTicket:Int, offerMode:UnsignedByte
+~ DraftPickMessage (12055):
+    before option:Byte, secondOption:UnsignedByte, handTicket:Int, expectedRerollSource:uint
+    now    option:UnsignedByte, secondOption:UnsignedByte, handTicket:Int
+~ AscensionResultMessage (12053):
+    before rank:Int, level:Int, requiredLevel:Int, paliers:int, cards:int, spells:int, statIcons:Array, statValues:Array, statPercents:Array
+    now    rank:Int, level:Int, requiredLevel:Int
+~ ChuteResultMessage (12057):
+    before rank:Short, newLevel:Short, previousLevel:Short, mode:Byte, paliers:int, cards:int, spells:int, statIcons:Array, statValues:Array, statPercents:Array
+    now    rank:Short, newLevel:Short, previousLevel:Short, mode:UnsignedByte
+~ AscensionStatusMessage (12061):
+    before rank:int, level:int, requiredLevel:int, nextRank:int, nextRequiredLevel:int, gateAchievementId:int, gateName:String, band:String, finalMastery:Boolean, atRequiredLevel:Boolean, complete:Boolean, ready:Boolean, refusal:String, objectiveIds:Array, achievementIds:Array, names:Array, levels:Array, dones:Array
+    now    rank:Int, level:Int, requiredLevel:Int, nextRank:Int, nextRequiredLevel:Int, gateAchievementId:Int, gateName:UTF, band:UTF, finalMastery:Boolean, atRequiredLevel:Boolean, complete:Boolean, ready:Boolean, refusal:UTF
++ Alea12166 (12166): targetRank, requiredTourment, ready, refusal
+~ RunHistoryMessage (12059):
+    before power:int, paliers:int, cards:int, spells:int, bonusIcons:Array, bonusValues:Array, bonusPercents:Array, spellIds:Array, spellRarities:Array, spellBadges:Array, spellTooltips:Array
+    now    power:Int, paliers:Short, cards:Short, spells:Short
+~ NewHandRequestMessage (12066):
+    before potionObjectUid:int, targetBreedId:uint
+    now    
+~ NewHandConfirmMessage (12070):
+    before ticket:int, rank1Choice:uint, rank2Choice:uint, rank3Choice:uint, rank4Choice:uint, rank5Choice:uint, inheritedSpell1:int, inheritedSpell2:int, dofusObjectUids:Array, classRootSpellId:int
+    now    ticket:Int, rank1Choice:UnsignedByte, rank2Choice:UnsignedByte, rank3Choice:UnsignedByte, rank4Choice:UnsignedByte, inheritedSpell1:Short, inheritedSpell2:Short
+~ PartyDofusRuleMessage (12087):
+    before partyId:uint, enabled:Boolean, revision:uint, pendingAcceptance:Boolean, ask:Boolean, boundMemberIds:?
+    now    partyId:VarInt, enabled:Boolean, revision:VarInt, pendingAcceptance:Boolean, ask:Boolean, boundMemberIds:vec
+~ ShopHomeRequestMessage (15900):
+    before clientCatalogVersion:uint, catalogRevision:Number
+    now    ClientCatalogVersion:UnsignedByte?, KnownCatalogRevision:VarLong?
+~ ShopHomeV2Message (15910):
+    before catalogRevision:Number, categories:?, featuredArticles:?
+    now    CatalogRevision:VarLong
+~ ShopArticlesListRequestMessage (15902):
+    before categoryId:uint, page:uint, size:uint, clientCatalogVersion:uint, catalogRevision:Number
+    now    CategoryId:VarUhInt, Page:VarUhInt, Size:VarUhInt, ClientCatalogVersion:UnsignedByte?, KnownCatalogRevision:VarLong?
+~ ShopArticlesSearchRequestMessage (15904):
+    before searchText:String, page:uint, size:uint, clientCatalogVersion:uint, catalogRevision:Number
+    now    SearchText:UTF, Page:VarUhInt, Size:VarUhInt, ClientCatalogVersion:UnsignedByte?, KnownCatalogRevision:VarLong?
+~ ShopArticlesListV2Message (15911):
+    before catalogRevision:Number, categoryId:uint, totalCount:uint, articles:?
+    now    CatalogRevision:VarLong, CategoryId:VarUhInt, TotalCount:VarUhInt
+~ ShopBuyRequestMessage (15905):
+    before articleId:uint, quantity:uint, currency:String, amount:Number, clientCatalogVersion:uint, catalogRevision:Number
+    now    ArticleId:VarUhInt, Quantity:VarUhInt, Currency:UTF, Amount:Double, ClientCatalogVersion:UnsignedByte?, CatalogRevision:VarLong?
+~ DungeonLeaderboardRequestMessage (12073):
+    before dungeonId:int, withMode:Boolean, mode:uint, tier:uint
+    now    dungeonId:VarShort
+~ DungeonLeaderboardMessage (12074):
+    before dungeonId:int, ownRank:int, ownDurationMs:int, ownClears:int, ranks:Array, names:Array, breedIds:Array, sexes:Array, levels:Array, partySizes:Array, durations:Array, dates:Array, powers:Array, clearCounts:Array, hasModes:Boolean, mode:int, tier:int, ownPushLevel:int, pushLevels:Array
+    now    DungeonId:VarShort, OwnRank:VarShort, OwnDurationMs:VarInt, OwnClears:VarInt
+~ StatisticDataByte (132):
+    before value:Byte
+    now    value:UnsignedByte
+~ GameServerInformations (1733):
+    before flags:flags, id:VarUhShort, type:Byte, status:Byte, completion:Byte, charactersCount:Byte, charactersSlots:Byte, date:Double
+    now    flags:flags, id:VarShort, type:UnsignedByte, status:UnsignedByte, completion:UnsignedByte, charactersCount:UnsignedByte, charactersSlots:UnsignedByte, date:Double
+~ GameRolePlayGroupMonsterInformations (7717):
+    before flags:flags, staticInfos:poly, lootShare:Byte, alignmentSide:Byte
+    now    flags:flags, staticInfos:poly, lootShare:UnsignedByte, alignmentSide:UnsignedByte
++ AleaType12234 (12234): band, tier
+~ AbstractFightDispellableEffect (1719):
+    before uid:VarUhInt, targetId:Double, turnDuration:Short, dispelable:Byte, spellId:VarUhShort, effectId:VarUhInt, parentBoostUid:VarUhInt
+    now    uid:VarInt, targetId:Double, turnDuration:Short, dispelable:UnsignedByte, spellId:VarShort, effectId:VarInt, parentBoostUid:VarInt
+~ GameActionMark (4931):
+    before markAuthorId:Double, markTeamId:Byte, markSpellId:Int, markSpellLevel:Short, markId:Short, markType:Byte, markimpactCell:Short, cells:vec, active:Boolean
+    now    markAuthorId:Double, markTeamId:UnsignedByte, markSpellId:Int, markSpellLevel:Short, markId:Short, markType:UnsignedByte, markimpactCell:Short, cells:vec, active:Boolean
+~ GameActionMarkedCell (4636):
+    before cellId:VarUhShort, zoneSize:Byte, cellColor:Int, cellsType:Byte
+    now    cellId:VarShort, zoneSize:UnsignedByte, cellColor:Int, cellsType:UnsignedByte
++ AleaType7641 (7641): breed, sex, connected, hoursSinceLastConnection, accountId, status, rankId, enrollmentDate
++ AleaType3155 (3155): avaRoleId
++ AleaType4416 (4416): alliance, memberCount, kohAllianceRoleMembers, scores, matchDominationScores
++ AleaType4698 (4698): memberCount, roleAvAId
++ AleaType5867 (5867): avaScoreTypeEnum, roundScores, cumulScores
++ AleaType6503 (6503): flags(minLevelFacultative,invalidatedByModeration,recruitmentAutoLocked), socialId, recruitmentType, recruitmentTitle, recruitmentText
++ AleaType1631 (1631): 
+~ ActorAlignmentInformations (7796):
+    before alignmentSide:Byte, alignmentValue:Byte, alignmentGrade:Byte, characterPower:Double
+    now    alignmentSide:UnsignedByte, alignmentValue:UnsignedByte, alignmentGrade:UnsignedByte, characterPower:Double
+~ ActorExtendedAlignmentInformations (5439):
+    before honor:VarUhShort, honorGradeFloor:VarUhShort, honorNextGradeFloor:VarUhShort, aggressable:Byte
+    now    honor:VarShort, honorGradeFloor:VarShort, honorNextGradeFloor:VarShort, aggressable:UnsignedByte
+~ AlterationInfo (5142):
+    before alterationId:UnsignedInt, creationTime:Double, expirationType:Byte, expirationValue:Double, effects:vec
+    now    alterationId:UnsignedInt, creationTime:Double, expirationType:UnsignedByte, expirationValue:Double, effects:vec
+~ CharacterCharacteristicsInformations (7659):
+    before experience:VarUhLong, experienceLevelFloor:VarUhLong, experienceNextLevelFloor:VarUhLong, experienceBonusLimit:VarUhLong, kamas:VarUhLong, alignmentInfos:ActorExtendedAlignmentInformations, criticalHitWeapon:VarUhShort, characteristics:vec, spellModifications:vec, probationTime:Int
+    now    experience:VarLong, experienceLevelFloor:VarLong, experienceNextLevelFloor:VarLong, experienceBonusLimit:VarLong, kamas:VarLong, alignmentInfos:ActorExtendedAlignmentInformations, criticalHitWeapon:VarShort, characteristics:vec, spellModifiers:vec, probationTime:Int
+~ CharacterSpellModification (4883):
+    before modificationType:Byte, spellId:VarUhShort, value:CharacterCharacteristicDetailed
+    now    modificationType:UnsignedByte, spellId:VarShort, value:CharacterCharacteristicDetailed
+~ CharacterMinimalPlusLookInformations (8212):
+    before entityLook:EntityLook, breed:Byte
+    now    entityLook:EntityLook, breed:UnsignedByte
+~ CharacterMinimalAllianceInformations (9911):
+    before alliance:BasicAllianceInformations
+    now    alliance:BasicNamedAllianceInformations
++ AleaType4700 (4700): rank
+~ CharacterBaseInformations (9836):
+    before sex:Boolean, Prestige:UnsignedInt
+    now    sex:Boolean, prestige:UnsignedInt
+~ CharacterHardcoreOrEpicInformations (1196):
+    before deathState:Byte, deathCount:VarUhShort, deathMaxLevel:VarUhShort
+    now    deathState:UnsignedByte, deathCount:VarShort, deathMaxLevel:VarShort
+~ CharacterRemodelingInformation (6464):
+    before name:UTF, breed:Byte, sex:Boolean, cosmeticId:VarUhShort, colors:vec
+    now    name:UTF, breed:UnsignedByte, sex:Boolean, cosmeticId:VarShort, colors:vec
+~ CharacterToRemodelInformations (2748):
+    before possibleChangeMask:Byte, mandatoryChangeMask:Byte
+    now    possibleChangeMask:UnsignedByte, mandatoryChangeMask:UnsignedByte
+~ RemodelingInformation (769):
+    before name:UTF, breed:Byte, sex:Boolean, cosmeticId:VarUhShort, colors:vec
+    now    name:UTF, breed:UnsignedByte, sex:Boolean, cosmeticId:VarShort, colors:vec
+~ ActorRestrictionsInformations (7202):
+    before flags:flags
+    now    flags:flags, flags:flags, flags:flags
++ AleaType9395 (9395): spellId, actionType, modifierType, context, equipment
+~ PlayerStatus (4703):
+    before statusId:Byte
+    now    statusId:UnsignedByte
+~ TaxCollectorInformations (1044):
+    before uniqueId:Double, firtNameId:VarUhShort, lastNameId:VarUhShort, additionalInfos:AdditionalTaxCollectorInformations, worldX:Short, worldY:Short, subAreaId:VarUhShort, state:Byte, look:EntityLook, complements:vec
+    now    uniqueId:Double, firstNameId:VarShort, lastNameId:VarShort, additionalInfos:AdditionalTaxCollectorInformations, worldX:Short, worldY:Short, subAreaId:VarShort, state:UnsignedByte, look:EntityLook, complements:vec
+~ TaxCollectorMovement (5890):
+    before movementType:Byte, basicInfos:TaxCollectorBasicInformations, playerId:VarUhLong, playerName:UTF
+    now    movementType:UnsignedByte, basicInfos:TaxCollectorBasicInformations, playerId:VarLong, playerName:UTF
++ AleaType382 (382): spellId, slot
++ AleaType5480 (5480): presetId, spells, characteristics
+~ ActorOrientation (6951):
+    before id:Double, direction:Byte
+    now    id:Double, direction:UnsignedByte
+~ EntityDispositionInformations (1013):
+    before cellId:Short, direction:Byte
+    now    cellId:Short, direction:UnsignedByte
+~ EntityMovementInformations (3358):
+    before id:Int, steps:vec
+    now    id:Int, steps:vec
+~ AbstractFightTeamInformations (1209):
+    before teamId:Byte, leaderId:Double, teamSide:Byte, teamTypeId:Byte, nbWaves:Byte
+    now    teamId:UnsignedByte, leaderId:Double, teamSide:UnsignedByte, teamTypeId:UnsignedByte, nbWaves:UnsignedByte
++ AleaType5736 (5736): challengeId, targetsList, dropBonus, xpBonus, state
++ AleaType3951 (3951): targetId, targetCell
++ AleaType9326 (9326): attackersIds
+~ FightAllianceTeamInformations (2478):
+    before relation:Byte
+    now    relation:UnsignedByte
+~ FightCommonInformations (3856):
+    before fightId:VarUhShort, fightType:Byte, fightTeams:vec, fightTeamsPositions:vec, fightTeamsOptions:vec
+    now    fightId:VarShort, fightType:UnsignedByte, fightTeams:vec, fightTeamsPositions:vec, fightTeamsOptions:vec
+~ FightExternalInformations (8620):
+    before fightId:VarUhShort, fightType:Byte, fightStart:Int, fightSpectatorLocked:Boolean, fightTeams:vec, fightTeamsOptions:vec
+    now    fightId:VarShort, fightType:UnsignedByte, fightStart:Int, fightSpectatorLocked:Boolean, fightTeams:vec, fightTeamsOptions:vec
++ AleaType5435 (5435): phase, phaseEndTimeStamp
+~ FightResultExperienceData (7996):
+    before flags:flags, experience:VarUhLong, experienceLevelFloor:VarUhLong, experienceNextLevelFloor:VarUhLong, experienceFightDelta:VarUhLong, experienceForGuild:VarUhLong, experienceForMount:VarUhLong, rerollExperienceMul:Byte
+    now    flags:flags, experience:VarLong, experienceLevelFloor:VarLong, experienceNextLevelFloor:VarLong, experienceFightDelta:VarLong, experienceForGuild:VarLong, experienceForMount:VarLong, rerollExperienceMul:UnsignedByte
+~ FightResultListEntry (8846):
+    before outcome:VarUhShort, wave:Byte, rewards:FightLoot
+    now    outcome:VarShort, wave:UnsignedByte, rewards:FightLoot
+~ FightTeamLightInformations (9759):
+    before flags:flags, teamMembersCount:Byte, meanLevel:VarUhInt
+    now    flags:flags, teamMembersCount:UnsignedByte, meanLevel:VarInt
+~ FightTeamMemberEntityInformation (9982):
+    before entityModelId:Byte, level:VarUhShort, masterId:Double
+    now    entityModelId:UnsignedByte, level:VarShort, masterId:Double
+~ FightTeamMemberMonsterInformations (3808):
+    before monsterId:Int, grade:Byte
+    now    monsterId:Int, grade:UnsignedByte
+~ FightTeamMemberTaxCollectorInformations (30):
+    before firstNameId:VarUhShort, lastNameId:VarUhShort, level:UnsignedByte, guildId:VarUhInt, uid:Double
+    now    firstNameId:VarShort, lastNameId:VarShort, level:UnsignedByte, groupId:VarInt, uid:Double
+~ GameContextBasicSpawnInformation (5587):
+    before teamId:Byte, alive:Boolean, informations:poly
+    now    teamId:UnsignedByte, alive:Boolean, informations:poly
+~ GameContextSummonsInformation (9389):
+    before spawnInformation:poly, wave:Byte, look:EntityLook, stats:poly, summons:vec
+    now    spawnInformation:poly, wave:UnsignedByte, look:EntityLook, stats:poly, summons:vec
+~ GameFightFighterInformations (9960):
+    before spawnInfo:GameContextBasicSpawnInformation, wave:Byte, stats:poly, previousPositions:vec
+    now    spawnInfo:GameContextBasicSpawnInformation, wave:UnsignedByte, stats:poly, previousPositions:vec
+~ GameFightCharacterInformations (3718):
+    before level:VarUhShort, alignmentInfos:ActorAlignmentInformations, breed:Byte, sex:Boolean
+    now    level:VarShort, alignmentInfos:ActorAlignmentInformations, breed:UnsignedByte, sex:Boolean
+~ GameFightCharacteristics (2826):
+    before characteristics:CharacterCharacteristics, summoner:Double, summoned:Boolean, invisibilityState:Byte
+    now    characteristics:CharacterCharacteristics, summoner:Double, summoned:Boolean, invisibilityState:UnsignedByte
+~ GameFightEffectTriggerCount (3232):
+    before effectId:VarUhInt, targetId:Double, count:Byte
+    now    effectId:VarInt, targetId:Double, count:UnsignedByte
+~ GameFightEntityInformation (1078):
+    before entityModelId:Byte, level:VarUhShort, masterId:Double
+    now    entityModelId:UnsignedByte, level:VarShort, masterId:Double
+~ GameFightFighterLightInformations (4256):
+    before flags:flags, id:Double, wave:Byte, level:VarUhShort, breed:Byte
+    now    flags:flags, id:Double, wave:UnsignedByte, level:VarShort, breed:UnsignedByte
+~ GameFightFighterEntityLightInformation (493):
+    before entityModelId:Byte, masterId:Double
+    now    entityModelId:UnsignedByte, masterId:Double
+~ GameFightMonsterInformations (6859):
+    before creatureGenericId:VarUhShort, creatureGrade:Byte, creatureLevel:Short
+    now    creatureGenericId:VarShort, creatureGrade:UnsignedByte, creatureLevel:Short
+~ GameFightMutantInformations (147):
+    before powerLevel:Byte
+    now    powerLevel:UnsignedByte
+~ GameFightResumeSlaveInfo (8704):
+    before slaveId:Double, spellCooldowns:vec, summonCount:Byte, bombCount:Byte
+    now    slaveId:Double, spellCooldowns:vec, summonCount:UnsignedByte, bombCount:UnsignedByte
+~ GameFightSpellCooldown (9834):
+    before spellId:Int, cooldown:Byte
+    now    spellId:Int, cooldown:UnsignedByte
+~ SpawnCompanionInformation (7394):
+    before modelId:Byte, level:VarUhShort, summonerId:Double, ownerId:Double
+    now    modelId:UnsignedByte, level:VarShort, summonerId:Double, ownerId:Double
+~ SpawnMonsterInformation (5802):
+    before creatureGrade:Byte
+    now    creatureGrade:UnsignedByte
+~ AlignmentWarEffortInformation (8928):
+    before alignmentSide:Byte, alignmentWarEffort:VarUhLong
+    now    alignmentSide:UnsignedByte, alignmentWarEffort:VarLong
++ AleaType3263 (3263): allianceEmblem
+~ AtlasPointsInformations (7575):
+    before type:Byte, coords:vec
+    now    type:UnsignedByte, coords:vec
+~ BreachBranch (1771):
+    before room:Byte, element:Int, bosses:vec, map:Double, score:Short, relativeScore:Short, monsters:vec
+    now    room:UnsignedByte, element:Int, bosses:vec, map:Double, score:Short, relativeScore:Short, monsters:vec
+~ BreachReward (8396):
+    before id:VarUhInt, buyLocks:vec, buyCriterion:UTF, remainingQty:VarInt, price:VarUhInt
+    now    id:VarInt, buyLocks:vec, buyCriterion:UTF, remainingQty:VarInt, price:VarInt
+~ ArenaRankInfos (834):
+    before ranking:ArenaRanking, leagueRanking:ArenaLeagueRanking, victoryCount:VarUhShort, fightcount:VarUhShort, numFightNeededForLadder:Short
+    now    
+~ LeagueFriendInformations (6769):
+    before playerId:VarUhLong, playerName:UTF, breed:Byte, sex:Boolean, level:VarUhShort, leagueId:VarShort, totalLeaguePoints:VarShort, ladderPosition:Int
+    now    playerId:VarLong, playerName:UTF, breed:UnsignedByte, sex:Boolean, level:VarShort, leagueId:VarShort, totalLeaguePoints:VarShort, ladderPosition:Int
+~ GameRolePlayGroupMonsterWaveInformations (2770):
+    before nbWaves:Byte, alternatives:vec
+    now    nbWaves:UnsignedByte, alternatives:vec
+~ GameRolePlayMutantInformations (1173):
+    before monsterId:VarUhShort, powerLevel:Byte
+    now    monsterId:VarShort, powerLevel:UnsignedByte
+~ GuildInformations (1378):
+    before guildEmblem:GuildEmblem
+    now    guildEmblem:AleaType6497
+~ HumanOptionAlliance (2424):
+    before allianceInformations:AllianceInformations, aggressable:Byte
+    now    allianceInformation:AleaType3263, aggressable:UnsignedByte
+~ HumanOptionEmote (691):
+    before emoteId:UnsignedShort, emoteStartTime:Double
+    now    emoteId:Short, emoteStartTime:Double
+~ HumanOptionObjectUse (2763):
+    before delayTypeId:Byte, delayEndTime:Double, objectGID:VarUhInt
+    now    delayTypeId:UnsignedByte, delayEndTime:Double, objectGID:VarInt
+~ JobBookSubscription (3492):
+    before jobId:Byte, subscribed:Boolean
+    now    jobId:UnsignedByte, subscribed:Boolean
+~ JobCrafterDirectoryEntryJobInfo (5395):
+    before jobId:Byte, jobLevel:UnsignedByte, free:Boolean, minLevel:UnsignedByte
+    now    jobId:UnsignedByte, jobLevel:UnsignedByte, free:Boolean, minLevel:UnsignedByte
+~ JobCrafterDirectoryEntryPlayerInfo (2579):
+    before playerId:VarUhLong, playerName:UTF, alignmentSide:Byte, breed:Byte, sex:Boolean, isInWorkshop:Boolean, worldX:Short, worldY:Short, mapId:Double, subAreaId:VarUhShort, canCraftLegendary:Boolean, status:poly
+    now    playerId:VarLong, playerName:UTF, alignmentSide:UnsignedByte, breed:UnsignedByte, sex:Boolean, isInWorkshop:Boolean, worldX:Short, worldY:Short, mapId:Double, subAreaId:VarShort, canCraftLegendary:Boolean, status:poly
+~ JobCrafterDirectorySettings (8104):
+    before jobId:Byte, minLevel:UnsignedByte, free:Boolean
+    now    jobId:UnsignedByte, minLevel:UnsignedByte, free:Boolean
+~ JobDescription (2927):
+    before jobId:Byte, skills:vec
+    now    jobId:UnsignedByte, skills:vec
+~ JobExperience (5221):
+    before jobId:Byte, jobLevel:UnsignedByte, jobXP:VarUhLong, jobXpLevelFloor:VarUhLong, jobXpNextLevelFloor:VarUhLong
+    now    jobId:UnsignedByte, jobLevel:UnsignedByte, jobXP:VarLong, jobXpLevelFloor:VarLong, jobXpNextLevelFloor:VarLong
+~ MonsterInGroupLightInformations (4910):
+    before genericId:Int, grade:Byte, level:Short
+    now    genericId:Int, grade:UnsignedByte, level:Short
+~ DungeonPartyFinderPlayer (7952):
+    before playerId:VarUhLong, playerName:UTF, breed:Byte, sex:Boolean, level:VarUhShort
+    now    playerId:VarLong, playerName:UTF, breed:UnsignedByte, sex:Boolean, level:VarShort
+~ PartyEntityBaseInformation (3556):
+    before indexId:Byte, entityModelId:Byte, entityLook:EntityLook
+    now    indexId:UnsignedByte, entityModelId:UnsignedByte, entityLook:EntityLook
+~ NamedPartyTeam (9094):
+    before teamId:Byte, partyName:UTF
+    now    teamId:UnsignedByte, partyName:UTF
+~ PartyGuestInformations (1668):
+    before guestId:VarUhLong, hostId:VarUhLong, name:UTF, guestLook:EntityLook, breed:Byte, sex:Boolean, status:poly, entities:vec
+    now    guestId:VarLong, hostId:VarLong, name:UTF, guestLook:EntityLook, breed:UnsignedByte, sex:Boolean, status:poly, entities:vec
+~ PartyMemberInformations (6068):
+    before lifePoints:?, maxLifePoints:?, prospecting:?, regenRate:?, initiative:?, alignmentSide:?, worldX:?, worldY:?, mapId:?, subAreaId:?, status:PlayerStatus, entities:vec, power:?
+    now    lifePoints:VarInt, maxLifePoints:VarInt, prospecting:VarInt, regenRate:UnsignedByte, initiative:VarInt, alignmentSide:UnsignedByte, worldX:Short, worldY:Short, mapId:Double, subAreaId:VarShort, status:poly, entities:vec, power:VarInt
+~ TreasureHuntFlag (6598):
+    before mapId:Double, state:Byte
+    now    mapId:Double, state:UnsignedByte
+~ TreasureHuntStepFollowDirection (4957):
+    before direction:Byte, mapCount:VarUhShort
+    now    direction:UnsignedByte, mapCount:VarShort
+~ TreasureHuntStepFollowDirectionToHint (527):
+    before direction:Byte, npcId:VarUhShort
+    now    direction:UnsignedByte, npcId:VarShort
+~ TreasureHuntStepFollowDirectionToPOI (4322):
+    before direction:Byte, poiLabelId:VarUhShort
+    now    direction:UnsignedByte, poiLabelId:VarShort
+~ ObjectEffectDate (8271):
+    before year:VarUhShort, month:Byte, day:Byte, hour:Byte, minute:Byte
+    now    year:VarShort, month:UnsignedByte, day:UnsignedByte, hour:UnsignedByte, minute:UnsignedByte
+~ ObjectEffectDuration (8604):
+    before days:VarUhShort, hours:Byte, minutes:Byte
+    now    days:VarShort, hours:UnsignedByte, minutes:UnsignedByte
+~ ObjectEffectMount (6026):
+    before flags:flags, id:VarUhLong, expirationDate:VarUhLong, model:VarUhInt, name:UTF, owner:UTF, level:Byte, reproductionCount:VarInt, reproductionCountMax:VarUhInt, effects:vec, capacities:vec
+    now    flags:flags, id:VarLong, expirationDate:VarLong, model:VarInt, name:UTF, owner:UTF, level:UnsignedByte, reproductionCount:VarInt, reproductionCountMax:VarInt
+~ ProtectedEntityWaitingForHelpInfo (3811):
+    before timeLeftBeforeFight:Int, waitTimeForPlacement:Int, nbPositionForDefensors:Byte
+    now    timeLeftBeforeFight:Int, waitTimeForPlacement:Int, nbPositionForDefensors:UnsignedByte
+~ AcquaintanceInformation (2932):
+    before playerState:Byte
+    now    playerState:UnsignedByte
+~ FriendInformations (5852):
+    before playerState:Byte, lastConnection:VarUhShort, achievementPoints:Int, leagueId:VarShort, ladderPosition:Int
+    now    playerState:UnsignedByte, lastConnection:VarShort, achievementPoints:Int, leagueId:VarShort, ladderPosition:Int
+~ FriendOnlineInformations (7194):
+    before flags:flags, playerId:?, playerName:?, level:?, alignmentSide:?, breed:?, guildInfo:GuildInformations, moodSmileyId:?, status:PlayerStatus
+    now    flags:flags, playerId:VarLong, playerName:UTF, level:VarShort, alignmentSide:UnsignedByte, breed:UnsignedByte, guildInfo:GuildInformations, moodSmileyId:VarShort, status:poly
+~ FriendSpouseInformations (6176):
+    before spouseAccountId:Int, spouseId:VarUhLong, spouseName:UTF, spouseLevel:VarUhShort, breed:Byte, sex:Byte, spouseEntityLook:EntityLook, guildInfo:GuildInformations, alignmentSide:Byte
+    now    spouseAccountId:Int, spouseId:VarLong, spouseName:UTF, spouseLevel:VarShort, breed:UnsignedByte, sex:UnsignedByte, spouseEntityLook:EntityLook, guildInfo:GuildInformations, alignmentSide:UnsignedByte
+~ IgnoredOnlineInformations (6708):
+    before playerId:?, playerName:?, breed:?, sex:?
+    now    playerId:VarLong, playerName:UTF, breed:UnsignedByte, sex:Boolean
++ AleaType5050 (5050): id, name, level, flags(sex,havenBagShared), breed, rankId, enrollmentDate, givenExperience, experienceGivenPercent, connected, alignmentSide, hoursSinceLastConnection, moodSmileyId, accountId, achievementPoints, status, note
+~ HavenBagFurnitureInformation (1008):
+    before cellId:VarUhShort, funitureId:Int, orientation:Byte
+    now    cellId:VarShort, funitureId:Int, orientation:UnsignedByte
+~ GuildLogbookChestActivity (4492):
+    before playerId:VarUhLong, playerName:UTF, eventType:Byte, quantity:Int, object:ObjectItemNotInContainer, sourceTabId:Int, destinationTabId:Int
+    now    playerId:VarLong, playerName:UTF, eventType:UnsignedByte, quantity:Int, object:ObjectItemNotInContainer, sourceTabId:Int, destinationTabId:Int
+~ GuildPaddockActivity (3056):
+    before playerId:VarUhLong, playerName:UTF, paddockCoordinates:MapCoordinatesExtended, farmId:Double, paddockEventType:Byte
+    now    playerId:VarLong, playerName:UTF, paddockCoordinates:MapCoordinatesExtended, farmId:Double, paddockEventType:UnsignedByte
+~ GuildPlayerFlowActivity (507):
+    before playerId:VarUhLong, playerName:UTF, playerFlowEventType:Byte
+    now    playerId:VarLong, playerName:UTF, playerFlowEventType:UnsignedByte
+~ GuildPlayerRankUpdateActivity (222):
+    before guildRankMinimalInfos:GuildRankMinimalInformation, sourcePlayerId:VarUhLong, targetPlayerId:VarUhLong, sourcePlayerName:UTF, targetPlayerName:UTF
+    now    guildRankMinimalInfos:AleaType2095, sourcePlayerId:VarLong, targetPlayerId:VarLong, sourcePlayerName:UTF, targetPlayerName:UTF
+~ GuildRankActivity (3065):
+    before rankActivityType:Byte, guildRankMinimalInfos:GuildRankMinimalInformation
+    now    rankActivityType:UnsignedByte, guildRankMinimalInfos:AleaType2095
++ AleaType2095 (2095): id, name
++ AleaType8064 (8064): order, gfxId
+~ HavenBagRoomPreviewInformation (273):
+    before roomId:UnsignedByte, themeId:Byte
+    now    roomId:UnsignedByte, themeId:UnsignedByte
+~ HouseInformationsForSell (2837):
+    before instanceId:Int, secondHand:Boolean, modelId:VarUhInt, ownerTag:AccountTagInformation, hasOwner:Boolean, ownerCharacterName:UTF, worldX:Short, worldY:Short, subAreaId:VarUhShort, nbRoom:Byte, nbChest:Byte, skillListIds:vec, isLocked:Boolean, price:VarUhLong
+    now    instanceId:Int, secondHand:Boolean, modelId:VarInt, ownerTag:AccountTagInformation, hasOwner:Boolean, ownerCharacterName:UTF, worldX:Short, worldY:Short, subAreaId:VarShort, nbRoom:UnsignedByte, nbChest:UnsignedByte, skillListIds:vec, isLocked:Boolean, price:VarLong
++ AleaType5798 (5798): id, xpBonusPercent, dropBonusPercent
+~ MapObstacle (1180):
+    before obstacleCellId:VarUhShort, state:Byte
+    now    obstacleCellId:VarShort, state:UnsignedByte
+~ SkillActionDescriptionCraft (608):
+    before probability:Byte
+    now    probability:UnsignedByte
+~ TeleportDestination (2734):
+    before type:Byte, mapId:Double, subAreaId:VarUhShort, level:VarUhShort, cost:VarUhShort
+    now    type:UnsignedByte, mapId:Double, subAreaId:VarShort, level:VarShort, cost:VarShort
+~ IndexedEntityLook (5803):
+    before look:EntityLook, index:Byte
+    now    look:EntityLook, index:UnsignedByte
+~ SubEntity (2429):
+    before bindingPointCategory:Byte, bindingPointIndex:Byte, subEntityLook:EntityLook
+    now    bindingPointCategory:UnsignedByte, bindingPointIndex:UnsignedByte, subEntityLook:EntityLook
+~ MountClientData (2265):
+    before flags:flags, id:Double, model:VarUhInt, ancestor:vec, behaviors:vec, name:UTF, ownerId:Int, experience:VarUhLong, experienceForLevel:VarUhLong, experienceForNextLevel:Double, level:Byte, maxPods:VarUhInt, stamina:VarUhInt, staminaMax:VarUhInt, maturity:VarUhInt, maturityForAdult:VarUhInt, energy:VarUhInt, energyMax:VarUhInt, serenity:Int, aggressivityMax:Int, serenityMax:VarUhInt, love:VarUhInt, loveMax:VarUhInt, fecondationTime:Int, boostLimiter:Int, boostMax:Double, reproductionCount:Int, reproductionCountMax:VarUhInt, harnessGID:VarUhInt, effectList:vec
+    now    flags:flags, id:Double, model:VarInt
+~ UpdateMountCharacteristic (9752):
+    before type:Byte
+    now    type:UnsignedByte
++ AleaType1639 (1639): beneficiaryPlayerId, nuggetsQuantity
+~ PaddockInformationsForSell (2305):
+    before guildOwner:UTF, worldX:Short, worldY:Short, subAreaId:VarUhShort, nbMount:Byte, nbObject:Byte, price:VarUhLong
+    now    guildOwner:UTF, worldX:Short, worldY:Short, subAreaId:VarShort, nbMount:UnsignedByte, nbObject:UnsignedByte, price:VarLong
+~ PrismInformation (9724):
+    before typeId:Byte, state:Byte, nextVulnerabilityDate:Int, placementDate:Int, rewardTokenCount:VarUhInt
+    now    state:UnsignedByte, placementDate:Int, nuggetsCount:VarInt, durability:Int, nextEvolutionDate:Double
+~ AlliancePrismInformation (5203):
+    before alliance:AllianceInformations
+    now    alliance:AleaType3263
+~ PrismGeolocalizedInformation (1753):
+    before worldX:Short, worldY:Short, mapId:Double, prism:poly
+    now    subAreaId:VarShort, allianceId:VarInt, worldX:Short, worldY:Short, mapId:Double, prism:poly
++ AleaType8496 (8496): playerId, enable, roleAvAId, pictoScore
++ AleaType2084 (2084): order, gfxId, modifiable, rights
+~ Shortcut (511):
+    before slot:Byte
+    now    slot:UnsignedByte
+~ ShortcutEmote (1915):
+    before emoteId:UnsignedShort
+    now    emoteId:Short
++ AleaType12163 (12163): outfitId
++ AleaType7646 (7646): creationDate, nbMembers, nbSubarea, nbTaxCollectors, recruitment
+~ ApplicationPlayerInformation (6454):
+    before playerId:?, playerName:?, breed:?, sex:?, level:?, accountId:?, accountTag:?, accountNickname:?, status:PlayerStatus
+    now    playerId:VarLong, playerName:UTF, breed:UnsignedByte, sex:Boolean, level:VarInt, accountId:VarInt, accountTag:UTF, accountNickname:UTF, status:PlayerStatus
++ AleaType9221 (9221): playerInfo, applyText, creationDate
++ AleaType700 (700): socialFightInfo, attackers, defenders, phase
++ AleaType5620 (5620): fightId, fightType, mapId
+~ GuildInsiderFactSheetInformations (3248):
+    before leaderName:UTF, nbConnectedMembers:VarUhShort, nbTaxCollectors:Byte
+    now    leaderName:UTF, nbConnectedMembers:VarShort, nbTaxCollectors:UnsignedByte
++ AleaType6497 (6497): symbolShape, symbolColor, backgroundShape, backgroundColor
++ AleaType6799 (6799): uid, title, text, descUrl, pictureUrl, items
++ AleaType8529 (8529): uuidString
+~ Version (683):
+    before major:Byte, minor:Byte, code:Byte, build:Int, buildType:Byte
+    now    major:UnsignedByte, minor:UnsignedByte, code:UnsignedByte, build:Int, buildType:UnsignedByte
+~ ConsoleCommandsListMessage (2203):
+    before aliases:vec, args:vec, descriptions:vec
+    now    aliases:vec, args:vec, descriptions:vec
++ Alea7083 (7083): consoleUuid, isSuccess
+~ ConsoleMessage (7491):
+    before type:Byte, content:UTF
+    now    type:UnsignedByte, content:UTF
++ Alea78 (78): accountId
++ Alea7528 (7528): force, forcedAccountId, forcedNickname, forcedTag
+~ HelloConnectMessage (7299):
+    before salt:UTF, key:vec
+    now    salt:UTF, key:vec
+~ IdentificationFailedMessage (5663):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ IdentificationMessage (8381):
+    before flags:flags, version:Version, lang:?, credentials:vec, username:String, password:String, hardwareId:String, serverId:?, sessionOptionalSalt:?, failedAttempts:vec
+    now    flags:flags, version:Version, lang:UTF
+~ IdentificationSuccessMessage (2356):
+    before flags:flags, login:UTF, accountTag:AccountTagInformation, accountId:Int, communityId:Byte, secretQuestion:UTF, accountCreation:Double, subscriptionElapsedDuration:Double, subscriptionEndDate:Double, havenbagAvailableRoom:UnsignedByte
+    now    flags:flags, login:UTF, accountTag:AccountTagInformation, accountId:Int, communityId:UnsignedByte, secretQuestion:UTF, accountCreation:Double, subscriptionElapsedDuration:Double, subscriptionEndDate:Double, havenbagAvailableRoom:UnsignedByte
+~ NicknameRefusedMessage (9509):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ AcquaintanceSearchErrorMessage (5580):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ AcquaintanceSearchMessage (6466):
+    before tag:AccountTagInformation
+    now    challengesInformation:vec
+~ SelectedServerDataMessage (9784):
+    before serverId:VarUhShort, address:UTF, ports:vec, canCreateNewCharacter:Boolean, ticket:vec
+    now    serverId:VarShort, address:UTF, ports:vec, canCreateNewCharacter:Boolean, ticket:vec
+~ SelectedServerRefusedMessage (9623):
+    before serverId:VarUhShort, error:Byte, serverStatus:Byte
+    now    serverId:VarShort, error:UnsignedByte, serverStatus:UnsignedByte
++ Alea12236 (12236): payload
+~ DofusFusionPreviewMessage (12083):
+    before status:int, tier:int, fusions:int, maxFusions:int, fee:Number, candidates:Array, token:int, reason:String
+    now    Status:UnsignedByte, Tier:UnsignedByte, Fusions:VarInt, MaxFusions:VarInt, Fee:VarLong, Candidates:vec, Token:Int, Reason:UTF
++ Alea12077 (12077): Token
++ Alea12167 (12167): Status, FirstHalf, SecondHalf, CopiesPerHalf, Reflets, Fee, Token, Reason
++ Alea12075 (12075): handTicket
++ Alea12345 (12345): cacaoRerollLeft, naturalBalance, characterBoundBalance, tourmentBalance, tourmentUsed, tourmentCap, tourmentEnabled, jetonBalance, jetonRelanceCost
++ Alea12202 (12202): characterId, expectedRevision
++ Alea12209 (12209): kind, characterId, actorId, epoch
++ Alea12207 (12207): kind, characterId, actorId, epoch
++ Alea12208 (12208): kind, characterId, actorId, epoch
++ Alea12203 (12203): expectedRevision
++ Alea12210 (12210): fighterId, ownerCharacterId, epoch, isSummon
++ Alea12216 (12216): receiptId, epoch, accepted
++ Alea12215 (12215): receiptId, epoch, kind, sequenceId, actorId
++ Alea12214 (12214): ownerCharacterId, expectedEpoch
++ Alea12213 (12213): leaderId, partnerId, partnerName, partnerLook, revision, operation
++ Alea12217 (12217): direction, expectedRevision
++ Alea12204 (12204): characterId, expectedRevision, epoch
+~ FightXpPreviewContextMessage (12068):
+    before json:UTF
+    now    Json:UTF
++ Alea12239 (12239): payload
++ Alea12233 (12233): action, hallId
++ Alea12235 (12235): payload
++ Alea12234 (12234): payload
++ Alea12240 (12240): payload
++ Alea12232 (12232): payload
++ Alea12230 (12230): requestId, action, payload
++ Alea12231 (12231): requestId, payload
++ Alea12343 (12343): uids
++ Alea12342 (12342): operation, uids
++ Alea12227 (12227): gids, lotMasks
++ Alea12111 (12111): features, version
++ Alea12097 (12097): mapId, keyMovements, forcedDirection, actorId
++ Alea12096 (12096): mapId, id
++ Alea12095 (12095): mapId, informations
++ Alea12099 (12099): mapId, fightId
++ Alea12098 (12098): mapId, commonsInfos
++ Alea12118 (12118): mapId, interactiveElement, statedElement
++ Alea12094 (12094): mapId, actors, fights
++ Alea12117 (12117): mapId, interactiveElements, statedElements
++ Alea12344 (12344): ids
+~ OgrinesReceivedMessage (12081):
+    before amount:UTF, reason:UTF
+    now    Amount:UTF, Reason:UTF
+~ SongeActionMessage (12065):
+    before action:Byte, arg:Int
+    now    Action:UnsignedByte, Arg:Int
+~ SongeRunStateMessage (12064):
+    before json:UTF
+    now    Json:UTF
+~ CharacterCreationRequestMessage (4490):
+    before name:UTF, breed:Byte, sex:Boolean, colors:vec, cosmeticId:VarUhShort
+    now    name:UTF, breed:UnsignedByte, sex:Boolean, colors:vec, cosmeticId:VarShort
++ Alea12164 (12164): clothing4
++ Alea12100 (12100): characterId, style
++ Alea12101 (12101): dofus2, dofus3
+~ TourmentRunStateMessage (12089):
+    before active:Boolean, dungeonId:int, tourment:uint, pushLevel:int, monsterLevelOffset:int
+    now    active:Boolean, dungeonId:VarShort, tourment:UnsignedByte, pushLevel:VarShort, monsterLevelOffset:VarShort
++ Alea12218 (12218): Enabled, Rates
++ Alea12228 (12228): DungeonIds, Stars
++ Alea12154 (12154): nodes
+~ VoteOpenPageMessage (12072):
+    before voteUrl:UTF
+    now    VoteUrl:UTF
+~ VoteReminderMessage (12071):
+    before rewardOgrines:UTF
+    now    RewardOgrines:UTF
+~ DebugInClientMessage (1039):
+    before level:Byte, message:UTF
+    now    level:UnsignedByte, message:UTF
+~ AchievementDetailsMessage (4114):
+    before achievement:Achievement
+    now    rank:AleaType2084
+~ AbstractGameActionFightTargetedAbilityMessage (7259):
+    before flags:flags, targetId:Double, destinationCellId:Short, critical:Byte
+    now    flags:flags, targetId:Double, destinationCellId:Short, critical:UnsignedByte
+~ GameActionFightInvisibilityMessage (6061):
+    before targetId:Double, state:Byte
+    now    targetId:Double, state:UnsignedByte
+~ GameActionFightMarkCellsMessage (588):
+    before mark:GameActionMark
+    now    challengeBonus:UnsignedByte
+~ GameActionAcknowledgementMessage (8025):
+    before valid:Boolean, actionId:Byte
+    now    valid:Boolean, actionId:UnsignedByte
+~ SequenceEndMessage (5658):
+    before actionId:VarUhShort, authorId:Double, sequenceType:Byte
+    now    actionId:VarShort, authorId:Double, sequenceType:UnsignedByte
+~ SequenceStartMessage (1385):
+    before sequenceType:Byte, authorId:Double
+    now    sequenceType:UnsignedByte, authorId:Double
++ Alea1136 (1136): ranks
+~ SocialNoticeSetErrorMessage (2161):
+    before reason:Byte
+    now    reason:UnsignedByte
++ Alea1021 (1021): memberId, rankId
+~ AllianceCreationResultMessage (6729):
+    before result:Byte
+    now    result:UnsignedByte
+~ AllianceCreationValidMessage (3947):
+    before allianceName:UTF, allianceTag:UTF, allianceEmblem:GuildEmblem
+    now    allianceName:UTF, allianceTag:UTF, allianceEmblem:AleaType6497
+~ AllianceFactsMessage (3227):
+    before infos:poly, guilds:vec, controlledSubareaIds:vec, leaderCharacterId:VarUhLong, leaderCharacterName:UTF
+    now    infos:poly, members:vec, controlledSubareaIds:vec, leaderCharacterId:VarLong, leaderCharacterName:UTF
+~ AllianceInsiderInfoMessage (3531):
+    before allianceInfos:AllianceFactSheetInformations, guilds:vec, prisms:vec
+    now    allianceInfos:AleaType7646, members:vec, prisms:vec, taxCollectors:vec
+~ AllianceInvitationStateRecrutedMessage (991):
+    before invitationState:Byte
+    now    invitationState:UnsignedByte
+~ AllianceInvitationStateRecruterMessage (8580):
+    before recrutedName:UTF, invitationState:Byte
+    now    recrutedName:UTF, invitationState:UnsignedByte
++ Alea8203 (8203): allianceId
+~ AllianceJoinedMessage (4402):
+    before allianceInfo:AllianceInformations, enabled:Boolean, leadingGuildId:VarUhInt
+    now    allianceInfo:AleaType3263, rankId:VarInt
+~ AllianceListMessage (4273):
+    before alliances:vec
+    now    alliances:vec
++ Alea2538 (2538): member
++ Alea945 (945): kicked, memberId
++ Alea5744 (5744): memberId, online
+~ AllianceModificationEmblemValidMessage (8527):
+    before Alliancemblem:GuildEmblem
+    now    allianceEmblem:AleaType6497
++ Alea5648 (5648): result
+~ AllianceModificationValidMessage (7283):
+    before allianceName:UTF, allianceTag:UTF, Alliancemblem:GuildEmblem
+    now    allianceName:UTF, allianceTag:UTF, allianceEmblem:AleaType6497
++ Alea9206 (9206): parentRankId, gfxId, name
++ Alea8022 (8022): rankId, newRankId
++ Alea9275 (9275): ranks
++ Alea7383 (7383): rankId, rights
++ Alea8759 (8759): accepted, playerId
++ Alea5178 (5178): deleted
++ Alea5111 (5111): accepted, allianceInformation
+~ GameFightPlacementSwapPositionsMessage (121):
+    before dispositions:vec
+    now    dispositions:vec
++ Alea6378 (6378): isApplication
++ Alea8915 (8915): playerName, playerId
++ Alea9160 (9160): applies
++ Alea8362 (8362): apply, state, playerId
++ Alea2579 (2579): 
++ Alea96 (96): allianceInformation, apply
++ Alea961 (961): applyText, allianceId
++ Alea6742 (6742): applyText, allianceId
++ Alea5166 (5166): allianceFightInfo, fighter, team
++ Alea5651 (5651): allianceFightInfo, fighterId
++ Alea3017 (3017): allianceFightInfo
++ Alea1055 (1055): allianceFights
++ Alea460 (460): allianceFightInfo, newPhase
++ Alea6373 (6373): allianceFightInfo, phase
+~ KohUpdateMessage (2399):
+    before alliances:vec, allianceNbMembers:vec, allianceRoundWeigth:vec, allianceMatchScore:vec, allianceMapWinners:vec, allianceMapWinnerScore:VarUhInt, allianceMapMyAllianceScore:VarUhInt, nextTickTime:Double
+    now    kohAllianceInfo:vec, startingAvaTimestamp:Int, nextTickTime:Double
++ Alea4175 (4175): winner
++ Alea9279 (9279): recruitmentData
++ Alea9974 (9974): recruitmentData
+~ AllianceSummaryMessage (2726):
+    before alliances:vec
+    now    alliances:vec
+~ AllianceSummaryRequestMessage (5726):
+    before nameFilter:UTF, tagFilter:UTF, playerNameFilter:UTF, sortType:Byte, sortDescending:Boolean
+    now    nameFilter:UTF, tagFilter:UTF, playerNameFilter:UTF, sortType:UnsignedByte, sortDescending:Boolean
+~ AccountCapabilitiesMessage (6151):
+    before flags:flags, accountId:Int, breedsVisible:VarUhInt, breedsAvailable:VarUhInt, status:Byte
+    now    flags:flags, accountId:Int, breedsVisible:VarInt, breedsAvailable:VarInt, status:UnsignedByte
+~ AccountLoggingKickedMessage (3644):
+    before days:VarUhShort, hours:Byte, minutes:Byte
+    now    days:VarShort, hours:UnsignedByte, minutes:UnsignedByte
+~ ReloginTokenStatusMessage (6562):
+    before validToken:Boolean, ticket:vec
+    now    validToken:Boolean, ticket:vec
+~ ServerSettingsMessage (6912):
+    before flags:flags, lang:UTF, community:Byte, gameType:Byte, arenaLeaveBanTime:VarUhShort, itemMaxLevel:Int
+    now    flags:flags, lang:UTF, community:UnsignedByte, gameType:UnsignedByte, arenaLeaveBanTime:VarShort, itemMaxLevel:Int
+~ CompassResetMessage (6674):
+    before type:Byte
+    now    type:UnsignedByte
+~ CompassUpdateMessage (2075):
+    before type:Byte, coords:poly
+    now    type:UnsignedByte, coords:poly
+~ BasicDateMessage (9259):
+    before day:Byte, month:Byte, year:Short
+    now    day:UnsignedByte, month:UnsignedByte, year:Short
+~ BasicLatencyStatsMessage (1605):
+    before latency:UnsignedShort, sampleCount:VarUhShort, max:VarUhShort
+    now    latency:Short, sampleCount:VarShort, max:VarShort
+~ BasicWhoIsMessage (5367):
+    before flags:flags, position:Byte, accountTag:AccountTagInformation, accountId:Int, playerName:UTF, playerId:VarUhLong, areaId:Short, serverId:Short, originServerId:Short, socialGroups:vec, playerState:Byte
+    now    flags:flags, position:UnsignedByte, accountTag:AccountTagInformation, accountId:Int, playerName:UTF, playerId:VarLong, areaId:Short, serverId:Short, originServerId:Short
+~ CurrentServerStatusUpdateMessage (2713):
+    before status:Byte
+    now    status:UnsignedByte
+~ SequenceNumberMessage (369):
+    before number:UnsignedShort
+    now    number:Short
+~ TextInformationMessage (1038):
+    before msgType:Byte, msgId:VarUhShort, parameters:vec
+    now    msgType:UnsignedByte, msgId:VarShort, parameters:vec
+~ AlignmentWarEffortDonationResultMessage (4122):
+    before result:Byte
+    now    result:UnsignedByte
+~ CharactersListMessage (9418):
+    before hasStartupActions:Boolean
+    now    characters:vec, hasStartupActions:Boolean
+~ CharacterCanBeCreatedResultMessage (2809):
+    before yesYouCan:?, characterSlots:int
+    now    yesYouCan:Boolean, characterSlots:UnsignedByte
+~ CharacterCreationResultMessage (5313):
+    before result:Byte, reason:Byte
+    now    result:UnsignedByte, reason:UnsignedByte
+~ CharacterNameSuggestionFailureMessage (1656):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ DebtsDeleteMessage (1534):
+    before reason:Byte, debts:vec
+    now    reason:UnsignedByte, debts:vec
+~ DebtsUpdateMessage (7100):
+    before action:Byte, debts:vec
+    now    action:UnsignedByte, debts:vec
+~ CharacterDeletionErrorMessage (6056):
+    before reason:Byte
+    now    reason:UnsignedByte
++ Alea6242 (6242): characterId, characterName, secretQuestion, needSecretAnswer
++ Alea5833 (5833): characterId
+~ ForgettableSpellClientActionMessage (5708):
+    before spellId:Int, action:Byte
+    now    spellId:Int, action:UnsignedByte
+~ ForgettableSpellDeleteMessage (4294):
+    before reason:Byte, spells:vec
+    now    reason:UnsignedByte, spells:vec
+~ ForgettableSpellListUpdateMessage (8446):
+    before action:Byte, spells:vec
+    now    action:UnsignedByte, spells:vec
++ Alea9665 (9665): actorId, modifier
++ Alea4699 (4699): actorId, actionType, modifierType, spellId
+~ CharacterLevelUpMessage (3888):
+    before newLevel:VarUhShort, newPrestige:uint
+    now    newLevel:VarShort, newPrestige:VarShort
+~ ChannelEnablingChangeMessage (4807):
+    before channel:Byte, enable:Boolean
+    now    channel:UnsignedByte, enable:Boolean
+~ ChannelEnablingMessage (8252):
+    before channel:Byte, enable:Boolean
+    now    channel:UnsignedByte, enable:Boolean
+~ EnabledChannelsMessage (8317):
+    before channels:vec, disallowed:vec
+    now    channels:vec, disallowed:vec
+~ ChatAbstractServerMessage (9353):
+    before channel:Byte, content:UTF, timestamp:Int, fingerprint:UTF
+    now    channel:UnsignedByte, content:UTF, timestamp:Int, fingerprint:UTF
+~ ChatClientMultiMessage (9357):
+    before channel:Byte
+    now    channel:UnsignedByte
+~ ChatErrorMessage (8286):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ ChatSmileyExtraPackListMessage (7225):
+    before packIds:vec
+    now    packIds:vec
+~ MoodSmileyResultMessage (8497):
+    before resultCode:Byte, smileyId:VarUhShort
+    now    resultCode:UnsignedByte, smileyId:VarShort
++ Alea61 (61): taxCollectorId, spell
++ Alea2643 (2643): presetId, spell
++ Alea7568 (7568): information
++ Alea234 (234): taxCollectorId, movedFrom, movedTo
++ Alea1282 (1282): presetId, movedFrom, movedTo
++ Alea1024 (1024): taxCollectorId, slot
++ Alea2130 (2130): presetId, slot
++ Alea8165 (8165): taxCollectorId
++ Alea9396 (9396): taxCollectorId
+~ TaxCollectorErrorMessage (2114):
+    before reason:Byte
+    now    reason:UnsignedByte
++ Alea9412 (9412): taxCollectorId, harvesterId, harvesterName
+~ TaxCollectorListMessage (3324):
+    before nbcollectorMax:Byte, fightersInformations:vec, infoType:Byte
+    now    informations:vec, nbcollectorMax:UnsignedByte, fightersInformations:vec, infoType:UnsignedByte
+~ TaxCollectorMovementAddMessage (5745):
+    before informations:poly
+    now    description:poly
++ Alea7681 (7681): taxCollectorId, taxCollectorSpells
++ Alea8015 (8015): presets
++ Alea5819 (5819): presetId, taxCollectorSpells
++ Alea3362 (3362): collectorId
+~ TaxCollectorStateUpdateMessage (382):
+    before uniqueId:Double, state:Byte
+    now    uniqueId:Double, state:UnsignedByte
+~ TopTaxCollectorListMessage (9339):
+    before isDungeon:Boolean
+    now    dungeonTaxCollectorsInformation:vec, worldTaxCollectorsInformation:vec
+~ DisplayNumericalValuePaddockMessage (7903):
+    before rideId:Int, value:Int, type:Byte
+    now    rideId:Int, value:Int, type:UnsignedByte
++ Alea1910 (1910): challengeInformation
++ Alea3796 (3796): challengeBonus
++ Alea2631 (2631): challengeMod
++ Alea3759 (3759): challengeMod
++ Alea2139 (2139): challengeNumber
++ Alea1008 (1008): challengeProposals, timer
++ Alea9312 (9312): challengeMod
++ Alea7816 (7816): challengeInformation
++ Alea7424 (7424): challengeId
++ Alea3251 (3251): challengeInformation
++ Alea4777 (4777): challengeId
++ Alea248 (248): challengeId
+~ GameFightJoinMessage (8292):
+    before flags:flags, timeMaxBeforeFightStart:Short, fightType:Byte
+    now    flags:flags, timeMaxBeforeFightStart:Short, fightType:UnsignedByte
+~ GameFightNewWaveMessage (8046):
+    before id:Byte, teamId:Byte, nbTurnBeforeNextWave:Short
+    now    id:UnsignedByte, teamId:UnsignedByte, nbTurnBeforeNextWave:Short
+~ GameFightOptionStateUpdateMessage (8997):
+    before fightId:VarUhShort, teamId:Byte, option:Byte, state:Boolean
+    now    fightId:VarShort, teamId:UnsignedByte, option:UnsignedByte, state:Boolean
+~ GameFightOptionToggleMessage (4624):
+    before option:Byte
+    now    option:UnsignedByte
+~ GameFightPlacementPossiblePositionsMessage (9103):
+    before positionsForChallengers:vec, positionsForDefenders:vec, teamNumber:Byte
+    now    positionsForChallengers:vec, positionsForDefenders:vec, teamNumber:UnsignedByte
+~ GameFightRemoveTeamMemberMessage (9880):
+    before fightId:VarUhShort, teamId:Byte, charId:Double
+    now    fightId:VarShort, teamId:UnsignedByte, charId:Double
+~ GameFightSpectateMessage (8642):
+    before effects:vec, marks:vec, gameTurn:VarUhShort, fightStart:Int, idols:vec, fxTriggerCounts:vec
+    now    effects:vec, marks:vec, gameTurn:VarShort, fightStart:Int, idols:vec, fxTriggerCounts:vec
+~ GameFightResumeMessage (7286):
+    before spellCooldowns:vec, summonCount:Byte, bombCount:Byte
+    now    spellCooldowns:vec, summonCount:UnsignedByte, bombCount:UnsignedByte
+~ GameFightStartingMessage (1557):
+    before fightType:Byte, fightId:VarUhShort, attackerId:Double, defenderId:Double, containsBoss:Boolean, monsters:vec
+    now    fightType:UnsignedByte, fightId:VarShort, attackerId:Double, defenderId:Double, containsBoss:Boolean, monsters:vec
+~ GameFightStartMessage (2967):
+    before idols:vec
+    now    idols:vec
+~ GameContextCreateMessage (7801):
+    before context:Byte
+    now    context:UnsignedByte
+~ GameContextRemoveElementWithEventMessage (8008):
+    before elementEventId:Byte
+    now    elementEventId:UnsignedByte
+~ GameContextRemoveMultipleElementsWithEventsMessage (5847):
+    before elementEventIds:vec
+    now    elementEventIds:vec
+~ GameMapChangeOrientationRequestMessage (4063):
+    before direction:Byte
+    now    direction:UnsignedByte
+~ MountDataErrorMessage (2152):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ MountEmoteIconUsedOkMessage (365):
+    before mountId:VarInt, reactionType:Byte
+    now    mountId:VarInt, reactionType:UnsignedByte
+~ MountEquipedErrorMessage (6791):
+    before errorType:Byte
+    now    errorType:UnsignedByte
+~ MountFeedRequestMessage (5261):
+    before mountUid:VarUhInt, mountLocation:Byte, mountFoodUid:VarUhInt, quantity:VarUhInt
+    now    mountUid:VarInt, mountLocation:UnsignedByte, mountFoodUid:VarInt, quantity:VarInt
+~ MountSetXpRatioRequestMessage (2700):
+    before xpRatio:Byte
+    now    xpRatio:UnsignedByte
+~ MountXpRatioMessage (294):
+    before ratio:Byte
+    now    ratio:UnsignedByte
+~ BreachRoomUnlockRequestMessage (3426):
+    before roomId:Byte
+    now    roomId:UnsignedByte
+~ BreachRoomUnlockResultMessage (127):
+    before roomId:Byte, result:Byte
+    now    roomId:UnsignedByte, result:UnsignedByte
+~ MapComplementaryInformationsBreachMessage (967):
+    before floor:VarUhInt, room:Byte, infinityMode:Short, branches:vec
+    now    floor:VarInt, room:UnsignedByte, infinityMode:Short, branches:vec
+~ GameRolePlayPlayerLifeStatusMessage (240):
+    before state:Byte, phenixMapId:Double
+    now    state:UnsignedByte, phenixMapId:Double
+~ GameRolePlayDelayedActionFinishedMessage (7529):
+    before delayedCharacterId:Double, delayTypeId:Byte
+    now    delayedCharacterId:Double, delayTypeId:UnsignedByte
+~ GameRolePlayDelayedActionMessage (9941):
+    before delayedCharacterId:Double, delayTypeId:Byte, delayEndTime:Double
+    now    delayedCharacterId:Double, delayTypeId:UnsignedByte, delayEndTime:Double
+~ DiceRollRequestMessage (9086):
+    before dice:VarUhInt, faces:VarUhInt, channel:Byte
+    now    dice:VarInt, faces:VarInt, channel:UnsignedByte
++ Alea3895 (3895): articleId
+~ EmoteAddMessage (5779):
+    before emoteId:UnsignedShort
+    now    emoteId:Short
+~ EmoteListMessage (5784):
+    before emoteIds:vec
+    now    emoteIds:vec
+~ EmotePlayAbstractMessage (9308):
+    before emoteId:UnsignedShort, emoteStartTime:Double
+    now    emoteId:Short, emoteStartTime:Double
+~ EmotePlayErrorMessage (7052):
+    before emoteId:UnsignedShort
+    now    emoteId:Short
+~ EmotePlayRequestMessage (9735):
+    before emoteId:UnsignedShort
+    now    emoteId:Short
+~ EmoteRemoveMessage (15):
+    before emoteId:UnsignedShort
+    now    emoteId:Short
+~ GameRolePlayArenaRegistrationStatusMessage (9675):
+    before registered:Boolean, step:Byte, battleMode:Int
+    now    registered:Boolean, step:UnsignedByte, battleMode:Int
+~ GameRolePlayShowActorWithEventMessage (6157):
+    before actorEventId:Byte
+    now    actorEventId:UnsignedByte
+~ ChangeHavenBagRoomRequestMessage (5195):
+    before roomId:Byte
+    now    roomId:UnsignedByte
+~ ChangeThemeRequestMessage (9108):
+    before theme:Byte
+    now    theme:UnsignedByte
+~ HavenBagDailyLoteryMessage (4027):
+    before returnType:Byte, gameActionId:UTF
+    now    returnType:UnsignedByte, gameActionId:UTF
+~ HavenBagFurnituresRequestMessage (4261):
+    before cellIds:vec, funitureIds:vec, orientations:vec
+    now    cellIds:vec, funitureIds:vec, orientations:vec
+~ HavenBagPackListMessage (7957):
+    before packIds:vec
+    now    packIds:vec
+~ HavenBagRoomUpdateMessage (2343):
+    before action:Byte, roomsPreview:vec
+    now    action:UnsignedByte, roomsPreview:vec
+~ HouseToSellFilterMessage (4538):
+    before areaId:Int, atLeastNbRoom:Byte, atLeastNbChest:Byte, skillRequested:VarUhShort, maxPrice:VarUhLong, orderBy:Byte
+    now    areaId:Int, atLeastNbRoom:UnsignedByte, atLeastNbChest:UnsignedByte, skillRequested:VarShort, maxPrice:VarLong, orderBy:UnsignedByte
+~ JobCrafterDirectoryListRequestMessage (9236):
+    before jobId:Byte
+    now    jobId:UnsignedByte
+~ JobCrafterDirectoryRemoveMessage (9929):
+    before jobId:Byte, playerId:VarUhLong
+    now    jobId:UnsignedByte, playerId:VarLong
+~ LockableCodeResultMessage (6533):
+    before result:Byte
+    now    result:UnsignedByte
+~ LockableShowCodeDialogMessage (3100):
+    before changeOrUse:Boolean, codeSize:Byte
+    now    changeOrUse:Boolean, codeSize:UnsignedByte
+~ MapComplementaryInformationsDataInHavenBagMessage (9063):
+    before ownerInformations:CharacterMinimalInformations, theme:Byte, roomId:Byte, maxRoomId:Byte
+    now    ownerInformations:CharacterMinimalInformations, theme:UnsignedByte, roomId:UnsignedByte, maxRoomId:UnsignedByte
+~ NpcGenericActionRequestMessage (9875):
+    before npcId:Int, npcActionId:Byte, npcMapId:Double
+    now    npcId:Int, npcActionId:UnsignedByte, npcMapId:Double
+~ TaxCollectorDialogQuestionExtendedMessage (5492):
+    before maxPods:VarUhShort, prospecting:VarUhShort, wisdom:VarUhShort, taxCollectorsCount:Byte, taxCollectorAttack:Int, kamas:VarUhLong, experience:VarUhLong, pods:VarUhInt, itemsValue:VarUhLong
+    now    maxPods:VarShort, prospecting:VarShort, wisdom:VarShort, taxCollectorsCount:UnsignedByte, taxCollectorAttack:Int, kamas:VarLong, experience:VarLong, pods:VarInt, itemsValue:VarLong
+~ PaddockToSellFilterMessage (2745):
+    before areaId:Int, atLeastNbMount:Byte, atLeastNbMachine:Byte, maxPrice:VarUhLong, orderBy:Byte
+    now    areaId:Int, atLeastNbMount:UnsignedByte, atLeastNbMachine:UnsignedByte, maxPrice:VarLong, orderBy:UnsignedByte
+~ AbstractPartyMemberInFightMessage (3039):
+    before reason:Byte, memberId:VarUhLong, memberAccountId:Int, memberName:UTF, fightId:VarUhShort, timeBeforeFightStart:VarShort
+    now    reason:UnsignedByte, memberId:VarLong, memberAccountId:Int, memberName:UTF, fightId:VarShort, timeBeforeFightStart:VarShort
+~ PartyMemberInBreachFightMessage (7058):
+    before floor:VarUhInt, room:Byte
+    now    floor:VarInt, room:UnsignedByte
+~ PartyEntityUpdateLightMessage (2794):
+    before indexId:Byte
+    now    indexId:UnsignedByte
+~ PartyCannotJoinErrorMessage (6811):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ PartyInvitationDetailsMessage (7224):
+    before partyType:Byte, partyName:UTF, fromId:VarUhLong, fromName:UTF, leaderId:VarUhLong, members:vec, guests:vec
+    now    partyType:UnsignedByte, partyName:UTF, fromId:VarLong, fromName:UTF, leaderId:VarLong, members:vec, guests:vec
+~ PartyInvitationMessage (9994):
+    before partyType:Byte, partyName:UTF, maxParticipants:Byte, fromId:VarUhLong, fromName:UTF, toId:VarUhLong
+    now    partyType:UnsignedByte, partyName:UTF, maxParticipants:UnsignedByte, fromId:VarLong, fromName:UTF, toId:VarLong
+~ PartyJoinMessage (7766):
+    before partyType:Byte, partyLeaderId:VarUhLong, maxParticipants:Byte, members:vec, guests:vec, restricted:Boolean, partyName:UTF
+    now    partyType:UnsignedByte, partyLeaderId:VarLong, maxParticipants:UnsignedByte, members:vec, guests:vec, restricted:Boolean, partyName:UTF
+~ PartyNameSetErrorMessage (9806):
+    before result:Byte
+    now    result:UnsignedByte
+~ StatsUpgradeRequestMessage (9703):
+    before useAdditionnal:Boolean, statId:Byte, boostPoint:VarUhShort
+    now    useAdditionnal:Boolean, statId:UnsignedByte, boostPoint:VarShort
+~ StatsUpgradeResultMessage (9292):
+    before result:Byte, nbCharacBoost:VarUhShort
+    now    result:UnsignedByte, nbCharacBoost:VarShort
+~ TreasureHuntAvailableRetryCountUpdateMessage (9074):
+    before questType:Byte, availableRetryCount:Int
+    now    questType:UnsignedByte, availableRetryCount:Int
+~ TreasureHuntDigRequestAnswerMessage (5500):
+    before questType:Byte, result:Byte
+    now    questType:UnsignedByte, result:UnsignedByte
+~ TreasureHuntDigRequestAnswerFailedMessage (1879):
+    before wrongFlagCount:Byte
+    now    wrongFlagCount:UnsignedByte
+~ TreasureHuntDigRequestMessage (1222):
+    before questType:Byte
+    now    questType:UnsignedByte
+~ TreasureHuntFinishedMessage (1228):
+    before questType:Byte
+    now    questType:UnsignedByte
+~ TreasureHuntFlagRemoveRequestMessage (9158):
+    before questType:Byte, index:Byte
+    now    questType:UnsignedByte, index:UnsignedByte
+~ TreasureHuntFlagRequestAnswerMessage (4633):
+    before questType:Byte, result:Byte, index:Byte
+    now    questType:UnsignedByte, result:UnsignedByte, index:UnsignedByte
+~ TreasureHuntFlagRequestMessage (7053):
+    before questType:Byte, index:Byte
+    now    questType:UnsignedByte, index:UnsignedByte
+~ TreasureHuntGiveUpRequestMessage (6219):
+    before questType:Byte
+    now    questType:UnsignedByte
+~ TreasureHuntMessage (7532):
+    before questType:Byte, startMapId:Double, knownStepsList:vec, totalStepCount:Byte, checkPointCurrent:VarUhInt, checkPointTotal:VarUhInt, availableRetryCount:Int, flags:vec
+    now    questType:UnsignedByte, startMapId:Double, knownStepsList:vec, totalStepCount:UnsignedByte, checkPointCurrent:VarInt, checkPointTotal:VarInt, availableRetryCount:Int, flags:vec
+~ TreasureHuntRequestAnswerMessage (5573):
+    before questType:Byte, result:Byte
+    now    questType:UnsignedByte, result:UnsignedByte
+~ LeaveDialogMessage (9859):
+    before dialogType:Byte
+    now    dialogType:UnsignedByte
+~ PauseDialogMessage (7338):
+    before dialogType:Byte
+    now    dialogType:UnsignedByte
+~ ContactAddFailureMessage (8674):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ FriendAddFailureMessage (6238):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ IgnoredAddFailureMessage (7043):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ GuestLimitationMessage (6899):
+    before reason:Byte
+    now    reason:UnsignedByte
++ Alea3123 (3123): isApplication
+~ GuildListApplicationAnswerMessage (1999):
+    before applies:vec
+    now    applies:vec
+~ GuildListApplicationModifiedMessage (2768):
+    before apply:GuildApplicationInformation, state:Byte, playerId:VarUhLong
+    now    apply:AleaType9221, state:UnsignedByte, playerId:VarLong
+~ GuildPlayerApplicationInformationMessage (9246):
+    before guildInformation:GuildInformations, apply:GuildApplicationInformation
+    now    guildInformation:GuildInformations, apply:AleaType9221
+~ ChallengeFightJoinRefusedMessage (6067):
+    before playerId:VarUhLong, reason:Byte
+    now    playerId:VarLong, reason:UnsignedByte
+~ GuildChangeMemberParametersMessage (4048):
+    before memberId:VarUhLong, rankId:VarUhInt, experienceGivenPercent:Byte
+    now    memberId:VarLong, rankId:VarInt, experienceGivenPercent:UnsignedByte
+~ GuildCharacsUpgradeRequestMessage (2078):
+    before charaTypeTarget:Byte
+    now    charaTypeTarget:UnsignedByte
+~ GuildCreationResultMessage (255):
+    before result:Byte
+    now    result:UnsignedByte
+~ GuildCreationValidMessage (3944):
+    before guildName:UTF, guildEmblem:GuildEmblem
+    now    guildName:UTF, guildEmblem:AleaType6497
+~ GuildFactsMessage (1114):
+    before infos:poly, creationDate:Int, nbTaxCollectors:VarUhShort, members:vec
+    now    infos:poly, creationDate:Int, nbTaxCollectors:VarShort, members:vec
+~ GuildGetInformationsMessage (3524):
+    before infoType:Byte
+    now    infoType:UnsignedByte
+~ GuildInformationsMembersMessage (7913):
+    before members:vec
+    now    members:vec
+~ GuildInformationsMemberUpdateMessage (6383):
+    before member:GuildMember
+    now    member:AleaType5050
+~ GuildInformationsPaddocksMessage (6826):
+    before nbPaddockMax:Byte, paddocksInformations:vec
+    now    nbPaddockMax:UnsignedByte, paddocksInformations:vec
+~ GuildInvitationStateRecrutedMessage (6644):
+    before invitationState:Byte
+    now    invitationState:UnsignedByte
+~ GuildInvitationStateRecruterMessage (2642):
+    before recrutedName:UTF, invitationState:Byte
+    now    recrutedName:UTF, invitationState:UnsignedByte
+~ GuildModificationEmblemValidMessage (2997):
+    before guildEmblem:GuildEmblem
+    now    guildEmblem:AleaType6497
+~ ExchangeAcceptMessage (295):
+    before 
+    now    result:UnsignedByte
+~ GuildModificationValidMessage (7723):
+    before guildName:UTF, guildEmblem:GuildEmblem
+    now    guildName:UTF, guildEmblem:AleaType6497
+~ GuildRanksMessage (4009):
+    before ranks:vec
+    now    ranks:vec
+~ GuildSummaryRequestMessage (3167):
+    before flags:flags, nameFilter:UTF, criterionFilter:vec, languagesFilter:vec, recruitmentTypeFilter:vec, minLevelFilter:Short, maxLevelFilter:Short, minPlayerLevelFilter:Short, maxPlayerLevelFilter:Short, minSuccessFilter:VarUhInt, maxSuccessFilter:VarUhInt, sortType:Byte
+    now    flags:flags, nameFilter:UTF
++ Alea5895 (5895): uniqueId, object, added, characteristics
+~ UpdateAllGuildRankRequestMessage (5055):
+    before ranks:vec
+    now    ranks:vec
+~ UpdateGuildRankRequestMessage (1496):
+    before rank:GuildRankInformation
+    now    rank:AleaType2084
+~ OnConnectionEventMessage (9748):
+    before eventType:Byte
+    now    eventType:UnsignedByte
+~ InteractiveUseRequestMessage (3905):
+    before elemId:?, skillInstanceUid:?
+    now    elemId:VarInt, skillInstanceUid:VarInt
+~ TeleportDestinationsMessage (9573):
+    before type:Byte, destinations:vec
+    now    type:UnsignedByte, destinations:vec
+~ TeleportRequestMessage (9464):
+    before sourceType:Byte, destinationType:Byte, mapId:Double
+    now    sourceType:UnsignedByte, destinationType:UnsignedByte, mapId:Double
+~ ExchangeCraftResultMessage (8578):
+    before craftResult:Byte
+    now    craftResult:UnsignedByte
+~ ExchangeCraftResultMagicWithObjectDescMessage (5388):
+    before magicPoolStatus:Byte
+    now    magicPoolStatus:UnsignedByte
+~ ExchangeErrorMessage (3040):
+    before errorType:Byte
+    now    errorType:UnsignedByte
+~ ExchangeHandleMountsMessage (307):
+    before actionType:Byte, ridesId:vec
+    now    actionType:UnsignedByte, ridesId:vec
+~ ExchangeItemAutoCraftStopedMessage (1035):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ ExchangeOkMultiCraftMessage (6286):
+    before initiatorId:VarUhLong, otherId:VarUhLong, role:Byte
+    now    initiatorId:VarLong, otherId:VarLong, role:UnsignedByte
+~ ExchangeRequestMessage (7691):
+    before exchangeType:Byte
+    now    exchangeType:UnsignedByte
+~ ExchangeRequestedMessage (2880):
+    before exchangeType:Byte
+    now    exchangeType:UnsignedByte
+~ ExchangeStartedMessage (7941):
+    before exchangeType:Byte
+    now    exchangeType:UnsignedByte
++ Alea4235 (4235): information
++ Alea5477 (5477): collectorName, worldX, worldY, mapId, subAreaId, userName, callerId, callerName, pods, objectsInfos, look
+~ JobBookSubscribeRequestMessage (1647):
+    before jobIds:vec
+    now    jobIds:vec
++ Alea3719 (3719): uid
+~ ObjectErrorMessage (1735):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ SymbioticObjectErrorMessage (3657):
+    before errorCode:Byte
+    now    errorCode:UnsignedByte
+~ ObjectAddedMessage (9738):
+    before object:ObjectItem, origin:Byte
+    now    object:ObjectItem, origin:UnsignedByte
+~ ObjectJobAddedMessage (8525):
+    before jobId:Byte
+    now    jobId:UnsignedByte
+~ ObjectQuantityMessage (4165):
+    before objectUID:VarUhInt, quantity:VarUhInt, origin:Byte
+    now    objectUID:VarInt, quantity:VarInt, origin:UnsignedByte
+~ AccessoryPreviewErrorMessage (5308):
+    before error:Byte
+    now    error:UnsignedByte
++ Alea3737 (3737): beneficiaries
++ Alea7361 (7361): nuggetsQuantity
+~ IconPresetSaveRequestMessage (156):
+    before presetId:Short, symbolId:Byte, updateData:Boolean
+    now    presetId:Short, symbolId:UnsignedByte, updateData:Boolean
+~ IconNamedPresetSaveRequestMessage (3080):
+    before name:UTF, type:Byte
+    now    name:UTF, type:UnsignedByte
+~ PresetDeleteResultMessage (1303):
+    before presetId:Short, code:Byte
+    now    presetId:Short, code:UnsignedByte
+~ PresetSaveErrorMessage (221):
+    before presetId:Short, code:Byte
+    now    presetId:Short, code:UnsignedByte
+~ PresetUseResultMessage (2982):
+    before presetId:Short, code:Byte
+    now    presetId:Short, code:UnsignedByte
++ Alea3378 (3378): prism
++ Alea2689 (2689): prism
++ Alea4128 (4128): prism, result
++ Alea1921 (1921): prism
+~ PrismsListRegisterMessage (2503):
+    before listen:Byte
+    now    listen:UnsignedByte
+~ ActivitySuggestionsRequestMessage (7975):
+    before minLevel:VarUhShort, maxLevel:VarUhShort, areaId:VarUhShort, activityCategoryId:VarUhShort, nbCards:UnsignedShort
+    now    minLevel:VarShort, maxLevel:VarShort, areaId:VarShort, activityCategoryId:VarShort, nbCards:Short
+~ AlignmentRankUpdateMessage (5018):
+    before alignmentRank:Byte, verbose:Boolean
+    now    alignmentRank:UnsignedByte, verbose:Boolean
+~ UpdateMapPlayersAgressableStatusMessage (1310):
+    before playerIds:vec, enable:vec
+    now    playerIds:vec, enable:vec
+~ UpdateSelfAgressableStatusMessage (554):
+    before status:Byte, probationTime:Int
+    now    status:UnsignedByte, probationTime:Int
+~ ShopArticlesListMessage (15903):
+    before articles:?, categoryId:uint, totalCount:uint
+    now    Articles:vec, CategoryId:VarUhInt, TotalCount:VarUhInt
+~ ShopBuyResultMessage (15906):
+    before success:Boolean, articleId:uint, newBalance:Number, orderStatus:String
+    now    Success:Boolean, ArticleId:VarUhInt, NewBalance:Double, OrderStatus:UTF
+~ ShopCatalogInvalidatedMessage (15912):
+    before catalogRevision:Number
+    now    CatalogRevision:VarLong
+~ ShopHomeMessage (15901):
+    before categories:?, gondolaArticles:?, highlights:?
+    now    Categories:vec, GondolaArticles:vec, Highlights:vec
+~ ShopMoneyMessage (15908):
+    before amount:Number, linkedOgrines:Number
+    now    Amount:Double, LinkedOgrines:Double
+~ ShortcutBarAddErrorMessage (406):
+    before error:Byte
+    now    error:UnsignedByte
+~ ShortcutBarAddRequestMessage (5625):
+    before barType:Byte, shortcut:poly
+    now    barType:UnsignedByte, shortcut:poly
+~ ShortcutBarContentMessage (3605):
+    before barType:Byte, shortcuts:vec
+    now    barType:UnsignedByte, shortcuts:vec
+~ ShortcutBarRefreshMessage (7502):
+    before barType:Byte, shortcut:poly
+    now    barType:UnsignedByte, shortcut:poly
+~ ShortcutBarRemovedMessage (8171):
+    before barType:Byte, slot:Byte
+    now    barType:UnsignedByte, slot:UnsignedByte
+~ ShortcutBarRemoveErrorMessage (1389):
+    before error:Byte
+    now    error:UnsignedByte
+~ ShortcutBarRemoveRequestMessage (6194):
+    before barType:Byte, slot:Byte
+    now    barType:UnsignedByte, slot:UnsignedByte
+~ ShortcutBarReplacedMessage (8456):
+    before barType:Byte, shortcut:poly
+    now    barType:UnsignedByte, shortcut:poly
+~ ShortcutBarSwapErrorMessage (2623):
+    before error:Byte
+    now    error:UnsignedByte
+~ ShortcutBarSwapRequestMessage (736):
+    before barType:Byte, firstSlot:Byte, secondSlot:Byte
+    now    barType:UnsignedByte, firstSlot:UnsignedByte, secondSlot:UnsignedByte
+~ ContactLookRequestMessage (4280):
+    before requestId:UnsignedByte, contactType:Byte
+    now    requestId:UnsignedByte, contactType:UnsignedByte
++ Alea5289 (5289): socialFightInfo
++ Alea5697 (5697): socialFightInfo
++ Alea6499 (6499): socialFightInfo, replacedCharacterId
++ Alea1273 (1273): characterId
++ Alea2860 (2860): actionId, characterId
++ Alea8600 (8600): newAction
++ Alea1257 (1257): flags(success,automaticAction), actionId
+~ ExchangeStartOkHumanVendorMessage (1976):
+    before sellerId:Double, objectsInfos:vec
+    now    actions:vec
+~ SubscriptionLimitationMessage (5316):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ OrnamentSelectErrorMessage (3874):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ TitleSelectErrorMessage (5537):
+    before reason:Byte
+    now    reason:UnsignedByte
+~ ClientUIOpenedMessage (8855):
+    before type:Byte
+    now    type:UnsignedByte
+~ LoginQueueStatusMessage (9732):
+    before position:UnsignedShort, total:UnsignedShort
+    now    position:Short, total:Short
+~ QueueStatusMessage (9417):
+    before position:UnsignedShort, total:UnsignedShort
+    now    position:Short, total:Short
+~ CheckFileMessage (670):
+    before filenameHash:UTF, type:Byte, value:UTF
+    now    filenameHash:UTF, type:UnsignedByte, value:UTF
+~ CheckFileRequestMessage (2671):
+    before filename:UTF, type:Byte
+    now    filename:UTF, type:UnsignedByte
+~ CheckIntegrityMessage (140):
+    before data:vec
+    now    data:vec
+~ RawDataMessage (6253):
+    before content:ByteArray
+    now    content:vec
++ Alea667 (667): subscriptionElapsedDuration
+~ HaapiAuthErrorMessage (2280):
+    before type:Byte
+    now    type:UnsignedByte
+~ HaapiValidationMessage (9230):
+    before action:Byte, code:Byte
+    now    action:UnsignedByte, code:UnsignedByte
+~ HaapiCancelBidRequestMessage (931):
+    before id:VarUhLong, type:Byte
+    now    id:VarLong, type:UnsignedByte
+~ HaapiConfirmationMessage (7492):
+    before kamas:VarUhLong, amount:VarUhLong, rate:VarUhShort, action:Byte, transaction:UTF
+    now    kamas:VarLong, amount:VarLong, rate:VarShort, action:UnsignedByte, transaction:UTF
+~ HaapiConfirmationRequestMessage (1223):
+    before kamas:VarUhLong, ogrines:VarUhLong, rate:VarUhShort, action:Byte
+    now    kamas:VarLong, ogrines:VarLong, rate:VarShort, action:UnsignedByte
+~ HaapiSessionMessage (7022):
+    before key:UTF, type:Byte
+    now    key:UTF, type:UnsignedByte
++ AleaObj_f1 (null): 
++ AleaObj_Yd (null): 
++ AleaObj_bB (null): 
++ AleaObj_Cw (null): 
++ AleaObj_wB (null): 
++ AleaObj_TB (null): 
++ AleaObj__d (null): 
++ AleaObj_m1 (null): 
++ AleaObj__f (null): 
++ AleaObj_B9t (null): mapId, type, network, elementId, skillId, cell, arrivalCell, cost
++ AleaObj_Lw (null): 
++ AleaObj_RJ (null): 
++ AleaObj_I5e (null): 
++ AleaObj_L$ (null): 
++ AleaObj_SR (null): 
++ AleaObj_sEe (null): id, itemId, name, description, price, currency, categoryId, imageUrl, expirationDate, quantity
++ AleaObj_D7t (null): id, name, description, displayOrder, imageUrl
++ AleaObj_P7t (null): id, type, imageUrl, title, description, targetId
+~ NetworkMessage (null):
+    before receptionTime:int, sourceConnection:String
+    now    
+
+Not fully read:
+12180 N4e: this.tags=TK(e),this.groupSize=e.readUByte(),this.minLevel=e.readShort(),this.autoAccept=e.readBoolean(),this.description=e.readUTF()
+12181 D4e: this.tags=TK(e),this.groupSize=e.readUByte(),this.minLevel=e.readShort(),this.autoAccept=e.readBoolean(),this.description=e.readUTF()
+12188 j4e: for(let t=0,i=e.readUShort();t<i;t++)this.announcements.push(BK(e))
+12189 G4e: this.announcement=this.present?BK(e):void 0,this.applicants=[];for(let t=0,i=e.readUShort();t<i;t++)this.applicants.push(t3t(e))
+12190 H4e: for(let t=0,i=e.readUShort();t<i;t++)this.applications.push({announcement:BK(e),state:e.readUByte()})
+1421 Z4e: const t=e.readUByte(),i={firstNameId:e.readVarShort(),lastNameId:e.readVarShort(),worldX:e.readShort(),worldY:e.readShort(),mapId:e.readDouble(),subAreaId:e.rea
+4265 W4e: this.guild={guildId:e.readVarInt(),guildName:e.readUTF(),guildLevel:e.readUByte()},e.remaining>0&&(this.allianceOwned=e.readBoolean())
+7476 X4e: this.basicInfos={firstNameId:e.readVarShort(),lastNameId:e.readVarShort(),worldX:e.readShort(),worldY:e.readShort(),mapId:e.readDouble(),subAreaId:e.readVarShor
+12201 J4e: const t=i=>{const r=e.readUByte();if(r>Koe)throw new Hc("Duo roster exceeds bound");return Array.from({length:r},i)};this.characterIds=t(()=>e.readLong()),this.
+12090 LK: for(let t=0,i=e.readUShort();t<i;t++){const r={id:e.readVarUhLong(),name:e.readUTF(),breed:e.readUByte(),level:e.readVarShort(),spells:[]};for(let s=0,n=e.readU
+12092 zK: this.picks=eCe(e)
+12340 UK: if(this.requestJson=e.readUTF(),Xj.encode(this.requestJson).length>_oe)throw new RangeError("Forge seal request too large")
+12341 tCe: const t=e.readInt();if(t<0||t>Joe||t>e.remaining)throw new RangeError("Invalid forge seal result length");this.resultJson=p3t.decode(e.readBytes(t))
+12080 sCe: for(let t=0,i=e.readUShort();t<i;t++){const r=new Pa;r.deserialize(e),this.equipment.push(r)}this.ascensionRank=e.readShort(),this.sex=e.readBoolean(),this.powe
+12346 Nx: const t=e.readShort();if(t<0||t>$oe)throw new RangeError(`Invalid lineage entry count: ${t}`);const i=[];for(let r=0;r<t;r++)i.push({lineageId:e.readInt(),level
+12348 c8: const t=e.readShort();if(t<0||t>ele)throw new RangeError(`Invalid fight halo count: ${t}`);const i=[];for(let r=0;r<t;r++)i.push({instanceId:e.readInt(),haloId:
+12222 Px: const t=e.readShort();if(t<0||t>Kj)throw new RangeError("Market price history");this.hours=[],this.averagePrices=[],this.quantities=[];for(let i=0;i<t;i++)this.
+12108 zx: ?new Xo:null,this.target?.deserialize(e),this.data=e.readUTF(),this.validate()
+12172 mCe: for(let t=0;t<tle;t++)this.chests.push(P3t(e));this.cosmeticRuns=e.readUByte(),this.cosmeticTarget=e.readUByte(),this.cosmeticState=e.readUByte(),this.deviceIte
+12173 gCe: for(let t=0,i=e.readUShort();t<i;t++)this.candidates.push({dungeonId:e.readShort(),bestNative:e.readUByte(),bestNiveau200:e.readUByte(),enterableMask:e.readShor
+12174 bCe: this.members=cCe(e)
+12177 yCe: this.members=cCe(e)
+12060 XK: for(let t=0,i=e.readShort();t<i;t++){const r=e.readVarShort(),s=e.readVarInt(),n=e.readBoolean(),o=e.readBoolean(),l=e.readVarShort(),d=e.readBoolean(),c=e.read
+12226 wCe: const t=e.readUByte();if(t>8)throw new RangeError("Party exceeds eight members.");this.members=[];for(let i=0;i<t;++i)this.members.push({id:e.readVarLong(),unlo
+12085 u8: const t=e.readUByte();if(t!==0&&t!==u8.tierCount)throw new RangeError(`Invalid Tourment tier count ${t}.`);this.tiers=[];for(let i=0;i<t;i++)this.tiers.push({hp
+12052 ACe: this.mode=e.remaining>0?e.readUByte():0
+12224 SCe: for(let i=ile(e);i>0;i--)this.ids.push(e.readDouble());const t=()=>{const i=[];for(let r=ile(e);r>0;r--){const s=new Jx;s.deserialize(e),i.push(s)}return i};if(
+6044 _j: e.readVarUhLong(),e.readVarUhLong(),e.readShort(),e.readShort()
+2397 mw: this.selectedLanguages=Array.from({length:e.readShort()},()=>e.readVarInt()),this.selectedCriterion=Array.from({length:e.readShort()},()=>e.readVarInt()),this.m
+1989 f8: this.spellId=Array.from({length:e.readUShort()},()=>e.readVarUhShort()),this.spellLevel=Array.from({length:e.readUShort()},()=>e.readShort())
+12113 qx: const t=e.readUShort();this.entries=[];for(let i=0;i<t;i++){const r={characterId:e.readVarLong(),name:af(e,64,"name"),level:e.readVarInt(),breed:e.readUByte(),s
+12114 jx: const t=e.readUShort();if(t>32)throw new RangeError("Staff menu sections.");this.sections=[];for(let i=0;i<t;i++){const r=af(e,128,"menu label"),s=af(e,256,"men
+12116 Gx: const t=e.readUShort();this.entries=[];for(let i=0;i<t;i++){const r={kind:e.readUByte(),names:af(e,256,"names"),accountId:e.readInt(),online:e.readBoolean(),tim
+12152 Og: const t=e.readShort();this.parameters=[];for(let i=0;i<t;i++)this.parameters.push(e.readUTF())
+12247 kCe: for(let t=e.readVarUhShort();t>0;t--)this.dungeons.push({dungeonId:e.readVarUhShort(),keyGid:e.readVarInt(),open:e.readBoolean(),owned:e.readBoolean(),held:e.re
+12248 TCe: for(let t=e.readUByte();t>0;t--)this.bosses.push({fighterId:e.readDouble(),dormant:e.readBoolean(),floorLife:e.readVarInt(),baseLife:e.readVarInt()})
+12058 mY: const t=e.readShort();this.Entries=[];for(let i=0;i<t;i++)this.Entries.push({contextualId:e.readInt(),power:e.readInt()})
+12165 gY: const t=e.readShort();this.Entries=[];for(let i=0;i<t;i++)this.Entries.push({contextualId:e.readInt(),rank:e.readShort()})
+12054 dB: const t=e.readUByte();this.options=[];for(let l=0;l<Math.max(3,Math.min(t,6));l++)this.options.push(y9t(e));if(this.rerolls=null,this.bans=null,this.tourment=nu
+12055 AS: this.expectedRerollSource=e.remaining>0?e.readUByte():255
+12053 XCe: this.recap=WCe(e)
+12057 bY: this.recap=WCe(e)
+12061 KCe: for(let t=0,i=e.readShort();t<i;t++)this.entries.push({objectiveId:e.readInt(),achievementId:e.readInt(),name:e.readUTF(),level:e.readShort(),done:e.readBoolean
+12166 YCe: for(let t=0,i=e.readShort();t<i;t++)this.ladders.push({dungeonId:e.readShort(),mode:e.readUByte(),bestTourment:e.readUByte(),done:e.readBoolean()})
+12059 vY: for(let t=0,i=e.readUByte();t<i;t++)this.bonuses.push(VCe(e));this.spellUpgrades=[];for(let t=0,i=e.readUByte();t<i;t++)this.spellUpgrades.push({spellId:e.readS
+12066 _Ce: e.remaining!==0&&(this.potionObjectUid=e.readInt(),this.targetBreedId=e.readUByte())
+12070 cB: for(let i=0,r=e.readUByte();i<r;i++)this.dofusObjectUids.push(e.readInt());this.classRootSpellId=e.readShort(),this.rank5Choice=e.remaining>0?e.readUByte():0,th
+15910 s5e: for(let t=0,i=e.readUShort();t<i;t++)this.Categories.push(S9t(e));this.FeaturedArticles=[];for(let t=0,i=e.readUShort();t<i;t++)this.FeaturedArticles.push(a5e(e
+15911 CS: for(let t=0,i=e.readUShort();t<i;t++)this.Articles.push(a5e(e));this.IncludeEnglish=e.remaining>0,this.IncludeEnglish&&(nG(e,this.Articles),t5e(this.Articles),t
+12073 l5e: this.HasMode=e.remaining>=2,this.mode=this.HasMode?e.readUByte():0,this.tier=this.HasMode?e.readUByte():0
+12074 d5e: for(let t=0,i=e.readUByte();t<i;t++)this.Entries.push({rank:e.readVarShort(),name:e.readUTF(),breedId:e.readUByte(),sex:e.readUByte(),level:e.readVarShort(),par
+6503 y5e: {const i=e.readUShort();this.selectedLanguages=new Array(i);for(let r=0;r<i;r++)this.selectedLanguages[r]=e.readVarInt()}{const i=e.readUShort();this.selectedCr
+834 Yx: e.readUByte()===0?this.ranking=null:(this.ranking=new K5e,this.ranking.deserialize(e)),e.readUByte()===0?this.leagueRanking=null:(this.leagueRanking=new X5e,thi
+6026 hSe: {const i=e.readUShort();this.effects=new Array(i);for(let r=0;r<i;r++){const s=new Ei;s.deserialize(e),this.effects[r]=s}}{const i=e.readUShort();this.capacitie
+2265 b1: {const i=e.readUShort();this.ancestor=new Array(i);for(let r=0;r<i;r++)this.ancestor[r]=e.readInt()}{const i=e.readUShort();this.behaviors=new Array(i);for(let 
+8381 hEe: {const i=e.readVarUhInt();this.credentials=new Array(i);for(let r=0;r<i;r++)this.credentials[r]=e.readUByte()}this.username=e.readUTF(),this.password=e.readUTF(
+5367 FJ: {const i=e.readUShort();this.socialGroups=new Array(i);for(let r=0;r<i;r++){const s=ke(e.readUShort(),TB);s.deserialize(e),this.socialGroups[r]=s}}this.playerSt
+3167 z$: {const i=e.readUShort();this.criterionFilter=new Array(i);for(let r=0;r<i;r++)this.criterionFilter[r]=e.readVarInt()}{const i=e.readUShort();this.languagesFilte

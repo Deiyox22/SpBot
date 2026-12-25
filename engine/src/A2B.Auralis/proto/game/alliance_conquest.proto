@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alliance.conquest;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message KOTHUpdateEvent {
+  message KOTHAllianceInformation {
+    message KOTHAllianceRoleNumber {
+      int64 member_count = 1;
+      int32 koth_role = 2;
+    }
+    message KOTHScore {
+      enum KothScoreType {
+        KOTH_SCORE_TYPE_FIGHT = 0;
+        KOTH_SCORE_TYPE_DOMINATION = 1;
+        KOTH_SCORE_TYPE_PRISM = 2;
+      }
+      .com.ankama.dofus.server.game.protocol.alliance.conquest.KOTHUpdateEvent.KOTHAllianceInformation.KOTHScore.KothScoreType score_type = 1;
+      int32 unknown2 = 2;
+      int32 unknown3 = 3;
+    }
+    .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 1;
+    repeated .com.ankama.dofus.server.game.protocol.alliance.conquest.KOTHUpdateEvent.KOTHAllianceInformation.KOTHAllianceRoleNumber koth_roles = 2;
+    int64 member_count = 3;
+    int32 match_domination_scores = 4;
+    repeated .com.ankama.dofus.server.game.protocol.alliance.conquest.KOTHUpdateEvent.KOTHAllianceInformation.KOTHScore scores = 5;
+  }
+  string starting_ava_timestamp = 1;
+  repeated .com.ankama.dofus.server.game.protocol.alliance.conquest.KOTHUpdateEvent.KOTHAllianceInformation koth_alliance_informations = 2;
+  int64 next_tick_time = 3;
+}
+
+message AllianceFightsInformationEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.SocialFight alliance_fights = 1;
+}
+
+message AllianceFightFighterAddedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 1;
+  .com.ankama.dofus.server.game.protocol.common.Character fighter = 2;
+  .com.ankama.dofus.server.game.protocol.common.Team team = 3;
+}
+
+message NuggetsListenStartRequest {
+}
+
+message AllianceFightJoinRequest {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 1;
+}
+
+message AllianceFightListenStopRequest {
+}
+
+message AllianceFightPhaseUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.FightPhaseInfo phase = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 2;
+}
+
+message NuggetsDistributionRequest {
+  repeated .com.ankama.dofus.server.game.protocol.alliance.conquest.NuggetsBeneficiary beneficiaries = 1;
+}
+
+message AllianceFightStartedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 1;
+  .com.ankama.dofus.server.game.protocol.common.FightPhaseInfo phase = 2;
+}
+
+message NuggetsInformationEvent {
+  int32 nuggets_quantity = 2;
+}
+
+message NuggetsListenStopRequest {
+}
+
+message AllianceFightFinishedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 1;
+}
+
+message NuggetsBeneficiary {
+  int32 nuggets_quantity = 1;
+  int64 character_id = 2;
+}
+
+message AllianceFightLeaveRequest {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 2;
+}
+
+message AllianceFightFighterRemovedEvent {
+  int64 fighter_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 2;
+}
+
+message AVAStateUpdateRequest {
+  bool enable = 1;
+}
+
+message AllianceFightReplaceRequest {
+  .com.ankama.dofus.server.game.protocol.common.SocialFightInformation fight_information = 1;
+  int64 to_replace_fighter_id = 2;
+}
+
+message KOTHEndEvent {
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation winner = 1;
+}
+
+message AllianceFightListenStartRequest {
+}

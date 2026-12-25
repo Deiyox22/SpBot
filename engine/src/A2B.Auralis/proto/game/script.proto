@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.script;
+
+option csharp_namespace = "Dofus.Game";
+
+message CinematicEvent {
+  repeated int32 unknown1 = 1;
+  int32 cinematic_id = 2;
+}

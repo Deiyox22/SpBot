@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.rank;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildRanksEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.RankInformation ranks = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.RankInformation unknown2 = 2;
+}
+
+message GuildRankUpdateRequest {
+  .com.ankama.dofus.server.game.protocol.common.RankInformation rank = 1;
+}
+
+message GuildRankCreateRequest {
+  string name = 1;
+  int32 icon_id = 2;
+  int32 parent_rank_id = 4;
+}
+
+message GuildRightsUpdateRequest {
+  repeated int32 rights = 1;
+  int32 rank_id = 2;
+}
+
+message GuildRankUpdateAllRequest {
+  repeated .com.ankama.dofus.server.game.protocol.common.RankInformation ranks = 1;
+  int64 unknown2 = 2;
+}
+
+message GuildRankRemoveRequest {
+  int32 associate_rank_id = 1;
+  int32 unknown2 = 2;
+  int32 rank_id = 3;
+}
+
+message GuildRanksRequest {
+  map<int64, bool> unknown1 = 1;
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "2026-12-24",
+    "title": "Mise à jour du 24 décembre 2026",
+    "lines": [
+      "Mode Mule : le personnage lance maintenant ses donjons, sa Table et ses combats, et passe seulement ses tours. Il lui faut un compagnon, ou un personnage qui le suit, pour se battre à sa place.",
+      "La Table : le mode marche aussi pour les premiers rangs de l'Ascension. Le bot lit les donjons demandés et les enchaîne. Il commence par les boss qu'il bat ou qu'il sait gérer. Quand il y en a assez, il valide le rang et commence la Table suivante. S'il manque des clés, il s'arrête et dit pour quels donjons, ou les achète si l'achat de clés est activé.",
+      "La Table et les parcours : après deux défaites dans un donjon, le bot passe au suivant. La Table affiche alors ce donjon « Non géré ». Avant, il recommençait jusqu'à cinq fois.",
+      "Arrêt du bot : la raison de l'arrêt est gardée, même après un redémarrage, jusqu'à ce que vous relanciez le bot.",
+      "Achat de clés : quand une clé n'est pas achetée, le bot dit pourquoi (pas assez de kamas sur le personnage, trop chère, absente). Il réessaie dès que vous le relancez, et prend la clé suivante si la première vient d'être vendue.",
+      "Nileza et Granduk : le bot calcule bien sa place après l'échange de positions, et n'hésite plus à les frapper de loin.",
+      "Bilan des défaites : un bouton « Remettre à zéro » fait repartir le bilan de maintenant, par exemple après une mise à jour. Tes statistiques sont gardées, et « Tout réafficher » fait revenir les anciens combats.",
+      "Reine Amirukam et Roi Imagami : quand le jeu vous donne le double à jouer, le bot lui fait lancer son sort pour se tuer, ce qui retire l'invulnérabilité du boss. Avant, il passait son tour.",
+      "Kimbo : le bot prévoit où tombera le prochain glyphe du Disciple et finit toujours son tour sur une case sûre. Avant, il se plaçait sur les cases du glyphe suivant et mourait. Il frappe aussi Kimbo pendant tout le tour où ses résistances sont tombées.",
+      "Pounicheur : le bot ne se tue plus avec ses propres coups. Il tue les autres monstres, met les trois puces à la même mutation au corps à corps, puis frappe le boss.",
+      "Koumiho : le combat est maintenant joué. Le bot tue les deux flammes, puis frappe Koumiho quand elle devient attaquable.",
+      "Nagate : le bot va la frapper au corps à corps, au lieu de rester à distance pendant 15 tours sans la blesser.",
+      "Servitude : le bot ne la frappe plus sans l'état Traître, qui évite que le coup lui revienne. Il finit son tour sur le glyphe pour l'obtenir. Ce boss reste très difficile.",
+      "Grolloum : le bot porte le zombi avec Karcham, le jette à côté du boss et le tue là, ce qui rend Grolloum attaquable.",
+      "Tal Kasha : le bot ne quitte plus le combat. Il tue les autres monstres pour faire apparaître leurs glyphes, puis jette Tal Kasha dessus avec Karcham, trois fois, pour lui retirer son invulnérabilité.",
+      "Croqueleur : le combat est maintenant joué. Le bot le frappe dans le bon élément, le pousse, puis tue la Pépite qui sort, quatre fois de suite.",
+      "Shogun Tofugawa : le bot allume la Lanterne des Spiritueurs près de lui, ce qui retire son invulnérabilité pendant deux tours. Avant, il ne la voyait pas, à cause d'un mauvais numéro de sort.",
+      "Korriandre : le bot amène la Sporakne, en la portant avec Karcham ou en la poussant, sur une case marquée par votre équipe : le boss perd alors son invulnérabilité pour tout le combat. Le bot évite de finir son tour sur ces cases mortelles, et se téléporte s'il est cerné.",
+      "Sphincter Cell : le bot garde les tortues en vie, attend près de l'une d'elles, puis la place à côté du boss avec Karcham pour lui retirer ses résistances. Il évite aussi de les tuer avec ses sorts de zone pendant qu'il frappe le boss.",
+      "Tengu Givrefoux : ce boss n'est pas encore bien géré. Le bot essaie de lui retirer son invulnérabilité, mais il perd encore souvent. Dans la Table et les parcours, il passe au donjon suivant après deux défaites.",
+      "Rat Noir : le bot ne le frappe plus en terre ou en neutre quand il est à côté de lui, car sa riposte tue.",
+      "Le bot reconnaît maintenant ses coups d'arme en combat : il n'attend plus cinq secondes en les croyant refusés.",
+      "Clos des Blops : le bot parle à Bibiblop, choisit un Blop Royal et confirme. Pour la Table, il refait le donjon jusqu'à battre les quatre.",
+      "Silf le Rasboul Majeur : le bot lui fait gagner des PA avec un sort qui retire des PA. Quand le boss s'ouvre, à 14 PA, il le frappe dans un seul élément. Il faut un sort qui retire des PA.",
+      "Personnage bloqué : quand il ne peut toucher personne, le bot porte et jette un voisin avec Karcham, ou le repousse, pour atteindre une cible ou se libérer. Avant, il passait son tour.",
+      "Pounicheur : le bot s'approche des puces trop loin, et écarte celles qui gênent.",
+      "Minotot : si la Table le demande, ou si vous l'avez choisi, le bot parle à Lorkos après le Minotoror pour entrer dans sa salle.",
+      "Poupée Affamée : quand il ne reste qu'elle à battre, le bot lui donne ses invocations à manger jusqu'à ce qu'elle explose, au lieu de la frapper pour rien.",
+      "Obsidiantre : le bot se pousse lui-même contre le boss, avec Vapor ou un sort du même genre, pour lui retirer son invulnérabilité pendant trois tours.",
+      "Klime : le bot garde un monstre en vie, le jette contre Klime avec Karcham au 4e tour pour lui retirer son invulnérabilité, puis le frappe. Il finit ensuite ses tours sur le glyphe de Klime pour ne pas devenir Pacifiste. Avant, il tuait tous les monstres et ne pouvait plus le blesser.",
+      "La Table : après un redémarrage dans un donjon, le bot relit les clés du Trousseau avant de choisir la suite. Le Poste de contrôle du Supervizœuf, le Breuil du Vénérable et l'Autel de la Déchireuse sont maintenant connus avec leurs clés. Une défaite est comptée pour le donjon où elle a eu lieu.",
+      "Donjons à améliorer : le bot garde la liste des donjons qu'il ne gère pas encore, avec la raison et le nombre d'échecs. Un donjon en sort dès que le bot le gagne.",
+      "PNJ dans les donjons : dans une salle sans monstres, le bot parle au PNJ et choisit la réponse qui mène au boss (Comte Harebourg, Tanière Givrefoux, Gelaxième Dimension, Halouine, Tempête de l'Eliocalypse, Mémoire d'Orukam, Souvenir d'Imagiro). Il ne choisit jamais une réponse qui fait sortir ou qui donne un objet. S'il faut payer l'entrée, il utilise le trousseau, sinon la clé. Si tu réponds toi-même une fois, il retient ta réponse."
+    ]
+  },
+  {
+    "id": "2026-12-23",
+    "title": "Mise à jour du 23 décembre 2026",
+    "lines": [
+      "Reine Amirukam et Roi Imagami : quand le boss devient invulnérable, le double qu'on reçoit se tue avec son sort dès son tour. Le boss redevient attaquable tout de suite, au lieu d'attendre 5 tours pendant qu'il se soigne."
+    ]
+  },
+  {
+    "id": "2026-12-22",
+    "title": "Mise à jour du 22 décembre 2026",
+    "lines": [
+      "Moon : le bot reconnaît enfin les glyphes des totems et amène un totem sur le sien, en plusieurs tirs si besoin, à deux avec le compagnon. Avant, il abandonnait après 8 tours sans avoir pu blesser Moon.",
+      "Moon : quand aucun tir n'est possible, le bot se place pour le tour suivant au lieu d'attendre sur place.",
+      "Combat : contre les boss à mécanique, le bot respecte le nombre de lancers par cible de ses sorts.",
+      "Gourlo le Terrible : le bot porte un tonneau et le jette à côté de lui, ou amène le boss contre un tonneau (jeté, poussé ou attiré) pour lui retirer ses résistances, puis frappe. En attendant le bon tonneau, il reste hors de sa portée.",
+      "Combat : le bot connaît tous les états du jeu (Indéplaçable, Enraciné, Pacifiste, Gelé...) : il n'essaie plus de pousser, porter ou échanger un boss que son état protège, et ne fuit plus un monstre qui ne peut pas frapper. Les états sont notés dans le journal, avec leur nom.",
+      "Combat : quand un personnage n'a plus beaucoup de vie, le bot le soigne avec ses sorts avant d'attaquer (lui-même ou son équipier), sauf si le tour peut finir le combat. Les sorts qui volent de la vie passent alors devant. Le seuil se règle dans Comportement (45 % au départ, 0 pour ne jamais soigner).",
+      "Combat : quand le personnage a quelqu'un dans les bras, le bot le jette d'abord, puis attaque. Avant, il essayait tous ses sorts un par un (« Impossible dans votre état actuel ») et perdait son tour.",
+      "Boss : quand la bonne case est trop loin à pied (totems de Moon, contact avec un boss...), le bot y va avec un sort de téléportation comme Astrolabe, Entrechat ou Traversée, puis lance son sort.",
+      "Mules : quand un équipier est mort et que plus personne ne frappe, la mule se bat pour finir le combat au lieu de passer ses tours.",
+      "Combat : chaque personnage a son style (équilibré, agressif, prudent, soutien ou réglé à la main : risque, choix des cibles, soins, distance), ses monstres à frapper en premier ou en dernier, et ses sorts préférés ou gardés en réserve. Dans Comportement, « Style de combat », et dans Sorts.",
+      "Songes : « Arrêt après ce combat » arrête le bot avant la salle suivante. Avant, il pouvait lancer un combat de plus et le laisser sans personne pour le jouer.",
+      "Zia : le bot n'attend plus plusieurs minutes entre deux combats. Le réglage « Attaquer dès (%) de vie », dans Comportement, dit clairement quand il se repose. Il part à 45 % pour un nouveau personnage (80 % avant) ; un personnage déjà réglé garde sa valeur.",
+      "RetroZia et MultiZia : contre un boss, le bot lance Capture d'âmes et invoque le Coffre Animé dès le premier tour, si le personnage connaît ces sorts. Avant, il ne reconnaissait pas les boss de ces serveurs et la capture ne partait jamais. Deux boutons dans Comportement."
+    ]
+  },
+  {
+    "id": "2026-12-21",
+    "title": "Mise à jour du 21 décembre 2026",
+    "lines": [
+      "Arène : la Nouvelle Main automatique se fait entre deux combats, plus besoin de mettre le bot en pause.",
+      "Combat : les défaites, les abandons et les combats contre les boss à mécanique sont envoyés à l'équipe SpBot (sorts, cases, journal du bot), pour corriger le bot plus vite.",
+      "Combat : le bot n'applique plus les règles de boss qu'il apprenait seul. Contre Nileza, l'une d'elles l'envoyait au corps à corps de Dodox, où il se faisait tuer.",
+      "Combat : le bot frappe Nileza en priorité, avant ses gardes, et respecte mieux les monstres à tuer en premier dans les donjons.",
+      "Compagnon : ses réglages (mule, équipement, challenges, délai en combat) s'ouvrent de nouveau, dans la fenêtre Comportement ou depuis la liste des personnages.",
+      "Nouveautés : Arène (Alea) : le bot joue tes pierres d'âme de gardien sur La Cuirasse, en boucle.",
+      "Nouveautés : Auralis : serveur à l'essai, pas encore dans la version à télécharger.",
+      "Combat : un bouton Abandonner sur la carte, avec une confirmation, pour quitter le combat en cours.",
+      "Nouvelle Main : elle peut être automatique pour le personnage principal et pour le compagnon, chacun avec son niveau, dans Comportement.",
+      "Arène : chaque pile de pierres d'âme affiche son groupe, avec le boss en premier.",
+      "Songes : tu choisis les améliorations que le bot peut acheter à la Fontaine, dans Activité.",
+      "Songes : Le combat commence tout de suite après le choix de la salle.",
+      "Songes : Après une défaite, la salle est relancée en quelques secondes au lieu de 45.",
+      "Songes : Si le compagnon ne peut pas être rappelé, le bot repart vite sans lui.",
+      "Donjons et boss : Moon : le bot attire les totems sur leur glyphe au lieu de les tuer.",
+      "Donjons et boss : L'Éternel Conflit : à 20 % de vie, il charge le boss avec Bonraphin et Brâklotin.",
+      "Donjons et boss : Gourlo le Terrible : il attend l'effet des tonneaux au lieu d'abandonner.",
+      "Donjons et boss : Nileza : les personnages s'écartent et évitent les dégâts renvoyés.",
+      "Donjons et boss : Boss invulnérable : le combat est abandonné après 15 tours sans dégâts.",
+      "Donjons et boss : « Après ce donjon » arrête bien le bot à la sortie, sur RetroZia.",
+      "Combat : Le bot ne passe plus son tour devant un ennemi presque mort.",
+      "Combat : Un sort refusé 3 fois par le serveur est remplacé par un autre.",
+      "Démarrage : SpBot se souvient de ton compte et relie ton PC tout seul."
+    ]
+  },
+  {
+    "id": "2026-12-20",
+    "title": "Mise à jour du 20 décembre 2026",
+    "lines": [
+      "Démarrage : Le bot peut démarrer avec Windows : plus besoin d'ouvrir SpBot avant le jeu.",
+      "Démarrage : Tu peux fermer SpBot sans couper tes jeux : le bot continue en arrière-plan.",
+      "Démarrage : L'app s'ouvre tout de suite et dit où en est le démarrage.",
+      "Démarrage : Un nouvel installateur reprend tes personnages et réglages d'A2B.",
+      "Démarrage : Le bot démarre bien même si A2B vient d'être fermé.",
+      "Arrêts : Chaque personnage s'arrête séparément : après le combat, après le donjon, ou maintenant.",
+      "Arrêts : SpBot demande confirmation avant de couper un personnage en plein combat.",
+      "Donjons et boss : Boss perdu (Alea) : le bot le réattaque au lieu de payer un nouveau donjon.",
+      "Donjons et boss : Avec un compagnon : il compte les clés des deux sacs avant d'entrer.",
+      "Donjons et boss : Clés (Alea) : achat automatique à l'hôtel des ventes, avec prix maximum et budget par jour.",
+      "Activités : L'app ne propose que les activités possibles sur ton serveur."
+    ]
+  },
+  {
+    "id": "2026-12-19",
+    "title": "Mise à jour du 19 décembre 2026",
+    "lines": [
+      "Nouveautés : MultiZia et RetroZia : le bot y joue tout seul en Farm et en Donjon, et en Récolte à l'essai.",
+      "Nouveautés : Deux jeux à la fois : Alea et MultiZia ou RetroZia tournent côte à côte.",
+      "Farm : Choisis une zone, des monstres, ou les deux.",
+      "Farm : Choisis un équipement ou une panoplie : le bot farme les bons monstres, puis le met.",
+      "Farm : Sur MultiZia et RetroZia, il va dans la zone à pied ou par zaap, et enregistre les nouveaux zaaps.",
+      "Donjons Zia : Le bot va au PNJ, donne la clé et enchaîne les salles, en boucle.",
+      "Donjons Zia : 123 donjons sont reconnus. Pour les autres, entre une fois toi-même : il retient comment faire.",
+      "Donjons Zia : Il apprend aussi le chemin jusqu'au PNJ, comme à la Pyramide d'Ombre.",
+      "Donjons Zia : Il accepte de reprendre un donjon commencé.",
+      "Combats Zia : Avant d'attaquer, le bot estime s'il peut gagner et laisse les groupes trop dangereux.",
+      "Combats Zia : Tu règles le risque accepté, de Prudent à Sans limite.",
+      "Combats Zia : Il choisit ses sorts selon les résistances des monstres.",
+      "Combats Zia : Il tient compte des soins de Tout ou rien.",
+      "Combats Zia : Reconnecté en plein combat, il joue tout de suite.",
+      "Combats Zia : Tu choisis à quel pourcentage de vie il repart (80 % par défaut).",
+      "Équipement Zia : Après un niveau, les points de caractéristiques sont mis tout seuls.",
+      "Équipement Zia : Le stuff auto choisit selon les caractéristiques.",
+      "Équipement Zia : Le bot vide son sac à la banque quand il est plein, ou avec « Banque maintenant ».",
+      "Compagnons : Ils sont actifs ou en pause en même temps que leur chef.",
+      "Compagnons : Sur MultiZia, chacun joue son tour avec ses propres sorts. Garde le jeu visible.",
+      "Compagnons : Question anti-bot : le bot attend ta réponse, puis reprend.",
+      "Combat : Le bot enchaîne tout de suite après un combat gagné, au lieu de perdre une à deux minutes.",
+      "Combat : Les sorts de boost peuvent être coupés comme les attaques.",
+      "Combat : « Équiper » met une panoplie entre deux combats.",
+      "Démarrage : Tu peux couper les notifications ; seuls les problèmes s'affichent encore."
+    ]
+  },
+  {
+    "id": "2026-12-18",
+    "title": "Mise à jour du 18 décembre 2026",
+    "lines": [
+      "Songes : Le compagnon est mis avant de lancer un Songe.",
+      "Songes : Si un Songe est commencé sans lui, le bot le finit, puis remet le compagnon.",
+      "Donjons et boss : Dramak : le bot contrôle le Pantin pour ouvrir le boss, et n'est plus déconnecté.",
+      "Donjons et boss : Vagues : il voit les monstres de chaque nouvelle vague.",
+      "Donjons et boss : Plusieurs boss crus invulnérables sont maintenant joués.",
+      "Donjons et boss : « Après ce donjon » arrête bien la boucle, et un changement de donjon est pris en compte.",
+      "Combat : Après une reconnexion, les monstres déjà morts ne sont plus attaqués.",
+      "Combat : Après une pause, un abandon ou une défaite, le bot repart tout seul.",
+      "Récolte : Des ressources manquantes sont ajoutées : Bar Rikain, poissons, Manganèse, Tulipe en papier.",
+      "Récolte : Le bot change de zone pendant la repousse et se défend s'il est attaqué."
+    ]
+  },
+  {
+    "id": "2026-12-16",
+    "title": "Mise à jour du 16 décembre 2026",
+    "lines": [
+      "Compagnons : Après une déconnexion, le compagnon est remis tout seul.",
+      "Compagnons : Tu choisis quel personnage du compte est mis.",
+      "Donjons et boss : Cinq corrections, dont les zones au sol à quitter et les boss intouchables.",
+      "Combat : Le bot compte la vraie résistance de chaque élément.",
+      "Combat : Il connaît tous tes sorts et lance les bons boosts."
+    ]
+  }
+]

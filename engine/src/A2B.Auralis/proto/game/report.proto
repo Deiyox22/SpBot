@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.report;
+
+option csharp_namespace = "Dofus.Game";
+
+message ReportResponse {
+  enum ReportError {
+    REPORT_ERROR_UNKNOWN = 0;
+    REPORT_ERROR_SUBSCRIPTION_REQUIRED = 1;
+    REPORT_ERROR_BAD_LEVEL = 2;
+    REPORT_ERROR_LIMIT_EXCEEDED = 3;
+    REPORT_ERROR_NOT_ENABLED = 4;
+    REPORT_ERROR_ALREADY_REPORTED = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.report.ReportResponse.ReportError error_value = 1;
+  bool success = 2;
+}
+
+message ReportRequest {
+  enum PlayerReportCategory {
+    PLAYER_REPORT_CATEGORY_CHEATING = 0;
+    PLAYER_REPORT_CATEGORY_ILLEGAL_TRADE = 1;
+    PLAYER_REPORT_CATEGORY_ILLEGAL_PROMOTE = 2;
+    PLAYER_REPORT_CATEGORY_OFFENSIVE_PROFILE = 3;
+    PLAYER_REPORT_CATEGORY_VERBAL_ABUSE = 4;
+    PLAYER_REPORT_CATEGORY_SCAMMING = 5;
+  }
+  message PlayerReport {
+    bool ignore = 1;
+    string description = 2;
+    .com.ankama.dofus.server.game.protocol.report.ReportRequest.PlayerReportCategory category = 3;
+    int64 player_id = 4;
+  }
+  message LobbyReport {
+    string description = 1;
+    string lobby_id = 2;
+  }
+  message CardReport {
+    string description = 1;
+    int64 player_id = 2;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.report.ReportRequest.LobbyReport lobby_report = 1;
+    .com.ankama.dofus.server.game.protocol.report.ReportRequest.PlayerReport player_report = 2;
+    .com.ankama.dofus.server.game.protocol.report.ReportRequest.CardReport card_report = 4;
+  }
+}

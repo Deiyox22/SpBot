@@ -1,0 +1,1175 @@
+{
+  "source": "Written by the relay (FightBot.BossLearning.cs): what changed when a protected boss lost life again. A key seen twice becomes a rule.",
+  "bosses": {
+    "198": {
+      "name": "Scarafeuille Bleu",
+      "seen": 3,
+      "keys": {
+        "element:1": 3,
+        "range": 3,
+        "round:odd": 3
+      },
+      "observations": [
+        {
+          "at": "2026-12-19T19:00:47",
+          "by": "Deixz",
+          "manual": true,
+          "round": 1,
+          "keys": [
+            "element:1",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T19:00:47",
+          "by": "Deixz",
+          "manual": true,
+          "round": 1,
+          "keys": [
+            "element:1",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T19:00:48",
+          "by": "Deixz",
+          "manual": true,
+          "round": 1,
+          "keys": [
+            "element:1",
+            "range",
+            "round:odd"
+          ]
+        }
+      ]
+    },
+    "3568": {
+      "name": "Brutopak",
+      "seen": 3,
+      "keys": {
+        "element:3": 3,
+        "range": 2,
+        "round:odd": 3,
+        "melee": 1
+      },
+      "observations": [
+        {
+          "at": "2026-12-19T21:33:21",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T21:33:57",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T10:54:41",
+          "by": "Deixz",
+          "manual": true,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:odd"
+          ]
+        }
+      ]
+    },
+    "3561": {
+      "name": "Kaniblou",
+      "seen": 1,
+      "keys": {
+        "element:3": 1,
+        "melee": 1,
+        "round:even": 1
+      },
+      "observations": [
+        {
+          "at": "2026-12-19T21:41:18",
+          "by": "Deixz",
+          "manual": false,
+          "round": 10,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        }
+      ]
+    },
+    "119": {
+      "name": "Forgeron Sombre",
+      "seen": 33,
+      "keys": {
+        "element:3": 33,
+        "melee": 12,
+        "round:even": 24,
+        "round:odd": 9,
+        "range": 21
+      },
+      "observations": [
+        {
+          "at": "2026-12-19T21:56:10",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T21:59:32",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:00:41",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:01:38",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:02:29",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:04:26",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:05:50",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:07:30",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-19T22:41:42",
+          "by": "Deixz",
+          "manual": false,
+          "round": 4,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-19T23:07:06",
+          "by": "Deixz",
+          "manual": false,
+          "round": 4,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T15:20:26",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T15:56:42",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:11:27",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T18:00:42",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T09:33:41",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T09:44:34",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T10:04:37",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T10:58:16",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T11:47:06",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T13:17:09",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T13:22:09",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T13:30:12",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T15:46:11",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:15:03",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:51:52",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T18:58:00",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:00:46",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:18:26",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:03:38",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:55:27",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        }
+      ]
+    },
+    "252": {
+      "name": "Coffre des Forgerons",
+      "seen": 119,
+      "keys": {
+        "element:3": 119,
+        "melee": 98,
+        "round:even": 108,
+        "round:odd": 11,
+        "range": 21
+      },
+      "observations": [
+        {
+          "at": "2026-12-20T16:50:44",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T16:51:09",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:01:38",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:27:05",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:29:00",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:41:00",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-20T17:59:39",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T08:31:54",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T08:40:23",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T08:44:22",
+          "by": "Deixz",
+          "manual": false,
+          "round": 3,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T11:07:39",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T11:21:57",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T11:27:45",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T11:33:29",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T13:57:31",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:14:56",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:18:03",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T16:13:07",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T16:19:15",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:11:58",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:26:19",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:30:46",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:16:46",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:45:36",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T21:39:18",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T21:53:37",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T22:08:52",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T22:28:59",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T22:30:33",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:32:52",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        }
+      ]
+    },
+    "153": {
+      "name": "Boulanger Sombre",
+      "seen": 40,
+      "keys": {
+        "element:3": 40,
+        "range": 39,
+        "round:even": 24,
+        "round:odd": 16,
+        "melee": 1
+      },
+      "observations": [
+        {
+          "at": "2026-12-21T14:01:07",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:06:31",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:14:05",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:15:30",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:16:02",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:20:32",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T14:34:19",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T16:00:05",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T16:04:22",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T16:18:13",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:43:05",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:48:10",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T17:51:20",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:27:09",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:28:15",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T19:28:47",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T20:31:21",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T20:37:46",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T20:49:15",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T20:59:33",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T21:06:20",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T21:11:53",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T21:49:03",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T22:35:55",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T22:44:15",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:03:26",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "melee",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:04:56",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:10:07",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:14:48",
+          "by": "Deixz",
+          "manual": false,
+          "round": 1,
+          "keys": [
+            "element:3",
+            "range",
+            "round:odd"
+          ]
+        },
+        {
+          "at": "2026-12-21T23:29:14",
+          "by": "Deixz",
+          "manual": false,
+          "round": 2,
+          "keys": [
+            "element:3",
+            "range",
+            "round:even"
+          ]
+        }
+      ]
+    },
+    "5084": {
+      "name": "Carter le Pillard",
+      "seen": 1,
+      "keys": {
+        "death:1153": 1,
+        "death:1154": 1,
+        "death:1157": 1,
+        "death:1158": 1,
+        "element:2": 1,
+        "melee": 1,
+        "round:odd": 1
+      },
+      "observations": [
+        {
+          "at": "2026-12-21T10:18:44",
+          "by": "Deixz",
+          "manual": true,
+          "round": 1,
+          "keys": [
+            "death:1153",
+            "death:1154",
+            "death:1157",
+            "death:1158",
+            "element:2",
+            "melee",
+            "round:odd"
+          ]
+        }
+      ]
+    }
+  }
+}

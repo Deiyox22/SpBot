@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.living.object;
+
+option csharp_namespace = "Dofus.Game";
+
+message LivingObjectMessageRequest {
+  int32 text_id = 1;
+  repeated string unknown2 = 2;
+  int32 object_uid = 3;
+}
+
+message LivingObjectDissociateRequest {
+  int32 position = 1;
+  int32 object_uid = 2;
+  int64 unknown3 = 3;
+}
+
+message LivingObjectMessageEvent {
+  int32 speaking_item_text_id = 1;
+  string owner_name = 2;
+  int64 timestamp = 3;
+  int32 unknown4 = 4;
+}
+
+message LivingObjectChangeSkinRequest {
+  int32 position = 1;
+  int32 skin_id = 2;
+  int32 object_uid = 3;
+}

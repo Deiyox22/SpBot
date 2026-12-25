@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.security;
+
+option csharp_namespace = "Dofus.Game";
+
+enum FileCheckType {
+  FILE_CHECK_TYPE_SIZE = 0;
+  FILE_CHECK_TYPE_MD5 = 1;
+}
+
+message FileCheckRequest {
+  .com.ankama.dofus.server.game.protocol.security.FileCheckType check_type = 1;
+  bool unknown2 = 2;
+  string value = 3;
+}
+
+message FileCheckEvent {
+  .com.ankama.dofus.server.game.protocol.security.FileCheckType check_type = 1;
+  string file_name = 2;
+}
+
+message TrustStatusEvent {
+  bool is_safe_account = 1;
+}

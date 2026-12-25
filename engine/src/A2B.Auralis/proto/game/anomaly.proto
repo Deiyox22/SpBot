@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.anomaly;
+
+option csharp_namespace = "Dofus.Game";
+
+message AnomalyOpenedEvent {
+  int32 subarea_id = 1;
+}
+
+message AnomalyStateEvent {
+  bool open = 1;
+  int64 closing_time = 2;
+  int32 subarea_id = 3;
+}
+
+message AnomalySubareaInformationRequest {
+}
+
+message AnomalySubareaInformationEvent {
+  message AnomalySubareaInformation {
+    bool has_anomaly = 2;
+    int32 reward_rate = 3;
+    int32 subarea_id = 4;
+    int64 anomaly_closing_time = 5;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.anomaly.AnomalySubareaInformationEvent.AnomalySubareaInformation subareas = 2;
+}

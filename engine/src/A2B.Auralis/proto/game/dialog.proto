@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.dialog;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message ChangeAppearanceDialogLeave {
+}
+
+message ChangeAppearanceDialogResult {
+  bool success = 1;
+}
+
+message DialogLeaveRequest {
+}
+
+message ChangeAppearanceDialogStart {
+  enum AppearanceType {
+    APPEARANCE_TYPE_BODY = 0;
+    APPEARANCE_TYPE_FACE = 1;
+    APPEARANCE_TYPE_COLORS = 2;
+    APPEARANCE_TYPE_GENDER = 3;
+    APPEARANCE_TYPE_BREED = 4;
+    APPEARANCE_TYPE_NAME = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.dialog.ChangeAppearanceDialogStart.AppearanceType type = 1;
+}
+
+message DialogLeaveEvent {
+  .com.ankama.dofus.server.game.protocol.common.DialogType dialog_type = 2;
+}

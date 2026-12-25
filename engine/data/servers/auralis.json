@@ -1,0 +1,11 @@
+{
+ "nom": "Auralis",
+ "modele": "zia",
+ "sans": [
+  "companion",
+  "gear-stats",
+  "raise-stats",
+  "bank-command"
+ ],
+ "avec": []
+}

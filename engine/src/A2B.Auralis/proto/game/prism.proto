@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.prism;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message PrismAttackRequest {
+}
+
+message PrismListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.PrismLocalizedInformation prism_localized_informations = 1;
+}
+
+message PrismRemoveEvent {
+  int32 subarea_id = 2;
+}
+
+message PrismAddOrUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.PrismLocalizedInformation prism_localized_information = 1;
+}
+
+message PrismAttackResultEvent {
+  enum PrismAttackResult {
+    PRISM_ATTACK_RESULT_DEFENDERS_WIN = 0;
+    PRISM_ATTACK_RESULT_ATTACKERS_WIN = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.common.PrismLocalizedInformation prism_localized_information = 1;
+  .com.ankama.dofus.server.game.protocol.prism.PrismAttackResultEvent.PrismAttackResult prism_attack_result_value = 2;
+}
+
+message PrismTeleportationRequest {
+}
+
+message PrismExchangeRequest {
+}
+
+message PrismAttackedEvent {
+  .com.ankama.dofus.server.game.protocol.common.PrismLocalizedInformation prism_localized_information = 2;
+}

@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.mission.weekly;
+
+option csharp_namespace = "Dofus.Game";
+
+message GuildWeeklyResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeekly guild_weekly = 2;
+  }
+  message EmptyPool {
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.EmptyPool empty_pool = 2;
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.Error error = 3;
+  }
+}
+
+message GuildWeeklyUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeekly guild_weekly = 1;
+}
+
+message GuildUpdateNextWeeklyResponse {
+  message Success {
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeekly guild_weekly = 1;
+  }
+  message Error {
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildUpdateNextWeeklyResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildUpdateNextWeeklyResponse.Success success = 3;
+  }
+}
+
+message GuildUpdateNextWeeklyRequest {
+  int32 activity_id = 1;
+}
+
+message GuildWeeklyNextResetRequest {
+}
+
+message GuildWeeklyResetDateResponse {
+  string reset_date = 1;
+}
+
+message GuildWeeklyRequest {
+}
+
+message GuildWeeklyRewardsAvailableEvent {
+}
+
+message GuildWeekly {
+  int32 guild_mission_activity_id = 1;
+  int32 weekly_activity_points = 2;
+  int32 unknown3 = 3;
+  int32 next_guild_mission_activity_id = 4;
+  int32 guild_activity_points = 5;
+  int32 max_weekly_activity_points = 6;
+}

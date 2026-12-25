@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.common;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message BidActivityResponse {
+  repeated .com.ankama.dofus.server.game.protocol.common.BidActivity bid_activities = 1;
+}
+
+message BidActivitiesRequest {
+}
+
+message BidActivity {
+  enum Type {
+    TYPE_SOLD = 0;
+    TYPE_UNSOLD = 1;
+  }
+  int64 price = 1;
+  .com.ankama.dofus.server.game.protocol.common.ItemMinimalInformation object = 2;
+  string created_at = 3;
+  .com.ankama.dofus.server.game.protocol.common.BidActivity.Type type_value = 4;
+  int32 bid_id = 5;
+}

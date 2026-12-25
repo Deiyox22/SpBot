@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.information;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildMotdEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeInformation motd = 1;
+}
+
+message GuildGeneralInformationEvent {
+  int32 field_2 = 2;
+  string creation_date = 3;
+  int32 level = 4;
+  int64 experience = 5;
+  int64 experience_level_floor = 6;
+  int32 guild_hall_id = 7;
+  int64 kamas = 8;
+  int32 nb_members = 9;
+  int64 experience_next_level_floor = 10;
+}
+
+message GuildCreationValidRequest {
+  string name = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 3;
+}
+
+message GuildModificationNameValidRequest {
+  string name = 1;
+}
+
+message GuildBulletinSetErrorEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeError error = 1;
+}
+
+message GuildBulletinSetRequest {
+  string content = 1;
+}
+
+message GuildModificationValidRequest {
+  string name = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 2;
+}
+
+message GuildInformationRequest {
+  enum GuildInformationType {
+    GUILD_INFORMATION_TYPE_INFO_GENERAL = 0;
+    GUILD_INFORMATION_TYPE_INFO_MEMBERS = 1;
+    GUILD_INFORMATION_TYPE_INFO_BOOSTS = 2;
+    GUILD_INFORMATION_TYPE_INFO_PADDOCKS = 3;
+    GUILD_INFORMATION_TYPE_INFO_HOUSES = 4;
+    GUILD_INFORMATION_TYPE_INFO_RECRUITMENT = 5;
+    GUILD_INFORMATION_TYPE_INFO_LOGBOOK = 6;
+  }
+  .com.ankama.dofus.server.game.protocol.guild.information.GuildInformationRequest.GuildInformationType information_type_value = 1;
+}
+
+message GuildCardEvent {
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation info = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character members = 2;
+  int32 creation_date = 3;
+}
+
+message GuildNoteUpdateRequest {
+  string note = 1;
+  int64 player_id = 2;
+}
+
+message GuildInvitationRequest {
+  int64 target_id = 2;
+}
+
+message GuildSummaryEvent {
+  int64 total = 1;
+  int64 count = 3;
+  int64 offset = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.GuildInformation guilds = 5;
+}
+
+message GuildCardRequest {
+  int32 guild_id = 1;
+}
+
+message GuildCreationResultEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupOperationResult result = 1;
+}
+
+message GuildCardErrorEvent {
+  int32 guild_id = 1;
+}
+
+message GuildInvitedEvent {
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 1;
+  string recruiter_name = 2;
+}
+
+message GuildMotdSetRequest {
+  string content = 1;
+}
+
+message GuildKickRequest {
+  int64 kicked_id = 2;
+}
+
+message GuildInvitationStateRecruiterEvent {
+  string recruited_name = 1;
+  int32 recruited_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupInvitationState invitation_state = 3;
+}
+
+message GuildModificationEmblemValidRequest {
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 1;
+}
+
+message GuildInvitationStateRecruitedEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupInvitationState invitation_state = 1;
+}
+
+message GuildModificationResultEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupOperationResult result = 1;
+}
+
+message GuildSummaryRequest {
+  enum GuildSummarySort {
+    GUILD_SUMMARY_SORT_SORT_BY_NAME = 0;
+    GUILD_SUMMARY_SORT_SORT_BY_LEVEL = 1;
+    GUILD_SUMMARY_SORT_SORT_BY_NB_MEMBERS = 2;
+    GUILD_SUMMARY_SORT_SORT_BY_LAST_ACTIVITY = 3;
+  }
+  repeated int32 tag_ids = 1;
+  int64 offset = 2;
+  string name_filter = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type_filters = 4;
+  bool hide_unmatched_expectations = 6;
+  int32 count = 7;
+  int32 max_desired_level = 8;
+  int32 min_guild_level = 9;
+  int32 max_desired_achievement_points = 10;
+  bool is_descending = 11;
+  bool hide_full_guilds = 12;
+  int32 min_desired_level = 13;
+  int32 min_desired_achievement_points = 14;
+  .com.ankama.dofus.server.game.protocol.guild.information.GuildSummaryRequest.GuildSummarySort sort_type = 16;
+  repeated int32 language_ids = 17;
+  int32 max_guild_level = 18;
+}
+
+message GuildLogbookEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry chest_activities = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry general_activities = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry mission_activities = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.GuildLogbookEntry raid_activities = 4;
+}
+
+message GuildListenRequest {
+  enum Scope {
+    SCOPE_MAIN = 0;
+    SCOPE_SHOP = 1;
+    SCOPE_RAIDS = 2;
+  }
+  bool listen = 1;
+  .com.ankama.dofus.server.game.protocol.guild.information.GuildListenRequest.Scope scope = 2;
+}
+
+message GuildBulletinEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeInformation bulletin = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeInformation unknown2 = 2;
+}
+
+message GuildJoinAutomaticallyRequest {
+  int32 guild_id = 2;
+}
+
+message GuildMotdSetErrorEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeError error = 1;
+}
+
+message GuildModificationStartedEvent {
+  bool modify_name = 1;
+  bool modify_emblem = 2;
+}
+
+message GuildInvitationAnswerRequest {
+  bool accepted = 1;
+}
+
+message GuildKamasEvent {
+  int64 kamas = 1;
+}
+
+message GuildCreationStartedEvent {
+}
+
+message GuildLogbookRequest {
+}

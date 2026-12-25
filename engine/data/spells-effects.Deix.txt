@@ -1,0 +1,45 @@
+0 Coup de poing g1 [attack] AP3: 6 à 7 dommages Neutre
+350 Sort 350 g2 [attack] AP2: 8 à 10 dommages du meilleur élément
+364 Boomerang Perfide g2 [attack] AP3: 26 à 29 vol Terre ; 26 à 29 vol Feu ; 26 à 29 vol Eau ; 26 à 29 vol Air ; 160 Force (2 t.) ; 160 Intelligence (2 t.) ; 160 Chance (2 t.) ; 160 Agilité (2 t.)
+366 Marteau de Moon g2 [attack] AP3: 19 à 23 dommages Air ; -2 Portée (2 t.)
+367 Sort 367 g3 [for bosses: summon] AP4: Invoque : 7220
+368 Sort 368 g3 [for bosses: push] AP3: Repousse de 4 case
+369 Foudroiement de Grunob g3 [attack] AP3: 21 à 26 dommages Feu ; Soins reçus x125% (1 t.)
+370 Sort 370 g3 [for bosses: summon] AP3: Invoque : 246 ; Invoque : 2630
+373 Sort 373 g3 [for bosses: summon] AP4: Invoque : 262 ; Invoque : 1108
+413 Sort 413 g1 [not used] AP2: État Chercheur d'âmes (5 t.) ; État Capture d'âme lancée petite pierre (5 t.) ; État Capture d'âme lancée moyenne pierre (5 t.) ; État Capture d'âme lancée grande pierre (5 t.) ; État Capture d'âme lancée énorme pierre (5 t.) ; État Capture d'âme lancée gigantesque pierre (5 t.) ; 21722
+414 Sort 414 g1 [not used] AP4: État Apprivoisement (4 t.) ; 25% Bonus XP monture (4 t.)
+3506 Sort 3506 g3 [not used] AP2: 300 Puissance (armes) (3 t.)
+9348 Sort 9348 g1 [not used] AP3: État Nécronyx
+12741 Sort 12741 g2 [attack] AP4: 31 à 35 dommages du meilleur élément ; Dommages Neutre : 35%  PV érodés du lanceur
+12756 Hostilité g3 [attack] AP2: 15 à 18 dommages Feu ; Repousse de 2 case
+12865 Sort 12865 g2 [for bosses: swap] AP2: Téléporte sur la case ciblée ; Échange de positions ; 40 Fuite (1 t.)
+12913 Sort 12913 g3 [not used] AP2: Rend la cible invisible (1 t.) ; 2 PM (2 t.)
+12917 Attaque Mortelle g1 [attack] AP4: 43 à 48 dommages Terre ; 54 à 60 dommages Terre
+13114 Sort 13114 g2 [not used] AP2: 5 PA (1 t.) ; État Affaibli (1 t.) ; -3 PA (1 t.)
+13124 Colère de Iop g1 [attack] AP7: 81 à 100 dommages Terre ; 13124 : +110 dégâts de base (1 t.)
+13144 Tumulte g1 [attack] AP4: 19 à 21 dommages Feu
+13282 Sort 13282 g2 [for bosses: swap] AP2: Téléporte sur la case ciblée
+13328 Sort 13328 g3 [for bosses: summon] AP2: Invoque : 5830
+13387 Sort 13387 g3 [not used] AP1: État Pleutre ; 1 PM ; 40 Fuite ; 1 PM (2 t.) ; 40 Fuite (2 t.)
+13425 Brincadeira g3 [attack] AP2: 13 à 15 dommages Feu ; -4 Portée (1 t.)
+13681 Déflagration g2 [attack] AP3: Téléporte à la position précédente ; 27 à 30 dommages Feu
+13787 Mâchoire g2 [attack] AP3: 30 Esquive PM (2 t.) ; -30 Esquive PM (2 t.) ; 28 à 31 dommages Feu
+14273 Gisement g1 [attack] AP3: 29 à 32 dommages Feu ; 29 à 32 soins Feu (1 t.)
+14411 Grenaille g1 [attack] AP4: 30 à 34 vol Feu ; 15 à 17 vol Feu
+14574 Sort 14574 g3 [not used] AP1: Pose un portail (+0% dommages, +14573% dommages par case d'éloignement entre 2 portails)
+16740 Sort 16740 g1 [for bosses: heal] AP2: 16742 ; 16742 ; 16742 ; 16742 ; 16742 ; 16742 ; Soin : 8% des PV max
+17295 Sort 17295 g1 [for bosses: summon] AP?: no effect in the client's tables
+22312 Sort 22312 g1 [not used] AP1: 21434 ; État Maîtrise des Invocations ; 18647 ; 18647 ; 21435 ; Enlève l'état Maîtrise des Invocations ; Enlève les effets du sort 0 ; Enlève les effets du sort 0 ; Enlève les effets du sort 0 ; Rembourse 1 PA
+24011 Mantiscroc g3 [attack] AP3: 20 à 24 dommages Terre
+24015 Kannibulle g3 [attack] AP3: 19 à 23 dommages Eau ; -30 Dommage Critiques (1 t.)
+30219 Sort 30219 g3 [attack] AP3: Téléporte sur la case ciblée ; 22 à 25 vol Feu
+30221 Sort 30221 g1 [attack] AP4: 30 à 34 dommages Feu
+30514 Sort 30514 g5 [attack] AP4: 127 à 138 dommages du meilleur élément
+31120 Sort 31120 g3 [boost] AP2: 1 PA (3 t.) ; 1 PM (3 t.) ; 2 PA (3 t.) ; 2 PM (3 t.)
+31122 Souffle Draconique g3 [attack] AP3: Recule de 1 case ; 23 à 26 dommages Feu ; Repousse de 2 case
+32428 Flèche de Dispersion g3 [attack] AP3: 21 à 24 dommages Air ; Repousse de 2 case ; Repousse de 1 case
+32431 Pluie de Flèches g1 [attack] AP3: 21 à 23 dommages Air
+32445 Flèche Explosive g3 [attack] AP4: 30 à 34 dommages Feu
+32450 Flèche Fulminante g1 [not used] AP4: 26 à 29 dommages Feu
+32531 Flèche Évasive g2 [attack] AP3: 26 à 29 dommages Eau

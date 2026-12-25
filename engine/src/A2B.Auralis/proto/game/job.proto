@@ -1,0 +1,132 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.job;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message JobCrafterDirectoryPlayerInformation {
+  int64 player_id = 1;
+  string name = 2;
+  bool can_craft_legendary = 3;
+  .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 4;
+  int32 breed = 5;
+  bool is_near_craft_table = 6;
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 7;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 8;
+}
+
+message JobCrafterDirectorySettings {
+  bool free = 1;
+  int32 min_level = 2;
+  int32 job_id = 3;
+}
+
+message JobCrafterDirectoryAddEvent {
+  .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectoryEntry entry = 1;
+}
+
+message JobDescriptionEvent {
+  repeated .com.ankama.dofus.server.game.protocol.job.JobDescription jobs = 1;
+}
+
+message JobMultiCraftStateEvent {
+  message PlayerSkills {
+    int64 player_id = 2;
+    repeated int32 skills = 4;
+  }
+  bool enabled = 1;
+  .com.ankama.dofus.server.game.protocol.job.JobMultiCraftStateEvent.PlayerSkills player_skills_value = 2;
+}
+
+message JobBookSubscriptionEvent {
+  message Subscription {
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+    bool subscribed = 3;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.job.JobBookSubscriptionEvent.Subscription subscriptions = 1;
+}
+
+message JobCrafterDirectoryListEvent {
+  repeated .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectoryEntry list_entries = 2;
+}
+
+message JobExperiencesUpdateEvent {
+  repeated .com.ankama.dofus.server.game.protocol.job.JobExperience experiences = 2;
+}
+
+message JobCrafterDirectoryJobInformation {
+  int32 job_level = 1;
+  int32 job_id = 2;
+  int32 min_level = 3;
+  bool free = 4;
+}
+
+message JobCrafterDirectoryListRequest {
+  int32 job_id = 1;
+}
+
+message JobCrafterDirectoryOpenEvent {
+  repeated int32 job_ids = 1;
+}
+
+message JobCrafterDirectoryRemoveEvent {
+  int64 player_id = 2;
+  int32 job_id = 3;
+}
+
+message JobLevelUpEvent {
+  .com.ankama.dofus.server.game.protocol.job.JobDescription job = 1;
+  int32 new_level = 3;
+}
+
+message JobDescription {
+  message SkillAction {
+    message Timed {
+      message Collect {
+        int32 max_quantity = 1;
+        int32 min_quantity = 2;
+      }
+      .com.ankama.dofus.server.game.protocol.job.JobDescription.SkillAction.Timed.Collect collect_value = 1;
+      int32 time = 2;
+    }
+    message Craft {
+      int32 probability = 1;
+    }
+    int32 skill_id = 1;
+    oneof action {
+      .com.ankama.dofus.server.game.protocol.job.JobDescription.SkillAction.Craft craft = 2;
+      .com.ankama.dofus.server.game.protocol.job.JobDescription.SkillAction.Timed timed = 3;
+    }
+  }
+  int32 job_id = 1;
+  repeated .com.ankama.dofus.server.game.protocol.job.JobDescription.SkillAction skills = 2;
+}
+
+message JobCrafterDirectorySettingsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectorySettings settings = 1;
+}
+
+message JobCrafterDirectorySettingsRequest {
+  .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectorySettings settings = 2;
+}
+
+message JobExperience {
+  int32 override_max_job_level = 1;
+  int32 job_id = 2;
+  int64 experience = 3;
+  int64 next_level_floor = 4;
+  int64 level_floor = 6;
+}
+
+message JobCrafterDirectoryEntry {
+  .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectoryJobInformation job_information = 1;
+  .com.ankama.dofus.server.game.protocol.job.JobCrafterDirectoryPlayerInformation player_information = 2;
+}
+
+message JobExperienceOtherPlayerUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.job.JobExperience experience = 2;
+  int64 player_id = 3;
+}

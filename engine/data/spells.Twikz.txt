@@ -1,0 +1,9 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+350 Sort 350 g1 AP2 range 1-6 2/turn 1/target
+369 Foudroiement de Grunob g1 AP3 range 0-0 1/turn every 3 turns no-los
+366 Marteau de Moon g1 AP3 range 3-6 1/turn every 3 turns
+364 Boomerang Perfide g1 AP3 range 4-8 1/turn every 4 turns
+24011 Mantiscroc g1 AP3 range 0-3 1/turn every 3 turns
+24015 Kannibulle g1 AP3 range 2-4+ 1/turn every 3 turns
+12917 Attaque Mortelle g1 AP4 range 1-2 3/turn 2/target
+12902 Truanderie g1 AP3 range 1-4+ 3/turn 2/target

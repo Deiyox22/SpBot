@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.chat;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum Channel {
+  CHANNEL_GLOBAL = 0;
+  CHANNEL_TEAM = 1;
+  CHANNEL_GUILD = 2;
+  CHANNEL_ALLIANCE = 3;
+  CHANNEL_PARTY = 4;
+  CHANNEL_SALES = 5;
+  CHANNEL_SEEK = 6;
+  CHANNEL_NOOB = 7;
+  CHANNEL_ADMIN = 8;
+  CHANNEL_ARENA = 9;
+  CHANNEL_PRIVATE = 10;
+  CHANNEL_COMMUNITY = 11;
+  CHANNEL_INFO = 12;
+  CHANNEL_FIGHT_LOG = 13;
+  CHANNEL_ADS = 14;
+  CHANNEL_EVENT = 15;
+  CHANNEL_EXCHANGE = 16;
+  CHANNEL_TUMULT = 17;
+  CHANNEL_TERRITORY = 18;
+  CHANNEL_GUILD_RAID = 19;
+}
+
+message ChatPrivateCopyMessageEvent {
+  int64 target_character_id = 1;
+  string content = 2;
+  .com.ankama.dofus.server.game.protocol.chat.Metadata metadata = 3;
+  string target_character_name = 4;
+  string timestamp = 5;
+}
+
+message ChatChannelMessageRequest {
+  .com.ankama.dofus.server.game.protocol.chat.Metadata metadata = 1;
+  string content = 2;
+  .com.ankama.dofus.server.game.protocol.chat.Channel channel = 4;
+}
+
+message MonsterGroup {
+  int64 group_id = 1;
+  int32 leader_id = 2;
+  int32 world_map_id = 3;
+  int32 waves_count = 4;
+  int32 scale_mode = 5;
+  .com.ankama.dofus.server.game.protocol.common.MapCoordinates map_coordinates = 6;
+  string group_infos = 7;
+}
+
+message SubscribeMultipleChannelRequest {
+  repeated .com.ankama.dofus.server.game.protocol.chat.Channel disabled_channels = 1;
+  repeated .com.ankama.dofus.server.game.protocol.chat.Channel enabled_channels = 2;
+}
+
+message ChatChannelMessageEvent {
+  string content = 2;
+  int64 sender_character_id = 3;
+  string sender_character_name = 4;
+  int32 origin_server_id = 5;
+  .com.ankama.dofus.server.game.protocol.chat.Metadata metadata = 6;
+  string sender_prefix = 7;
+  .com.ankama.dofus.server.game.protocol.chat.Channel channel = 8;
+  int64 sender_account_id = 9;
+  bool from_admin = 10;
+  string timestamp = 11;
+}
+
+message ChatChannelsEnabledEvent {
+  repeated .com.ankama.dofus.server.game.protocol.chat.Channel enabled_channels = 1;
+  repeated .com.ankama.dofus.server.game.protocol.chat.Channel disabled_channels = 2;
+}
+
+message ChannelUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.chat.Channel channel = 1;
+  bool enable = 2;
+}
+
+message Metadata {
+  repeated .com.ankama.dofus.server.game.protocol.chat.MonsterGroup monster_groups = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItem object_items = 4;
+}
+
+message ChatErrorEvent {
+  enum Error {
+    ERROR_UNKNOWN = 0;
+    ERROR_RECEIVER_NOT_FOUND = 1;
+    ERROR_INTERIOR_MONOLOGUE = 2;
+    ERROR_NO_GUILD = 3;
+    ERROR_NO_PARTY = 4;
+    ERROR_ALLIANCE = 5;
+    ERROR_INVALID_MAP = 6;
+    ERROR_NO_PARTY_ARENA = 7;
+    ERROR_NO_TEAM = 8;
+    ERROR_MALFORMED_CONTENT = 9;
+    ERROR_NO_EXCHANGE = 10;
+    ERROR_VALUE_11 = 11;
+    ERROR_NOT_IN_RAID = 12;
+  }
+  .com.ankama.dofus.server.game.protocol.chat.ChatErrorEvent.Error error_value = 1;
+}
+
+message ChatPrivateMessageRequest {
+  string content = 2;
+  .com.ankama.dofus.server.game.protocol.chat.Metadata metadata = 3;
+  oneof target {
+    .com.ankama.dofus.server.game.protocol.common.AccountTag tag = 4;
+    string name = 5;
+  }
+}

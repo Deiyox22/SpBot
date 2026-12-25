@@ -1,0 +1,17 @@
+using System.Reflection; using System.Text.Json;
+var dir=args[0]; var net=Path.GetDirectoryName(typeof(object).Assembly.Location)!;
+var paths=Directory.GetFiles(dir,"*.dll").Concat(Directory.GetFiles(args[1],"*.dll")).Concat(Directory.GetFiles(net,"*.dll")).GroupBy(Path.GetFileName).Select(g=>g.First());
+var c=new MetadataLoadContext(new PathAssemblyResolver(paths));
+var outp=new List<object>();
+string N(Type t)=>t.IsGenericType? t.Name+"<"+string.Join(",",t.GetGenericArguments().Select(N))+">" : t.FullName??t.Name;
+foreach(var f in new[]{"Il2CppAnkama.Dofus.Protocol.Game.dll","Il2CppAnkama.Dofus.Protocol.Connection.dll"}){
+ var a=c.LoadFromAssemblyPath(Path.Combine(dir,f));
+ foreach(var t in a.GetTypes()){
+  if(t.IsEnum){outp.Add(new{asm=f,name=t.FullName,token=t.MetadataToken,kind="enum",members=t.GetFields(BindingFlags.Public|BindingFlags.Static).Select(x=>new object[]{x.Name,x.GetRawConstantValue()!.ToString()!}).ToArray()});continue;}
+  var props=new List<object>();
+  foreach(var p in t.GetProperties(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.Instance|BindingFlags.DeclaredOnly)){ string ty; try{ty=N(p.PropertyType);}catch{ty="?";} props.Add(new object[]{p.Name,ty,(p.GetMethod??p.SetMethod)!.IsStatic}); }
+  var nat=t.GetFields(BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly).Where(x=>x.Name.StartsWith("NativeFieldInfoPtr_")).Select(x=>x.Name[19..]).ToArray();
+  string b; try{b=t.BaseType?.FullName??"";}catch{b="?";}
+  outp.Add(new{asm=f,name=t.FullName,token=t.MetadataToken,kind="class",b,props,nat});
+ }}
+File.WriteAllText(args[2],JsonSerializer.Serialize(outp)); Console.WriteLine(outp.Count);

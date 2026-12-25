@@ -1,0 +1,37 @@
+SpBot - bot pour serveurs privés (Alea, RetroZia, MultiZia)
+===========================================================
+
+Attention : utiliser un bot est contraire aux règles des serveurs. Ton compte peut être banni. Tu l'utilises à tes risques.
+
+Installation
+------------
+1. Lance Installer-SpBot.exe et réponds Oui. SpBot s'installe dans ton dossier (%LOCALAPPDATA%\SpBot),
+   avec un raccourci sur le Bureau et dans le menu Démarrer.
+   Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires »
+   puis « Exécuter quand même ».
+2. Tu joues à RetroZia ou MultiZia : réponds Oui pour le certificat, puis Oui à la question de Windows.
+3. Tu avais A2B : SpBot reprend tes personnages et tes réglages à son premier lancement. A2B n'est pas supprimé,
+   mais ne l'ouvre plus en même temps que SpBot.
+
+Pour mettre à jour : SpBot propose les nouvelles versions tout seul. Sinon, télécharge et relance
+https://github.com/Deiyox22/A2B/releases/latest/download/Installer-SpBot.exe (tes réglages sont gardés).
+Pour désinstaller : Paramètres > Applications > Applications installées > SpBot > Désinstaller.
+
+Utilisation
+-----------
+1. Lance SpBot AVANT le jeu. La première fois, Windows demande une autorisation administrateur : accepte-la.
+   Elle permet de faire passer le jeu par le bot pendant que SpBot est ouvert.
+2. Lance le jeu et connecte ton personnage : il apparaît dans SpBot.
+
+En fermant SpBot, tu choisis :
+- « Garder les jeux connectés » : la fenêtre se ferme, le bot continue et tes jeux restent ouverts ;
+- « Tout arrêter » : le jeu se connecte ensuite directement au serveur et marche sans le bot.
+
+Menu > SpBot sur ce PC > « Démarrer avec Windows » : le bot est prêt dès l'ouverture de ta session, et tu n'as plus
+à lancer SpBot avant le jeu.
+
+En cas de problème
+------------------
+- Le jeu ne se connecte plus alors que SpBot est fermé : ouvre puis ferme SpBot, ou lance Jouer-sans-bot.bat.
+- La mise à jour échoue : lance l'installateur à la main, puis envoie engine\logs\update.log.
+- Ne partage jamais les autres journaux de engine\logs : ils contiennent les données de connexion de ton compte.

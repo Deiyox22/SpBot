@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.character;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message ResetCharacterCharacteristicsRequest {
+}
+
+message CharacterLifeStatusEvent {
+  enum LifeStatus {
+    LIFE_STATUS_ALIVE_AND_KICKING = 0;
+    LIFE_STATUS_TOMBSTONE = 1;
+    LIFE_STATUS_PHANTOM = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.character.CharacterLifeStatusEvent.LifeStatus state = 1;
+  int64 phoenix_map_id = 2;
+}
+
+message GameOverEvent {
+}
+
+message PlayerStatusUpdatedEvent {
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 2;
+  int64 player_id = 3;
+  int32 account_id = 5;
+}
+
+message LifePointsRegenBeginEvent {
+  int32 regen_rate = 1;
+}
+
+message ReceivedExperienceLimitRequest {
+  int32 limit = 1;
+}
+
+message CharacterLevelUpEvent {
+  int32 unknown1 = 1;
+  int32 new_level = 2;
+}
+
+message LineageExperienceGainedEvent {
+  int64 experience = 1;
+  map<int32, int32> xp_bonuses = 2;
+  int32 level = 3;
+}
+
+message UpdateLifePointsEvent {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+  int32 unknown4 = 4;
+}
+
+message CharacterCharacteristicsEvent {
+  .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristics stats = 3;
+}
+
+message LineageInfoEvent {
+  message LineageInfo {
+    int64 experience = 1;
+    int32 xp_bonus = 2;
+    int32 level = 3;
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.character.LineageInfoEvent.LineageInfo> lineage_infos = 1;
+  int32 current_lineage_id = 2;
+}
+
+message CharacterRestrictionsEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Restriction restrictions = 2;
+  int64 character_id = 3;
+}
+
+message PlayerStatusUpdateRequest {
+  .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 1;
+}
+
+message CharacterExperienceGainEvent {
+  int64 experience = 1;
+}
+
+message CharacterCharacteristicUpgradeResultEvent {
+  enum CharacteristicUpgradeResult {
+    CHARACTERISTIC_UPGRADE_RESULT_NONE = 0;
+    CHARACTERISTIC_UPGRADE_RESULT_SUCCESS = 1;
+    CHARACTERISTIC_UPGRADE_RESULT_GUEST = 2;
+    CHARACTERISTIC_UPGRADE_RESULT_IN_FIGHT = 3;
+    CHARACTERISTIC_UPGRADE_RESULT_NOT_ENOUGH_POINT = 4;
+  }
+  int32 points = 2;
+  .com.ankama.dofus.server.game.protocol.character.CharacterCharacteristicUpgradeResultEvent.CharacteristicUpgradeResult result = 3;
+}
+
+message FreeSoulRequest {
+}
+
+message CharacterOnConnectionEvent {
+  enum ConnectionEvent {
+    CONNECTION_EVENT_FIRST_ACCOUNT_CONNECTION_EVER = 0;
+    CONNECTION_EVENT_FIRST_ACCOUNT_CONNECTION_ON_SERVER = 1;
+    CONNECTION_EVENT_FIRST_ACCOUNT_CONNECTION_SINCE_REBOOT = 2;
+    CONNECTION_EVENT_FIRST_CHARACTER_CONNECTION = 3;
+    CONNECTION_EVENT_FIRST_CHARACTER_CONNECTION_SINCE_REBOOT = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.character.CharacterOnConnectionEvent.ConnectionEvent connection_event_value = 2;
+}
+
+message CharacterCharacteristicUpgradeRequest {
+  int32 strength = 1;
+  int32 intelligence = 2;
+  int32 wisdom = 3;
+  int32 vitality = 4;
+  int32 chance = 5;
+  int32 agility = 6;
+}
+
+message PlayerStatusUpdateErrorEvent {
+}

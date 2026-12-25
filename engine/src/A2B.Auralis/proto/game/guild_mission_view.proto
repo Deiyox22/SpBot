@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.mission.view;
+
+option csharp_namespace = "Dofus.Game";
+
+message GuildMissionViewStopListeningRequest {
+}
+
+message GuildMissionViewStartListeningRequest {
+}
+
+message GuildMissionViewStopListeningResponse {
+}
+
+message Unnamed_crpi {
+}

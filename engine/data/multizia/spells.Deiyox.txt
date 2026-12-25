@@ -1,0 +1,7 @@
+0 Coup de poing g1 AP3 range 1-1 unlimited no-los
+25101 Épée de Iop g1 AP4 range 1-4+ 2/turn line
+25100 Colère de Iop g1 AP5 range 1-1 1/turn every 3 turns
+25103 Tempête de Puissance g1 AP3 range 3-4 2/turn
+25107 Épée Destructrice g1 AP4 range 1-3 1/turn every 2 turns line
+25105 Concentration g1 AP2 range 1-2 2/turn line
+25102 Épée Céleste g1 AP4 range 0-3 2/turn line

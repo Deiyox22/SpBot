@@ -1,0 +1,131 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.quest;
+
+option csharp_namespace = "Dofus.Game";
+
+message QuestStepInformationEvent {
+  .com.ankama.dofus.server.game.protocol.quest.QuestActive information = 1;
+  int64 player_id = 2;
+}
+
+message QuestValidatedEvent {
+  int32 quest_id = 2;
+}
+
+message QuestObjectiveUpdatedEvent {
+  int32 objective_id = 1;
+  .com.ankama.dofus.server.game.protocol.quest.Completion completion = 2;
+  int32 quest_id = 3;
+}
+
+message QuestStepStartedEvent {
+  int32 step_id = 1;
+  int32 quest_id = 2;
+}
+
+message QuestResetEvent {
+  int32 quest_id = 1;
+}
+
+message QuestsEvent {
+  message QuestFinished {
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.quest.QuestsEvent.QuestFinished finished_quests = 1;
+  int64 player_id = 2;
+  repeated int32 reinitialized_done_quests_ids = 3;
+  repeated .com.ankama.dofus.server.game.protocol.quest.QuestActive active_quests = 4;
+}
+
+message QuestStartRequest {
+  int32 quest_id = 1;
+}
+
+message Completion {
+  int64 current = 1;
+  int64 max = 2;
+}
+
+message QuestObjective {
+  .com.ankama.dofus.server.game.protocol.quest.Completion completion = 1;
+  bool objective_reached = 2;
+  int32 objective_id = 3;
+  repeated string dialog_params = 4;
+}
+
+message QuestObjectiveValidatedEvent {
+  int32 quest_id = 1;
+  int32 objective_id = 3;
+}
+
+message QuestObjectiveFollowRequest {
+  int32 objective_id = 1;
+  int32 quest_id = 2;
+}
+
+message QuestObjectiveValidationRequest {
+  int32 objective_id = 1;
+  int32 quest_id = 2;
+}
+
+message QuestsFollowedEvent {
+  enum Unnamed_cqmp {
+    UNNAMED_CQMP_VALUE_0 = 0;
+    UNNAMED_CQMP_VALUE_1 = 1;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.quest.QuestActive quests = 1;
+  repeated .com.ankama.dofus.server.game.protocol.quest.QuestActive unknown2 = 2;
+  repeated int32 unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.quest.QuestsFollowedEvent.Unnamed_cqmp unknown4 = 4;
+}
+
+message QuestStartedEvent {
+  int32 quest_id = 1;
+}
+
+message QuestObjectiveUnfollowRequest {
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  int32 objective_id = 3;
+}
+
+message QuestActive {
+  message Details {
+    repeated .com.ankama.dofus.server.game.protocol.quest.QuestObjective objectives = 1;
+    int32 step_id = 3;
+  }
+  int32 quest_id = 1;
+  .com.ankama.dofus.server.game.protocol.quest.QuestActive.Details details_value = 2;
+}
+
+message QuestsFollowedOrderRefreshRequest {
+  repeated int32 quests = 1;
+}
+
+message GuideModQuitRequest {
+  enum Unnamed_cqnc {
+    UNNAMED_CQNC_VALUE_0 = 0;
+    UNNAMED_CQNC_VALUE_1 = 1;
+    UNNAMED_CQNC_VALUE_2 = 2;
+    UNNAMED_CQNC_VALUE_3 = 3;
+    UNNAMED_CQNC_VALUE_4 = 4;
+    UNNAMED_CQNC_VALUE_5 = 5;
+    UNNAMED_CQNC_VALUE_6 = 6;
+    UNNAMED_CQNC_VALUE_7 = 7;
+  }
+  .com.ankama.dofus.server.game.protocol.quest.GuideModQuitRequest.Unnamed_cqnc unknown1 = 1;
+}
+
+message GuideModReturnRequest {
+}
+
+message QuestStepValidatedEvent {
+  int32 quest_id = 3;
+  int32 step_id = 4;
+}
+
+message QuestStepInformationRequest {
+  int32 quest_id = 1;
+}

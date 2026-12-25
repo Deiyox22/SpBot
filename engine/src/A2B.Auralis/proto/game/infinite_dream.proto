@@ -1,0 +1,295 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.infinite.dream;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum InfiniteDreamStage {
+  INFINITE_DREAM_STAGE_STAGE_ONE = 0;
+  INFINITE_DREAM_STAGE_STAGE_TWO = 1;
+  INFINITE_DREAM_STAGE_STAGE_THREE = 2;
+  INFINITE_DREAM_STAGE_STAGE_FOUR = 3;
+  INFINITE_DREAM_STAGE_STAGE_FIVE = 4;
+}
+
+message InfiniteDreamInvitationOfferEvent {
+  int32 timeout = 1;
+  string inviter_name = 2;
+}
+
+message Unnamed_crfv {
+  bool field_1 = 1;
+}
+
+message InfiniteDreamEndEvent {
+  message Win {
+    int32 unknown1 = 1;
+    repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Converted converted = 2;
+    int32 unknown3 = 3;
+  }
+  message Lose {
+    string last_room_id = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage last_stage = 2;
+  }
+  message Converted {
+    int32 unknown1 = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer infinite_dream_player = 2;
+  }
+  string seed = 1;
+  int32 intensity = 2;
+  bool unknown3 = 3;
+  int64 cumulated_duration = 4;
+  int32 re_roll = 5;
+  int32 killed_wave_global_turn = 6;
+  int32 killed_wave_number = 7;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap map_data_list = 8;
+  int32 life = 9;
+  int32 bonus_level = 10;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 11;
+  int32 scaled_level = 12;
+  int32 money = 15;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer owner = 16;
+  int32 unknown17 = 17;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Win win = 13;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Lose lose = 14;
+  }
+}
+
+message InfiniteDreamRollRequest {
+}
+
+message InfiniteDreamUseRollResponse {
+  bool success = 2;
+}
+
+message InfiniteDreamInvitationAnswerRequest {
+  bool accepted = 1;
+}
+
+message Bundle {
+  enum Rarity {
+    RARITY_COMMON = 0;
+    RARITY_RARE = 1;
+    RARITY_EPIC = 2;
+    RARITY_LEGENDARY = 3;
+  }
+  int32 life = 1;
+  int32 icon_id = 2;
+  bool is_not_available = 4;
+  int32 level_bonus = 5;
+  int32 roll = 6;
+  int32 price = 7;
+  int32 money = 8;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 9;
+  int32 id = 10;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle.Rarity rarity = 11;
+}
+
+message InfiniteDreamExitEvent {
+}
+
+message InfiniteDreamPlayer {
+  int64 protocol_id = 1;
+  string name = 2;
+  int32 breed = 3;
+  .com.ankama.dofus.server.game.protocol.common.Gender gender = 4;
+}
+
+message InfiniteDreamInviteGroupRequest {
+}
+
+message InfiniteDreamDropTableRequest {
+}
+
+message InfiniteDreamExitToLobbyRequest {
+}
+
+message InfiniteDreamEndFightUpdateEvent {
+  int32 victory_wave = 1;
+  int32 end_wave = 2;
+  int32 next_wave_score = 3;
+  int32 turn = 4;
+  int32 score = 5;
+  int32 end_turn = 6;
+  int32 wave = 8;
+}
+
+message InfiniteDreamBuyRequest {
+  int32 reward_id = 1;
+}
+
+message InfiniteDreamDropTableResponse {
+  message Drop {
+    int32 unknown1 = 1;
+    int32 unknown2 = 2;
+    float unknown3 = 3;
+    int32 unknown4 = 4;
+    string unknown5 = 5;
+  }
+  bool is_in_previous_room = 1;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamDropTableResponse.Drop drops = 2;
+}
+
+message InfiniteDreamBuyResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamBuyResponse.Result result = 1;
+}
+
+message InfiniteDreamVisibleMap {
+  enum InfiniteDreamRoomDifficulty {
+    INFINITE_DREAM_ROOM_DIFFICULTY_NORMAL = 0;
+    INFINITE_DREAM_ROOM_DIFFICULTY_HIGH = 1;
+  }
+  enum InfiniteDreamRoomType {
+    INFINITE_DREAM_ROOM_TYPE_START = 0;
+    INFINITE_DREAM_ROOM_TYPE_FIGHT = 1;
+    INFINITE_DREAM_ROOM_TYPE_DREAM_FAVOR = 2;
+    INFINITE_DREAM_ROOM_TYPE_DREAM_FOUNTAIN = 3;
+    INFINITE_DREAM_ROOM_TYPE_BOSS = 4;
+  }
+  message Room {
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.InfiniteDreamRoomType unknown1 = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.InfiniteDreamRoomDifficulty difficulty = 2;
+    int32 unknown3 = 3;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle bundle = 4;
+    int32 unknown5 = 5;
+    int32 unknown6 = 6;
+  }
+  message Gates {
+    repeated string unknown1 = 1;
+  }
+  map<string, .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.Gates> gateses = 1;
+  map<string, .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.Room> rooms = 2;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage unknown3 = 3;
+  repeated string unknown4 = 4;
+}
+
+message InfiniteDreamMoveRequest {
+  string room_id = 1;
+}
+
+message InfiniteDreamOpenShopEvent {
+}
+
+message InfiniteDreamEnterResponse {
+  enum Unnamed_crhh {
+    UNNAMED_CRHH_VALUE_0 = 0;
+    UNNAMED_CRHH_VALUE_1 = 1;
+    UNNAMED_CRHH_VALUE_2 = 2;
+    UNNAMED_CRHH_VALUE_3 = 3;
+    UNNAMED_CRHH_VALUE_4 = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEnterResponse.Unnamed_crhh unknown1 = 1;
+}
+
+message InfiniteDreamOpenHUBEvent {
+  message Preview {
+    string seed = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage unknown2 = 2;
+    string owner_name = 3;
+    int32 unknown4 = 4;
+    int32 money = 5;
+    int32 level_bonus = 6;
+    int32 life = 7;
+    int32 roll = 8;
+    bool is_accessible = 9;
+    bool is_player_dream = 10;
+    repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 11;
+    int32 scaled_level = 12;
+    int32 intensity = 13;
+    string current_room = 14;
+    bool training = 15;
+    repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap map_data_list = 16;
+  }
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamOpenHUBEvent.Preview preview = 1;
+}
+
+message InfiniteDreamInformationEvent {
+  enum InfiniteDreamMonsterRank {
+    INFINITE_DREAM_MONSTER_RANK_NORMAL = 0;
+    INFINITE_DREAM_MONSTER_RANK_BOSS = 1;
+    INFINITE_DREAM_MONSTER_RANK_MINI_BOSS = 2;
+  }
+  message RoomPortalElement {
+    enum Unnamed_crhp {
+      UNNAMED_CRHP_VALUE_0 = 0;
+      UNNAMED_CRHP_VALUE_1 = 1;
+      UNNAMED_CRHP_VALUE_2 = 2;
+    }
+    enum Unnamed_crhq {
+      UNNAMED_CRHQ_VALUE_0 = 0;
+      UNNAMED_CRHQ_VALUE_1 = 1;
+      UNNAMED_CRHQ_VALUE_2 = 2;
+      UNNAMED_CRHQ_VALUE_3 = 3;
+      UNNAMED_CRHQ_VALUE_4 = 4;
+      UNNAMED_CRHQ_VALUE_5 = 5;
+      UNNAMED_CRHQ_VALUE_6 = 6;
+    }
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.RoomPortalElement.Unnamed_crhp field_1 = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.RoomPortalElement.Unnamed_crhq field_2 = 2;
+    string unknown3 = 3;
+    int64 unknown4 = 4;
+  }
+  message Monster {
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.InfiniteDreamMonsterRank unknown2 = 2;
+    map<int32, int32> unknown3 = 3;
+    int32 unknown4 = 4;
+    int32 unknown5 = 5;
+    int32 unknown6 = 6;
+  }
+  int32 intensity = 1;
+  int32 level = 2;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.RoomPortalElement room_portal_elements = 3;
+  int32 map_reward = 4;
+  bool field_5 = 5;
+  bool training = 6;
+  int32 achievement_id = 7;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.Monster monsters = 8;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle bundles = 9;
+  int32 roll = 10;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage stage = 11;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap map_data_list = 12;
+  int32 xp_reward = 13;
+  string seed = 14;
+  bool players_have_initiative = 15;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 16;
+  int32 life = 17;
+  int32 level_bonus = 18;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer infinite_dream_player = 19;
+  int32 money = 20;
+  repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer infinite_dream_players = 21;
+  bool can_reset_room = 22;
+  string current_room = 23;
+}
+
+message InfiniteDreamTeleportRequest {
+}
+
+message InfiniteDreamEnterRequest {
+  message Continue {
+    int32 field_1 = 1;
+  }
+  message New {
+    string seed = 1;
+    int32 field_2 = 2;
+    bool is_training = 3;
+    int32 intensity = 4;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEnterRequest.New new = 1;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEnterRequest.Continue continue = 2;
+  }
+}
+
+message Effect {
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effect = 3;
+  int32 unknown4 = 4;
+}

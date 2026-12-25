@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.craft;
+
+option csharp_namespace = "Dofus.Game";
+
+message DraconianParameter {
+  message OffensiveElement {
+    int32 source_element = 1;
+  }
+  message DefensiveElement {
+    int32 target_element = 1;
+    int32 source_element = 2;
+  }
+  message Power {
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.Power power = 1;
+    .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.OffensiveElement offensive_element = 2;
+    .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.DefensiveElement defensive_element = 3;
+  }
+}
+
+message MultiTranscendentCustomerConfirmationEvent {
+  string proposal_id = 1;
+}
+
+message FutureUpgradeImpossibleEvent {
+  bool is_impossible = 1;
+}
+
+message MultiCraftCustomerCancellationEvent {
+}
+
+message MultiCraftConfirmationRequest {
+  string proposal_id = 2;
+  bool accepted = 4;
+}
+
+message AddParameterRequest {
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.craft.DraconianParameter draconian_parameter = 1;
+  }
+}
+
+message MultiDraconianCustomerConfirmationEvent {
+  .com.ankama.dofus.server.game.protocol.craft.DraconianParameter draconian_parameter = 1;
+  string proposal_id = 2;
+}

@@ -1,0 +1,3149 @@
+{
+ "source": "tools/GearData/boss_rules_draft.py, from data/boss-mechanics.json (+ data/boss-guides.json when present). Drafts: to check by hand before copying a rule into data/monster-rules.json.",
+ "bosses": [
+  {
+   "id": 1045,
+   "name": "Kimbo",
+   "level": 160,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 400 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "web": {
+    "name": "Kimbo",
+    "family": "move",
+    "guide": "400 % de résistance partout. Le frapper en Terre ou Eau lui donne l'état Glyphe impair ; en Air ou Feu, Glyphe pair. Son Disciple pose des glyphes pairs/impairs. Si le Kimbo finit son tour sur un glyphe qui correspond à son état, il perd 400 % de résistance pendant 1 tour. Commencer son tour sur un glyphe tue.",
+    "data": "400 % de résistance ; la baisse n'est pas dans les sorts lus (glyphes du Disciple 1088 à examiner)",
+    "action": "le frapper avec la bonne paire d'éléments selon le glyphe sur lequel il se trouve, puis le frapper pendant le tour sans résistance",
+    "urls": [
+     "https://www.next-stage.fr/2025/03/guide-complet-canopee-kimbo-strategies-monstres-affronter.html",
+     "https://dofus.jeuxonline.info/article/13867/canopee-kimbo"
+    ]
+   },
+   "fights": {
+    "lost": 4,
+    "won": 4
+   }
+  },
+  {
+   "id": 2968,
+   "name": "Korriandre",
+   "level": 180,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Kète (2569) niv.1",
+    "  retiré par Kète (2569) niv.2 (Korriandre (2968) : quand EK:i,F2969,E279)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "web": {
+    "name": "Korriandre",
+    "family": "deadlyGlyphs",
+    "guide": "Pas invulnérable. À chaque début de tour d'un personnage, un glyphe est posé sous lui jusqu'à la fin du combat ; commencer ou finir son tour sur un glyphe tue. Les Sporaknes et le boss essaient de vous y garder.",
+    "data": "état 56 trouvé dans les sorts mais le guide dit qu'il peut être blessé normalement",
+    "action": "ne jamais finir son tour sur un glyphe (vérifier que le bot les voit comme cases dangereuses)",
+    "urls": [
+     "https://dofus.jeuxonline.info/article/14647/antre-korriandre"
+    ]
+   },
+   "fights": {
+    "lost": 4,
+    "won": 2
+   }
+  },
+  {
+   "id": 2924,
+   "name": "Obsidiantre",
+   "level": 192,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Obligation (673) niv.1",
+    "  retiré par Obligation (676) niv.1 (Obsidiantre (2924) : quand PMD)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "web": {
+    "name": "Obsidiantre",
+    "family": "unknown",
+    "guide": "Système d'invulnérabilité (sort Obligation au début du combat). L'Atomystique ressuscite ses alliés morts, dont l'Obsidiantre. La méthode exacte n'est pas dans les extraits trouvés.",
+    "data": "état 56 retiré par Obligation (676) sur le déclencheur PMD (sens inconnu, peut-être lié aux PM)",
+    "action": "à apprendre en combat (point 3) ou lire le guide Millenium complet",
+    "urls": [
+     "https://www.millenium.org/guide/142575.html",
+     "https://dofuswiki.fandom.com/wiki/Obsidemon"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 2
+   }
+  },
+  {
+   "id": 3397,
+   "name": "Nileza",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 104,
+    "won": 1794
+   }
+  },
+  {
+   "id": 3556,
+   "name": "Kanigroula",
+   "level": 160,
+   "verdict": "rien à faire",
+   "alreadyWritten": "Kanigroula",
+   "why": [],
+   "fights": {
+    "lost": 8,
+    "won": 266
+   }
+  },
+  {
+   "id": 4453,
+   "name": "Larve de Koutoulou",
+   "level": 220,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Horreur Cosmique (6751) niv.3 (Larve de Koutoulou (4453) : quand début de tour), pendant 1 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 4,
+    "won": 4
+   }
+  },
+  {
+   "id": 2995,
+   "name": "Kwakwa",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 2,
+    "won": 2
+   }
+  },
+  {
+   "id": 7197,
+   "name": "Rakoopeur",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 2,
+    "won": 2
+   }
+  },
+  {
+   "id": 3726,
+   "name": "Reine des Voleurs",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [
+    "(info) 3725 porte l'état 365 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 3725 porte l'état 365 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 3725 porte l'état 365 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 2,
+    "won": 4
+   }
+  },
+  {
+   "id": 4803,
+   "name": "Comte Razof",
+   "level": 190,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "(info) 4812 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "special": [
+    "résistances de 100 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "web": {
+    "name": "Comte Razof",
+    "family": "summonMany",
+    "guide": "Pas invulnérable mais résistances trop hautes pour le blesser. Chaque invocation non statique sur le terrain baisse ses résistances. Il tue des invocations pour gagner puissance et PM. Chasse Gardée réduit ses dégâts subis pendant 1 tour.",
+    "data": "100 % de résistance, aucune baisse trouvée dans les sorts : la baisse vient du serveur",
+    "action": "garder le plus d'invocations possible en jeu, frapper quand la résistance a baissé",
+    "urls": [
+     "https://dofus.jeuxonline.info/article/14652/camp-comte-razof"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 2864,
+   "name": "Glourséleste",
+   "level": 190,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Gloursomptueux (2514) niv.1 (Glourséleste (2864) : quand début de tour), pendant 1 tour(s)",
+    "  retiré par Hydromel (2513) niv.1 (Glourséleste (2864) : quand dégâts en mêlée subis)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "web": {
+    "name": "Glourséleste",
+    "family": "meleeFirst",
+    "guide": "Invulnérable. Ne jamais le pousser, l'attirer ni lui retirer des PM : les monstres déjà tués reviennent avec toute leur vie. Un monstre en état Taclours tue qui se détache de son corps à corps.",
+    "data": "état 56 posé à son début de tour pour 1 tour, retiré par Hydromel quand il subit des dégâts en mêlée",
+    "action": "le frapper au corps à corps pour retirer l'état, sans poussée ni attirance (à vérifier en combat)",
+    "urls": [
+     "https://dofus.jeuxonline.info/article/14650/antichambre-gloursons"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 107,
+   "name": "Hell Mina",
+   "level": 150,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Colère d'Hell Mina (21352) niv.1",
+    "  retiré par Colère d'Hell Mina (21568) niv.1 (Hell Mina (107) : quand début de tour > Hell Mina (107) : quand CDF)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Hell Mina gagne 10% de dommages finaux et gagne 5% de sa vie en bouclier (Infini) par tour tant qu'elle est dans l'état Invulnérable.",
+    "Hell Mina gagne 10% de dommages finaux et gagne 5% de sa vie en bouclier (Infini) par tour tant qu'elle est dans l'état Invulnérable."
+   ],
+   "web": {
+    "name": "Hell Mina",
+    "family": "unknown",
+    "guide": "Aucun guide trouvé sur sa mécanique.",
+    "data": "état 56 retiré par Colère d'Hell Mina (21568) sur le déclencheur CDF (peut-être : dégâts Feu reçus par le lanceur)",
+    "action": "essayer des dégâts Feu ; sinon à apprendre en combat",
+    "urls": []
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 2986,
+   "name": "Kolosso",
+   "level": 190,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Piautre (2523) niv.1",
+    "  retiré par Piautre (2523) niv.1 (Kolosso (2986) : quand DI)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "web": {
+    "name": "Kolosso",
+    "family": "summonHits",
+    "guide": "Invulnérable dès le début. Seule une invocation qui le frappe lui retire cette protection pendant 1 tour.",
+    "data": "concorde : état 56 retiré par Piautre (2523) sur le déclencheur DI (dégâts reçus d'une invocation)",
+    "action": "invoquer près de lui, puis le frapper pendant le tour où il est vulnérable",
+    "urls": [
+     "https://www.next-stage.fr/2025/08/guide-complet-donjon-cavernes-kolosso-strategie-astuces-tutos-dofus.html"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 226,
+   "name": "Moon",
+   "level": 100,
+   "verdict": "règle",
+   "rule": {
+    "name": "Moon",
+    "ids": [
+     226
+    ],
+    "vulnerableWhen": "resistBelow:100"
+   },
+   "confidence": "haute",
+   "alreadyWritten": "Moon",
+   "why": [
+    "résistances de 200 % au moins : ne perd pas de vie tant qu'elles ne baissent pas",
+    "baisse Feu -200% pendant -1 tour(s) (Affaiblissement Incandescent (294) niv.2) déclenché par : Moon (226) invoque Darkli Moon (225) > Darkli Moon (225) invoque Totem du Feu (2815) > Totem du Feu (2815) : quand fin de tour > Totem du Feu (2815) : glyphe/piège posé",
+    "baisse Eau -200% pendant -1 tour(s) (Affaiblissement Aquatique (295) niv.2) déclenché par : Moon (226) invoque Darkli Moon (225) > Darkli Moon (225) invoque Totem de l'Eau (2816) > Totem de l'Eau (2816) : quand fin de tour > Totem de l'Eau (2816) : glyphe/piège posé",
+    "baisse Air -200% pendant -1 tour(s) (Affaiblissement Venteux (296) niv.2) déclenché par : Moon (226) invoque Darkli Moon (225) > Darkli Moon (225) invoque Totem de l'Air (2817) > Totem de l'Air (2817) : quand fin de tour > Totem de l'Air (2817) : glyphe/piège posé",
+    "baisse Terre -200% pendant -1 tour(s) (Affaiblissement Terrestre (297) niv.2) déclenché par : Moon (226) invoque Darkli Moon (225) > Darkli Moon (225) invoque Totem de la Terre (2818) > Totem de la Terre (2818) : quand fin de tour > Totem de la Terre (2818) : glyphe/piège posé",
+    "(info) 225 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "web": {
+    "name": "Moon (ancien)",
+    "family": "move",
+    "guide": "voir 7802",
+    "action": "voir 7802"
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 7802,
+   "name": "Moon",
+   "level": 220,
+   "verdict": "règle",
+   "rule": {
+    "name": "Moon",
+    "ids": [
+     7802
+    ],
+    "vulnerableWhen": "resistBelow:100"
+   },
+   "confidence": "haute",
+   "alreadyWritten": "Moon",
+   "why": [
+    "résistances de 200 % au moins : ne perd pas de vie tant qu'elles ne baissent pas",
+    "baisse Air -200% pendant 1 tour(s) (Puissance Primate (28956) niv.2) quand il a l'état 5246 « Moon - 4 Totems »; déclenché par : Moon (7802) : quand début de tour",
+    "  l'état 5246 « Moon - 4 Totems » est posé par Puissance Obscure (28955) niv.1 (Moon (7802) invoque Darkli Moon (7803) > Darkli Moon (7803) : glyphe/piège posé)",
+    "(info) 7803 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "web": {
+    "name": "Moon",
+    "family": "move",
+    "guide": "200 % de résistance partout (100 % dans les guides officiels). Darkli Moon invoque 4 totems et pose 4 glyphes de couleur. Frapper un totem avec son élément l'attire vers l'attaquant ; un totem sur son glyphe retire la résistance de son élément. Tous les 5 tours, les totems sont détruits et remplacés. Frapper Darkli Moon échange sa place avec l'attaquant et renforce le Moon. Les glyphes Mort Moon tuent qui commence son tour dessus.",
+    "data": "concorde : sorts 28947-28957, états 5243-5246, Puissance Primate -200 % avec 4 totems",
+    "action": "amener chaque totem sur son glyphe en le frappant avec son élément, puis frapper le Moon pendant le tour sans résistance",
+    "urls": [
+     "https://dofus.jeuxonline.info/article/14018/arbre-moon",
+     "https://www.next-stage.fr/?p=234777"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 5666,
+   "name": "Prêtresse de Kao",
+   "level": 220,
+   "verdict": "règle",
+   "rule": {
+    "name": "Prêtresse de Kao",
+    "ids": [
+     5666
+    ],
+    "killFirst": [
+     5667
+    ],
+    "vulnerableWhen": "noState:56"
+   },
+   "confidence": "moyenne",
+   "alreadyWritten": "Prêtresse de Kao",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Artisanat du Kao (12311) niv.1",
+    "  retiré par Artisanat du Kao (12313) niv.1 (Prêtresse de Kao (5666) : quand début de tour > Prêtresse de Kao (5666) invoque Éclat Kao (5667) > Éclat Kao (5667) : quand mort)",
+    "  -> tuer d'abord 5667 retire l'état"
+   ],
+   "web": {
+    "name": "Prêtresse de Kao",
+    "family": "killFirst",
+    "guide": "Invulnérable. Chaque Éclat Kao tué fait monter un compteur ; à 3, elle perd son invulnérabilité pour tout le combat. Elle frappe plus fort à chaque palier.",
+    "data": "concorde : état 56 retiré par Artisanat du Kao à la mort d'un Éclat Kao (5667)",
+    "action": "tuer les Éclats Kao (5667) dès qu'ils apparaissent",
+    "rule": {
+     "killFirst": [
+      5667
+     ],
+     "vulnerableWhen": "noState:56"
+    },
+    "urls": [
+     "https://dofus.jeuxonline.info/article/14724/temple-dieu-kao"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 3835,
+   "name": "Vortex",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Vortexiphan (5006) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "texts": [
+    "Vortex est Invulnérable, Indéplaçable et Immobile.\nIl invoque son Auroraire à la 12e Heure, qui avance d'une Heure au début du tour d'un combattant allié.\n\nLorsqu'un ennemi est tué, il sera ressuscité et appliquera des effets sur lui et sur Vortex selon l'Heure en cours (cumulable 1 fois par effet) "
+   ],
+   "web": {
+    "name": "Vortex",
+    "family": "waves",
+    "guide": "5 vagues de monstres, une tous les 5 tours. Il faut « corrompre » chaque vague en retuant ses monstres à la même heure que leur première mort (une étoile jaune l'indique). Après la dernière vague corrompue, le Vortex devient vulnérable.",
+    "data": "état 56 permanent, rien ne le retire dans les sorts : mécanique serveur",
+    "action": "très difficile à automatiser : à laisser au joueur pour l'instant",
+    "urls": [
+     "https://www.next-stage.fr/2025/04/guide-dofus-strategies-vaincre-loeil-vortex-ses-succes.html",
+     "https://dofus.jeuxonline.info/article/13603/donjon-vortex"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 3752,
+   "name": "Toxoliath",
+   "level": 180,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 8,
+    "won": 0
+   }
+  },
+  {
+   "id": 5806,
+   "name": "Torkélonia",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 6,
+    "won": 0
+   }
+  },
+  {
+   "id": 6026,
+   "name": "Corruption",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [
+    "(info) 6120 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 4,
+    "won": 0
+   }
+  },
+  {
+   "id": 4860,
+   "name": "Choudini",
+   "level": 90,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 3416,
+   "name": "Comte Harebourg",
+   "level": 220,
+   "verdict": "rien à faire",
+   "alreadyWritten": "Comte Harebourg",
+   "why": [],
+   "web": {
+    "name": "Comte Harebourg",
+    "family": "move",
+    "guide": "Invulnérable. Il faut qu'il échange sa place avec un allié (personnage ou compagnon, pas une invocation) : il est alors vulnérable un tour complet. Tours impairs : le frapper vous déplace en symétrie par rapport à lui ; tours pairs : c'est lui qui est déplacé en symétrie par rapport à vous. Donc seulement aux tours pairs : se placer entre lui et l'allié et le frapper.",
+    "data": "déjà marqué invulnerable dans monster-rules.json",
+    "action": "aux tours pairs, se placer au milieu entre le Comte et un allié puis le frapper",
+    "urls": [
+     "https://dofus.jeuxonline.info/article/13413/donjon-comte-harebourg"
+    ]
+   },
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 4278,
+   "name": "Pounicheur",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 1179,
+   "name": "Sapik",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 5955,
+   "name": "Servitude",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "texts": [
+    "Je reconnais ma faiblesse... Pendant tout ce temps, je n'ai pas remarqué une seule fois sa présence. Servitude m'avait pourtant bel et bien suivi et a attendu patiemment le moment où je serais le plus vulnérable. À peine ai-je eu le temps de me défaire de mon corps que j'ai senti des chaines glacial"
+   ],
+   "fights": {
+    "lost": 2,
+    "won": 0
+   }
+  },
+  {
+   "id": 7785,
+   "name": "Blop Multicolore Royal",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 100 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 7879,
+   "name": "Chafer Rōnin",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Ossuaire (29391) niv.2 (Chafer Rōnin (7879) : quand TR29389)",
+    "  retiré par Ossuaire (29393) niv.2 (Chafer Rōnin (7879) : glyphe/piège posé > Chafer Rōnin (7879) : quand début de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Ossuaire (29386) niv.1",
+    "  retiré par Ossuaire (29393) niv.2 (Chafer Rōnin (7879) : glyphe/piège posé > Chafer Rōnin (7879) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7906,
+   "name": "Crocabulia",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Coquillettes Ula (29537) niv.1",
+    "  retiré par Coquillettes Ula (29537) niv.4 (Crocabulia (7906) : quand état 5363 posé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 5319,
+   "name": "Dazak Martegel",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 105 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 6014,
+   "name": "Guerre",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Arsenal (15247) niv.1",
+    "  retiré par Arsenal (15247) niv.3 (Guerre (6014) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "<p><span class='document_content2_fr-class9'>Présentation</span></p>\n<p></p>\n<p class='document_content2_fr-class10'>La fureur de vivre</p>\n<p></p>\n<p>La vie n'est pas toujours un long fleuve tranquille. Quand la chance les abandonne, certains Douziens baissent les bras. Ils se sentent démunis, vuln"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 2848,
+   "name": "Mansot Royal",
+   "level": 162,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mansomure (2607) niv.1",
+    "  retiré par Mansodah (2608) niv.1 (Mansot Royal (2848) : quand H)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "web": {
+    "name": "Mansot Royal",
+    "family": "healAlly",
+    "guide": "Invulnérable en permanence. Soigner un allié collé au boss déclenche Mansodah, qui frappe les voisins et désactive l'invulnérabilité pour un moment.",
+    "action": "soigner un allié au contact du boss, puis frapper",
+    "urls": [
+     "https://www.next-stage.fr/2025/04/guide-dofus-vaincre-mansot-royal-donjon-mansot.html"
+    ]
+   },
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 232,
+   "name": "Meulou",
+   "level": 100,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Maître artifouxier (305) niv.1 (Meulou (232) : quand TB|I)",
+    "  retiré par Maître artifouxier (305) niv.1 (Meulou (232) : quand dégâts subis)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Fureur (8686) niv.1 (Meulou (232) : quand début de tour), pendant 1 tour(s)",
+    "  retiré par Maître artifouxier (305) niv.1 (Meulou (232) : quand dégâts subis)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "<p><span class='document_content2_fr-class9'>Présentation</span></p>\n<p></p>\n<p class='document_content2_fr-class10'>La fureur de vivre</p>\n<p></p>\n<p>La vie n'est pas toujours un long fleuve tranquille. Quand la chance les abandonne, certains Douziens baissent les bras. Ils se sentent démunis, vuln"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 7925,
+   "name": "Minotoror",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 100 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 7872,
+   "name": "Mob l'Éponge",
+   "level": 220,
+   "verdict": "règle",
+   "rule": {
+    "name": "Mob l'Éponge",
+    "ids": [
+     7872
+    ],
+    "vulnerableWhen": "resistBelow:100"
+   },
+   "confidence": "haute",
+   "why": [
+    "résistances de 100 % au moins : ne perd pas de vie tant qu'elles ne baissent pas",
+    "baisse Terre -1% pendant -1 tour(s) (Pichoune (29329) niv.2) déclenché par : Mob l'Éponge (7872) : quand dégâts subis"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 4726,
+   "name": "Père Ver",
+   "level": 170,
+   "verdict": "action spéciale",
+   "why": [
+    "porte l'état 375 « Invulnérable à Distance » (invulnérable range), posé par Digestion Lente (7367) niv.1"
+   ],
+   "special": [
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 2854,
+   "name": "Royalmouth",
+   "level": 128,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Inimouth (2356) niv.1",
+    "  retiré par Inimouth (2356) niv.1 (Royalmouth (2854) : quand poussé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7852,
+   "name": "Tofu Royal",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Tofulcamp (29243) niv.1",
+    "  retiré par Tofulcamp (29245) niv.1 (Tofu Royal (7852) : quand fin de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Je pense avoir découvert un moyen d'affaiblir la tour de Solar et donc rendre vulnérable le cœur livide qu'elle abrite. J'ai rassemblé des pierres de feu, je ne vais pas te narrer mes exploits et les épreuves endurées pour y parvenir, et j'ai besoin d'aide pour les charger et décupler leur puissance"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7796,
+   "name": "Tournesol Affamé",
+   "level": 220,
+   "verdict": "action spéciale",
+   "why": [
+    "porte l'état 375 « Invulnérable à Distance » (invulnérable range), posé par Champs-mé (28831) niv.2"
+   ],
+   "special": [
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 173,
+   "name": "Abraknyde Ancestral",
+   "level": 90,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 4882,
+   "name": "Anerice la Shushess",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7219,
+   "name": "Barbéryl Clochecuivre",
+   "level": 190,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 800,
+   "name": "Batofu",
+   "level": 40,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 1184,
+   "name": "Blop Coco Royal",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 8
+   }
+  },
+  {
+   "id": 7781,
+   "name": "Blop Coco Royal",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 8
+   }
+  },
+  {
+   "id": 1185,
+   "name": "Blop Griotte Royal",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 7782,
+   "name": "Blop Griotte Royal",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 1186,
+   "name": "Blop Indigo Royal",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 6
+   }
+  },
+  {
+   "id": 7783,
+   "name": "Blop Indigo Royal",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 6
+   }
+  },
+  {
+   "id": 1188,
+   "name": "Blop Multicolore Royal",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 1187,
+   "name": "Blop Reinette Royal",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7784,
+   "name": "Blop Reinette Royal",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 2975,
+   "name": "Boostache",
+   "level": 40,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 147,
+   "name": "Bouftou Royal",
+   "level": 30,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 15
+   }
+  },
+  {
+   "id": 7835,
+   "name": "Bouftou Royal",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 15
+   }
+  },
+  {
+   "id": 478,
+   "name": "Bworker",
+   "level": 180,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 792,
+   "name": "Bworkette",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7847,
+   "name": "Bworkette",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 4460,
+   "name": "Capitaine Meno",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [
+    "(info) 4455 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3238,
+   "name": "Chafer Rōnin",
+   "level": 40,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 257,
+   "name": "Chêne Mou",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 7919,
+   "name": "Chêne Mou",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 1027,
+   "name": "Corailleur Magistral",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 669,
+   "name": "Craqueleur Légendaire",
+   "level": 70,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7842,
+   "name": "Craqueleur Légendaire",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 854,
+   "name": "Crocabulia",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 6326,
+   "name": "Damadrya",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 4444,
+   "name": "Dantinéa",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 6903,
+   "name": "Directeur Grunob",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 6
+   }
+  },
+  {
+   "id": 5823,
+   "name": "Draegnerys",
+   "level": 70,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 113,
+   "name": "Dragon Cochon",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7863,
+   "name": "Dragon Cochon",
+   "level": 212,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 4609,
+   "name": "El Piko",
+   "level": 130,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3234,
+   "name": "Fuji Givrefoux Nourricière",
+   "level": 190,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 58,
+   "name": "Gelée Royale Bleue",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 430,
+   "name": "Gelée Royale Citron",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 86,
+   "name": "Gelée Royale Fraise",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 85,
+   "name": "Gelée Royale Menthe",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 2942,
+   "name": "Grolloum",
+   "level": 190,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3306,
+   "name": "Halouine",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3618,
+   "name": "Haute Truche",
+   "level": 130,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Truchage (4344) niv.1 (Haute Truche (3618) : quand DCAC), pendant 2 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3945,
+   "name": "Kankreblath",
+   "level": 40,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 2960,
+   "name": "Kanniboul Ebil",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 4051,
+   "name": "Kardorim",
+   "level": 12,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 5
+   }
+  },
+  {
+   "id": 5819,
+   "name": "Kharnozor",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 230,
+   "name": "Le Chouque",
+   "level": 90,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 4621,
+   "name": "Mantiscore",
+   "level": 80,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 289,
+   "name": "Maître Corbac",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7827,
+   "name": "Maître Corbac",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3534,
+   "name": "Merkator",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 6
+   }
+  },
+  {
+   "id": 7790,
+   "name": "Meulou",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "texts": [
+    "<p><span class='document_content2_fr-class9'>Présentation</span></p>\n<p></p>\n<p class='document_content2_fr-class10'>La fureur de vivre</p>\n<p></p>\n<p>La vie n'est pas toujours un long fleuve tranquille. Quand la chance les abandonne, certains Douziens baissent les bras. Ils se sentent démunis, vuln"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 121,
+   "name": "Minotoror",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 827,
+   "name": "Minotot",
+   "level": 160,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 6
+   }
+  },
+  {
+   "id": 3391,
+   "name": "Missiz Frizz",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 5990,
+   "name": "Misère",
+   "level": 220,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Appel du Vautour (15244) niv.1 (Misère (5990) : quand TR15548), pendant 1 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 928,
+   "name": "Mob l'Éponge",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 3100,
+   "name": "Nelween",
+   "level": 70,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 1159,
+   "name": "Ougah",
+   "level": 180,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 872,
+   "name": "Papa Nowel",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 940,
+   "name": "Rat Blanc",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7913,
+   "name": "Rat Blanc",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 939,
+   "name": "Rat Noir",
+   "level": 110,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7899,
+   "name": "Rat Noir",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3996,
+   "name": "Reine Nyée",
+   "level": 90,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3648,
+   "name": "Roi Nidas",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 797,
+   "name": "Scarabosse Doré",
+   "level": 40,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 7808,
+   "name": "Scarabosse Doré",
+   "level": 212,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 780,
+   "name": "Skeunk",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 3409,
+   "name": "Sylargh",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "web": {
+    "name": "Sylargh",
+    "family": "move",
+    "guide": "Placer le boss à une distance précise d'un zombi puis tuer le zombi, à répéter jusqu'à ce qu'il soit vulnérable.",
+    "action": "à préciser",
+    "urls": [
+     "https://www.next-stage.fr/2025/04/guide-complet-transporteur-sylargh-tactiques-succes-dofus.html"
+    ]
+   },
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 382,
+   "name": "Tofu Royal",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 799,
+   "name": "Tournesol Affamé",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 4264,
+   "name": "Ush Galesh",
+   "level": 160,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 180,
+   "name": "Wa Wabbit",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 4
+   }
+  },
+  {
+   "id": 3460,
+   "name": "Wa Wobot",
+   "level": 80,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 3849,
+   "name": "XLII",
+   "level": 170,
+   "verdict": "rien à faire",
+   "why": [],
+   "texts": [
+    "Vortex est Invulnérable, Indéplaçable et Immobile.\nIl invoque son Auroraire à la 12e Heure, qui avance d'une Heure au début du tour d'un combattant allié.\n\nLorsqu'un ennemi est tué, il sera ressuscité et appliquera des effets sur lui et sur Vortex selon l'Heure en cours (cumulable 1 fois par effet) "
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 2
+   }
+  },
+  {
+   "id": 5684,
+   "name": "Agonie la Déterrée",
+   "level": 20,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "(info) 5685 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Sommeil d'Agonie (12138) niv.1",
+    "  retiré par Résonance (12126) niv.1 (Agonie la Déterrée (5684) invoque Cristal Malakite (5685) > Cristal Malakite (5685) : quand état 1105 posé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7210,
+   "name": "Belladone",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Bellarchimagie (27096) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 2877,
+   "name": "Ben le Ripate",
+   "level": 172,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Flibrute (2615) niv.1",
+    "  retiré par Gouverne ail (2618) niv.1 (Ben le Ripate (2877) invoque Hamrack (2955))",
+    "(info) 2955 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5110,
+   "name": "Bethel Akarna",
+   "level": 220,
+   "verdict": "règle",
+   "rule": {
+    "name": "Bethel Akarna",
+    "ids": [
+     5110
+    ],
+    "killFirst": [
+     5122
+    ],
+    "vulnerableWhen": "noState:56"
+   },
+   "confidence": "moyenne",
+   "why": [
+    "(info) 5121, 5122 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Contrat Indicible (9542) niv.1",
+    "  retiré par Souffle Chaud (15560) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  retiré par Souffle Chaud (9568) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  -> tuer d'abord 5122 retire l'état",
+    "(info) 5121 porte l'état 375 « Invulnérable à Distance » (invulnérable range) : déjà évité par le bot",
+    "(info) 5121 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 5122 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Contrat Indicible (9542) niv.2",
+    "  retiré par Souffle Chaud (15560) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  retiré par Souffle Chaud (9568) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  -> tuer d'abord 5122 retire l'état",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Contrat Indicible (9542) niv.3",
+    "  retiré par Souffle Chaud (15560) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  retiré par Souffle Chaud (9568) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  -> tuer d'abord 5122 retire l'état",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Contrat Indicible (9542) niv.4",
+    "  retiré par Souffle Chaud (15560) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  retiré par Souffle Chaud (9568) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  -> tuer d'abord 5122 retire l'état",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Contrat Indicible (9542) niv.5",
+    "  retiré par Souffle Chaud (15560) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  retiré par Souffle Chaud (9568) niv.1 (Bethel Akarna (5110) invoque Dagon des Profondeurs (5122) > Dagon des Profondeurs (5122) : quand mort > Dagon des Profondeurs (5122) invoque Dagon Insoumis (5123))",
+    "  -> tuer d'abord 5122 retire l'état"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5662,
+   "name": "Champion de l'Aurore Pourpre",
+   "level": 20,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Réaction Pourpre 6 (11962) niv.1 (Champion de l'Aurore Pourpre (5662) : quand état 56 posé)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.2 (Champion de l'Aurore Pourpre (5662) : quand dégâts Terre subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.2 (Champion de l'Aurore Pourpre (5662) : quand dégâts Terre subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.3 (Champion de l'Aurore Pourpre (5662) : quand dégâts Air subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.3 (Champion de l'Aurore Pourpre (5662) : quand dégâts Air subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.4 (Champion de l'Aurore Pourpre (5662) : quand dégâts Feu subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.4 (Champion de l'Aurore Pourpre (5662) : quand dégâts Feu subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.5 (Champion de l'Aurore Pourpre (5662) : quand dégâts Eau subis)",
+    "  retiré par Réaction Pourpre 3 (11959) niv.5 (Champion de l'Aurore Pourpre (5662) : quand dégâts Eau subis)",
+    "  retiré par Réaction Pourpre 5 (11961) niv.1 (Champion de l'Aurore Pourpre (5662) : quand état 56 retiré)",
+    "  retiré par Réaction Pourpre 8 (12000) niv.2 (Champion de l'Aurore Pourpre (5662) : quand fin de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7222,
+   "name": "Cire Momore",
+   "level": 900,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Rédemption (23186) niv.2",
+    "  retiré par Âmes Hurlantes (23201) niv.1 (Cire Momore (7222) : quand CI > Cire Momore (7222) : quand CMPARR|M|TP|PT|EOFF8)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Cire Momore est <b>Indéplaçable</b> et <b>Invulnérable aux dommages et au retrait de PM</b>.\n\nIl dispose également d'un seuil de vie. Lorsqu'il est atteint, Cire Momore débloque des effets sur ses sorts et lance directement son sort <b>Métal Hurlant</b>.\n\nLes alliés entrent dans l'état <b>Âmes Hurla",
+    "Permet de désactiver l'état Invulnérable de Cire Momore pendant le tour en cours de la cible.\n\nRetire également des PM non esquivables et désactive l'état Intaclable sur la cible.\nApplique l'état Pesanteur sur la cible si Cire Momore a toujours son seuil de vie, ou l'état Indéplaçable si le seuil a "
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7795,
+   "name": "Coffre des Forgerons",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Avarice (28806) niv.1",
+    "  retiré par Avarisme (28812) niv.3 (Coffre des Forgerons (7795) : quand fin de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5682,
+   "name": "Corbeau Noir",
+   "level": 20,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Panache (12059) niv.1, pendant 10 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "special": [
+    "résistances de 100 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5664,
+   "name": "Croqueleur",
+   "level": 130,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Croquelure (12517) niv.1",
+    "(info) 5665 porte l'état 375 « Invulnérable à Distance » (invulnérable range) : déjà évité par le bot"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6343,
+   "name": "Daïgoro",
+   "level": 100,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Agent Secret (17220) niv.1",
+    "  retiré par Agent Secret (17220) niv.1 (Daïgoro (6343) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8037,
+   "name": "Déchireuse",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par La saison du plus fort (30919) niv.1",
+    "  retiré par La saison du plus fort (30919) niv.7 (Déchireuse (8037) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6249,
+   "name": "Founoroshi",
+   "level": 140,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Maître artifouxier (16760) niv.1",
+    "  retiré par Maître artifouxier (16859) niv.1 (Founoroshi (6249) : quand début de tour)",
+    "(info) 6248 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6309 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6310 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6311 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6312 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Quand un allié entre dans un glyphe de Founoroshi, les ennemis invoquent soit une lanterne bombe s'ils sont invulnérables, soit une lanterne grappe de pétards s'ils sont vulnérables.",
+    "Founoroshi invulnérable"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8317,
+   "name": "Gardien du Clos",
+   "level": 200,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Gardien (32091) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1051,
+   "name": "Gourlo le Terrible",
+   "level": 70,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 200 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "web": {
+    "name": "Gourlo le Terrible",
+    "family": "move",
+    "guide": "200 % de résistance partout au départ ; ses tonneaux servent à le rendre vulnérable.",
+    "action": "à préciser",
+    "urls": [
+     "https://www.next-stage.fr/2025/04/guide-arche-dotomai-comment-vaincre-gourlo-terrible-dofus.html"
+    ]
+   },
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5663,
+   "name": "Julith",
+   "level": 20,
+   "verdict": "règle",
+   "rule": {
+    "name": "Julith",
+    "ids": [
+     5663
+    ],
+    "vulnerableWhen": "resistBelow:100"
+   },
+   "confidence": "haute",
+   "why": [
+    "résistances de 100 % au moins : ne perd pas de vie tant qu'elles ne baissent pas",
+    "baisse Air -100% pendant -1 tour(s) (Barrage Quadramentaire (12019) niv.1) déclenché par : Julith (5663) : quand dégâts Air subis",
+    "baisse Eau -100% pendant -1 tour(s) (Barrage Quadramentaire (12019) niv.2) déclenché par : Julith (5663) : quand dégâts Eau subis",
+    "baisse Feu -100% pendant -1 tour(s) (Barrage Quadramentaire (12019) niv.3) déclenché par : Julith (5663) : quand dégâts Feu subis",
+    "baisse Terre -100% pendant -1 tour(s) (Barrage Quadramentaire (12019) niv.4) déclenché par : Julith (5663) : quand dégâts Terre subis"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6654,
+   "name": "Kabahal",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Rhizome Démoniaque (19835) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Aplatissement Démoniaque (19836) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Revers Démoniaque (19837) niv.1 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Bras démoniaque (6689) > Bras démoniaque (6689) : quand début de tour > Bras démoniaque (6689) : glyphe/piège posé)",
+    "  retiré par Chaos (19770) niv.2 (Kabahal (6654) : glyphe/piège posé > Kabahal (6654) invoque Krâradia (6650) > Krâradia (6650) : quand fin de tour)",
+    "(info) 6650 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7896,
+   "name": "Koulosse",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 100 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6394,
+   "name": "Koumiho",
+   "level": 170,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Koumihobi (17388) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 423,
+   "name": "Kralamoure Géant",
+   "level": 640,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 900 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6792,
+   "name": "L'Éternel Conflit",
+   "level": 220,
+   "verdict": "règle",
+   "rule": {
+    "name": "L'Éternel Conflit",
+    "ids": [
+     6792
+    ],
+    "rangeOnly": true
+   },
+   "confidence": "haute",
+   "why": [
+    "(info) 6793 porte l'état 2608 « Bonraphin » (invulnérable range) : déjà évité par le bot",
+    "porte l'état 2608 « Bonraphin » (invulnérable range), posé par Colère Bontarienne (20954) niv.1 (L'Éternel Conflit (6792) invoque Bonraphin (6793))",
+    "(info) 6793 porte l'état 375 « Invulnérable à Distance » (invulnérable range) : déjà évité par le bot",
+    "(info) 6794 porte l'état 2619 « Brâklotin » (invulnérable melee) : déjà évité par le bot",
+    "porte l'état 2619 « Brâklotin » (invulnérable melee), posé par Haine Brâkmarienne (20964) niv.1 (L'Éternel Conflit (6792) invoque Brâklotin (6794))",
+    "(info) 6794 porte l'état 376 « Invulnérable en Mêlée » (invulnérable melee) : déjà évité par le bot"
+   ],
+   "special": [
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5688,
+   "name": "Léorictus le Roi Grimaçant",
+   "level": 20,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Règne du Roi Fou (12162) niv.1",
+    "  retiré par Démence IV / Impatience IV (12185) niv.1 (Léorictus le Roi Grimaçant (5688) : quand état 1074 posé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3476,
+   "name": "Maître des Pantins",
+   "level": 400,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mise en scène (3875) niv.1",
+    "  retiré par Mise en scène (3874) niv.1 (Maître des Pantins (3476) : quand début de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mise en scène (3875) niv.2",
+    "  retiré par Mise en scène (3874) niv.1 (Maître des Pantins (3476) : quand début de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mise en scène (3875) niv.3",
+    "  retiré par Mise en scène (3874) niv.1 (Maître des Pantins (3476) : quand début de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mise en scène (3875) niv.4",
+    "  retiré par Mise en scène (3874) niv.1 (Maître des Pantins (3476) : quand début de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Mise en scène (3875) niv.5",
+    "  retiré par Mise en scène (3874) niv.1 (Maître des Pantins (3476) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6256,
+   "name": "Nagate",
+   "level": 130,
+   "verdict": "action spéciale",
+   "why": [
+    "porte l'état 375 « Invulnérable à Distance » (invulnérable range), posé par Retraite de la Dame (16821) niv.1",
+    "porte l'état 375 « Invulnérable à Distance » (invulnérable range), posé par Retraite de la Dame (16821) niv.2"
+   ],
+   "special": [
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)",
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3564,
+   "name": "Ombre",
+   "level": 190,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "(info) 3565 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Détachement (4117) niv.3 (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 retiré)",
+    "  retiré par Détachement (4117) niv.2 (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé)",
+    "  retiré par Ex Nihilo (4104) niv.3 (Ombre (3564) : quand état 536 retiré)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Ex Nihilo (4104) niv.1",
+    "  retiré par Détachement (4117) niv.2 (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé)",
+    "  retiré par Ex Nihilo (4104) niv.3 (Ombre (3564) : quand état 536 retiré)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Ex Nihilo (4104) niv.2 (Ombre (3564) : quand état 536 posé)",
+    "  retiré par Détachement (4117) niv.2 (Ombre (3564) invoque Globilum (3563) > Globilum (3563) invoque Silhouette (3565) > Silhouette (3565) : quand état 536 posé)",
+    "  retiré par Ex Nihilo (4104) niv.3 (Ombre (3564) : quand état 536 retiré)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Affronter un esprit draconique, même affaibli, est extrêmement dangereux. Pour avoir des chances de l'emporter, tu ne dois pas exposer ton corps mortel : il serait trop vulnérable. il te faut une forme plus spirituelle... celle d'une ombre astrale, par exemple.",
+    "Affronter un esprit draconique, même affaibli, est extrêmement dangereux. Pour avoir des chances de l'emporter, tu ne dois pas exposer ton corps mortel : il serait trop vulnérable. il te faut une forme plus spirituelle... celle d'une ombre astrale, par exemple.",
+    "L'âme d'un être comme Ombre est suffisamment forte pour ne pas être affectée par les formules magiques habituelles. On dit qu'il existe une autre version du sortilège, qui permet de rendre vulnérables les âmes les plus puissantes. Je ne connais pas cette version, mais je pense qu'elle a été étudiée ",
+    "Ce sort rendra l'âme d'Ombre vulnérable à vos attaques."
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8279,
+   "name": "Princesse Maudite",
+   "level": 1600,
+   "verdict": "règle",
+   "rule": {
+    "name": "Princesse Maudite",
+    "ids": [
+     8279
+    ],
+    "rangeOnly": true
+   },
+   "confidence": "haute",
+   "why": [
+    "porte l'état 376 « Invulnérable en Mêlée » (invulnérable melee), posé par Aura Maudite (32003) niv.1",
+    "  retiré par Aura Maudite (32014) niv.1 (Princesse Maudite (8279) : quand TR32013)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Aura Maudite (32014) niv.1 (Princesse Maudite (8279) : quand TR32013)",
+    "porte l'état 376 « Invulnérable en Mêlée » (invulnérable melee), posé par Aura Maudite (32014) niv.2 (Princesse Maudite (8279) : quand TR32013 > Princesse Maudite (8279) : quand état 56 retiré)",
+    "  retiré par Aura Maudite (32014) niv.1 (Princesse Maudite (8279) : quand TR32013)"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "texts": [
+    "La Princesse Maudite est dans les états Lourd, Inérodable et Invulnérable aux dommages de mêlée.\nLa Fleur maudite applique des bonus et du soin aux entités de son camp chaque tour.\n• Lorsqu'elle atteint son seuil de 1 PV, elle change de camp temporairement.\n \nLa Princesse Maudite applique l'état Sta",
+    "Si la cible est la <b>Princesse Maudite</b> :\n• réduit sa Puissance,\n• lui applique l'état Incantation Florale (fonctionne uniquement si elle est Invulnérable),\n• retire son Invulnérabilité si elle est déjà dans l'état Incantation Florale.\n\nSi la cible est un <b>allié</b> : réduit 1 tour d'envoûteme"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3828,
+   "name": "Protozorreur",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Restauration infectieuse (4972) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1195,
+   "name": "Qu'Tan",
+   "level": 186,
+   "verdict": "règle",
+   "rule": {
+    "name": "Qu'Tan",
+    "ids": [
+     1195
+    ],
+    "killFirst": [
+     3513
+    ],
+    "vulnerableWhen": "noState:56"
+   },
+   "confidence": "moyenne",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Malédiction de Qu'Tan (1178) niv.2",
+    "  retiré par Pentagramme (3948) niv.1 (Qu'Tan (1195) invoque Diablotin Tain (3513) > Diablotin Tain (3513) : quand mort)",
+    "  retiré par Pentagramme (3948) niv.2 (Qu'Tan (1195) invoque Diablotin Tamarre (3514) > Diablotin Tamarre (3514) : quand début de tour)",
+    "  -> tuer d'abord 3513 retire l'état"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6478,
+   "name": "Reine Amirukam",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Lotus du Wukin (18455) niv.1 (Reine Amirukam (6478) : quand TR18414), pendant 4 tour(s)",
+    "  retiré par Bunraku (18389) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imushin (6484) > Imushin (6484) : quand fin de tour)",
+    "  retiré par Terre Pure (18410) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imorok (6488) > Imorok (6488) : quand fin de tour)",
+    "  retiré par Bois Blancs (18400) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imiyama (6487) > Imiyama (6487) : quand fin de tour)",
+    "  retiré par Dengaku (18406) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imetsu (6485) > Imetsu (6485) : quand fin de tour)",
+    "  retiré par Hadaka Matsuri (18393) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imafugo (6486) > Imafugo (6486) : quand fin de tour)",
+    "(info) 6484 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6488 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6487 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6485 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6486 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Lotus triple épaisseur (18510) niv.4 (Reine Amirukam (6478) : quand TR18505), pendant 5 tour(s)",
+    "  retiré par Bunraku (18389) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imushin (6484) > Imushin (6484) : quand fin de tour)",
+    "  retiré par Terre Pure (18410) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imorok (6488) > Imorok (6488) : quand fin de tour)",
+    "  retiré par Bois Blancs (18400) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imiyama (6487) > Imiyama (6487) : quand fin de tour)",
+    "  retiré par Dengaku (18406) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imetsu (6485) > Imetsu (6485) : quand fin de tour)",
+    "  retiré par Hadaka Matsuri (18393) niv.2 (Reine Amirukam (6478) : quand TR18414 > Reine Amirukam (6478) invoque Imafugo (6486) > Imafugo (6486) : quand fin de tour)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8278,
+   "name": "Reine Écarlate",
+   "level": 1600,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 375 « Invulnérable à Distance » (invulnérable range), posé par Aura Écarlate (31924) niv.1",
+    "  retiré par Aura Écarlate (31978) niv.1 (Reine Écarlate (8278) : quand TR31977)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Aura Écarlate (31978) niv.1 (Reine Écarlate (8278) : quand TR31977)",
+    "  retiré par Aura Écarlate (31986) niv.5 (Reine Écarlate (8278) : quand TR31977 > Reine Écarlate (8278) : quand état 6643 posé)"
+   ],
+   "special": [
+    "invulnérable à distance : il faut le frapper au corps à corps (pas encore géré par le bot)",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6472,
+   "name": "Roi Imagami",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Lotus du Wukang (18419) niv.1 (Roi Imagami (6472) : quand TR18414), pendant 4 tour(s)",
+    "  retiré par Kabuki (18415) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Shinlam (6491) > Shinlam (6491) : quand fin de tour)",
+    "  retiré par Buvard (18424) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Rokoram (6495) > Rokoram (6495) : quand fin de tour)",
+    "  retiré par Forêt Noire (18432) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Mabram (6494) > Mabram (6494) : quand fin de tour)",
+    "  retiré par Sarugaku (18441) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Tsunam (6492) > Tsunam (6492) : quand fin de tour)",
+    "  retiré par Kyōgen (18448) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Fugokam (6493) > Fugokam (6493) : quand fin de tour)",
+    "  retiré par Lotus du Wukang (18418) niv.1 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.2 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.3 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.4 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.5 (Roi Imagami (6472) : quand TR18414)",
+    "(info) 6491 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6495 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6494 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6492 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "(info) 6493 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Lotus triple épaisseur (18519) niv.4 (Roi Imagami (6472) : quand TR18505), pendant 5 tour(s)",
+    "  retiré par Kabuki (18415) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Shinlam (6491) > Shinlam (6491) : quand fin de tour)",
+    "  retiré par Buvard (18424) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Rokoram (6495) > Rokoram (6495) : quand fin de tour)",
+    "  retiré par Forêt Noire (18432) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Mabram (6494) > Mabram (6494) : quand fin de tour)",
+    "  retiré par Sarugaku (18441) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Tsunam (6492) > Tsunam (6492) : quand fin de tour)",
+    "  retiré par Kyōgen (18448) niv.2 (Roi Imagami (6472) : quand TR18414 > Roi Imagami (6472) invoque Fugokam (6493) > Fugokam (6493) : quand fin de tour)",
+    "  retiré par Lotus du Wukang (18418) niv.1 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.2 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.3 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.4 (Roi Imagami (6472) : quand TR18414)",
+    "  retiré par Lotus du Wukang (18418) niv.5 (Roi Imagami (6472) : quand TR18414)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8316,
+   "name": "Sentinelle de la Cour",
+   "level": 200,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Sentinelle (32041) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6388,
+   "name": "Shogun Tofugawa",
+   "level": 160,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Le Chevaucheur de Brume (17479) niv.1",
+    "  retiré par Le Chevaucheur de Brume (17483) niv.1 (Shogun Tofugawa (6388) : quand état 2020 posé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1071,
+   "name": "Silf le Rasboul Majeur",
+   "level": 110,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 200 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5100,
+   "name": "Solar",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "alreadyWritten": "Solar",
+   "why": [
+    "(info) 5121, 5122 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot",
+    "porte l'état 575 « Aurore » (invulnérable all), posé par Aurore (9436) niv.1",
+    "  retiré par Zénith (9437) niv.1 (Solar (5100) : quand début de tour)",
+    "  retiré par Crépuscule (9438) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)",
+    "  retiré par Nadir (9439) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)",
+    "porte l'état 576 « Zénith » (invulnérable all), posé par Zénith (9437) niv.1 (Solar (5100) : quand début de tour)",
+    "  retiré par Aurore (9436) niv.1",
+    "  retiré par Crépuscule (9438) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)",
+    "  retiré par Nadir (9439) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)",
+    "porte l'état 577 « Crépuscule » (invulnérable all), posé par Crépuscule (9438) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)",
+    "  retiré par Aurore (9436) niv.1",
+    "  retiré par Zénith (9437) niv.1 (Solar (5100) : quand début de tour)",
+    "  retiré par Nadir (9439) niv.1 (Solar (5100) : quand début de tour > Solar (5100) : quand début de tour > Solar (5100) : quand début de tour)"
+   ],
+   "special": [
+    "l'état 575 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 576 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte",
+    "l'état 577 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "texts": [
+    "Je pense avoir découvert un moyen d'affaiblir la tour de Solar et donc rendre vulnérable le cœur livide qu'elle abrite. J'ai rassemblé des pierres de feu, je ne vais pas te narrer mes exploits et les épreuves endurées pour y parvenir, et j'ai besoin d'aide pour les charger et décupler leur puissance"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 943,
+   "name": "Sphincter Cell",
+   "level": 150,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [],
+   "special": [
+    "résistances de 200 % sans baisse trouvée dans les données : mécanique côté serveur ou par un autre moyen"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8052,
+   "name": "Supervizœuf",
+   "level": 170,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Vibzilance (31078) niv.1",
+    "  retiré par Vibzilance (31081) niv.2 (Supervizœuf (8052) : quand état 6279 posé)",
+    "  retiré par Monstres parasités (31760) niv.2 (Supervizœuf (8052) invoque Balebz (8048) > Balebz (8048) : quand début de tour > Balebz (8048) invoque Balebz perturbé (8085) > Balebz perturbé (8085) : quand fin de tour)",
+    "(info) 8085 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 4744,
+   "name": "Tal Kasha",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Malédiction de la pyramide (7868) niv.1",
+    "  retiré par Malédiction de la pyramide (7868) niv.5 (Tal Kasha (4744) : quand état 74 posé > Tal Kasha (4744) : glyphe/piège posé)"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 2967,
+   "name": "Tengu Givrefoux",
+   "level": 170,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Croquette (2677) niv.1",
+    "  retiré par Toison givrée (2684) niv.1"
+   ],
+   "special": [
+    "l'état 56 est retiré par autre chose qu'une mort (voir ci-dessus) : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8318,
+   "name": "Veilleur de l'Ouvrage",
+   "level": 200,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Veilleur (32109) niv.1"
+   ],
+   "special": [
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8047,
+   "name": "Vénérable Endormi",
+   "level": 220,
+   "verdict": "action spéciale",
+   "confidence": "basse",
+   "why": [
+    "porte l'état 6298 « Endormi » (invulnérable all), posé par Sommeil du Vénérable (31356) niv.3",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Sommeil du Vénérable (31356) niv.3",
+    "porte l'état 6298 « Endormi » (invulnérable all), posé par Sommeil du Vénérable (31356) niv.2 (Vénérable Endormi (8047) : quand fin de tour)",
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Sommeil du Vénérable (31356) niv.2 (Vénérable Endormi (8047) : quand fin de tour)"
+   ],
+   "special": [
+    "l'état 6298 dure tout le combat et rien dans les données ne le retire",
+    "l'état 56 dure tout le combat et rien dans les données ne le retire",
+    "l'état 6298 dure tout le combat et rien dans les données ne le retire",
+    "l'état 56 dure tout le combat et rien dans les données ne le retire"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3753,
+   "name": "Capitaine Ekarlatte",
+   "level": 130,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 4263,
+   "name": "Chalœil",
+   "level": 220,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Jeu du Chalœil (6231) niv.1, pendant 20 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 252,
+   "name": "Coffre des Forgerons",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5673,
+   "name": "Dathura",
+   "level": 20,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 56 « Invulnérable » (invulnérable all), posé par Éclosion florale (12006) niv.2 (Dathura (5673) : quand début de tour > Dathura (5673) invoque Bourgeon de Dathura (5674) > Bourgeon de Dathura (5674) : quand état 978 posé), pendant 1 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte",
+    "(info) 5674 porte l'état 567 « Indéplaçable et invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 874,
+   "name": "Demi Papa Nowel",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8319,
+   "name": "Défenseur de la Réserve",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8332,
+   "name": "Exécrabe",
+   "level": 1400,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3852,
+   "name": "Fraktale",
+   "level": 120,
+   "verdict": "rien à faire",
+   "why": [],
+   "texts": [
+    "Vortex est Invulnérable, Indéplaçable et Immobile.\nIl invoque son Auroraire à la 12e Heure, qui avance d'une Heure au début du tour d'un combattant allié.\n\nLorsqu'un ennemi est tué, il sera ressuscité et appliquera des effets sur lui et sur Vortex selon l'Heure en cours (cumulable 1 fois par effet) "
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8314,
+   "name": "Gigalodon",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3137,
+   "name": "Gorgouille",
+   "level": 400,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7861,
+   "name": "Gorgouille Boueuse",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7860,
+   "name": "Gorgouille Gloutonne",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7862,
+   "name": "Gorgouille Paresseuse",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3143,
+   "name": "Grasmera",
+   "level": 400,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3296,
+   "name": "Grasmera Fatigué",
+   "level": 300,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3298,
+   "name": "Grasmera Somnambule",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3297,
+   "name": "Grasmera Épuisé",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3142,
+   "name": "Grozilla",
+   "level": 400,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3293,
+   "name": "Grozilla Fatigué",
+   "level": 300,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3295,
+   "name": "Grozilla Somnambule",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3294,
+   "name": "Grozilla Épuisé",
+   "level": 200,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6212,
+   "name": "Hanshi",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 4967,
+   "name": "Ilyzaelle",
+   "level": 220,
+   "verdict": "rien à faire",
+   "confidence": "haute",
+   "why": [
+    "porte l'état 555 « Défense des Rois » (invulnérable all), posé par Défense des Rois (9048) niv.1 (Ilyzaelle (4967) : quand dégâts subis), pendant 3 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte",
+    "porte l'état 555 « Défense des Rois » (invulnérable all), posé par Défense des Rois (9048) niv.2 (Ilyzaelle (4967) : quand dégâts subis > Ilyzaelle (4967) : quand fin de tour > Ilyzaelle (4967) : quand dégâts subis), pendant 3 tour(s)",
+    "  -> l'état passe tout seul : le bot attend déjà qu'il parte"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 2772,
+   "name": "Jorbak",
+   "level": 440,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3384,
+   "name": "Klime",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 670,
+   "name": "Koulosse",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5683,
+   "name": "Larve de Rushu",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3652,
+   "name": "Malléfisk",
+   "level": 100,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5653,
+   "name": "Mawabouaino",
+   "level": 60,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8333,
+   "name": "Mureine",
+   "level": 1800,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5781,
+   "name": "Noximilien l'Horloger",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [
+    "(info) 5783 porte l'état 56 « Invulnérable » (invulnérable all) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5687,
+   "name": "Percimol",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 3651,
+   "name": "Phossile",
+   "level": 150,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 2992,
+   "name": "Professeur Xa",
+   "level": 190,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1194,
+   "name": "Père Fwetar",
+   "level": 180,
+   "verdict": "rien à faire",
+   "why": [],
+   "texts": [
+    "<p><span class='document_content2_fr-class9'>Présentation</span></p>\n<p></p>\n<p class='document_content2_fr-class10'>La fureur de vivre</p>\n<p></p>\n<p>La vie n'est pas toujours un long fleuve tranquille. Quand la chance les abandonne, certains Douziens baissent les bras. Ils se sentent démunis, vuln",
+    "Les marionnettes du Père Fwetar sont invulnérables et donnent 10 % de leurs points de vie en points de bouclier pour une durée infinie à tous les ennemis chaque tour."
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7954,
+   "name": "Péki Péki",
+   "level": 560,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6496,
+   "name": "Reine Amirukam",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6490,
+   "name": "Roi Imagami",
+   "level": 220,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6204,
+   "name": "Shihan",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 457,
+   "name": "Shin Larve",
+   "level": 50,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 5755,
+   "name": "Shuccube",
+   "level": 20,
+   "verdict": "rien à faire",
+   "why": [
+    "(info) 5763 porte l'état 375 « Invulnérable à Distance » (invulnérable range) : déjà évité par le bot"
+   ],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 6218,
+   "name": "Tanukouï San",
+   "level": 130,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1087,
+   "name": "Tynril Ahuri",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1072,
+   "name": "Tynril Consterné",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1085,
+   "name": "Tynril Déconcerté",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 1086,
+   "name": "Tynril Perfide",
+   "level": 140,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 7953,
+   "name": "UNKNOWN_TEXT_ID_7222",
+   "level": 900,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 2786,
+   "name": "Vampire Dupyr",
+   "level": 150,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  },
+  {
+   "id": 8252,
+   "name": "Willorque",
+   "level": 2400,
+   "verdict": "rien à faire",
+   "why": [],
+   "fights": {
+    "lost": 0,
+    "won": 0
+   }
+  }
+ ]
+}

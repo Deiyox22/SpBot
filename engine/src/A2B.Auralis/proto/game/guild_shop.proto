@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.hall;
+
+option csharp_namespace = "Dofus.Game";
+
+message GuildBoostStateRefreshEvent {
+  .com.ankama.dofus.server.game.protocol.guild.hall.BoostState boost_state = 1;
+  int32 boost_id = 2;
+}
+
+message BuyGuildBoostRequest {
+  int32 boost_id = 2;
+}
+
+message GuildBoostPricesRefreshEvent {
+  map<int32, int32> prices = 1;
+  int32 active_account_count = 3;
+}
+
+message GuildShopOpenResponse {
+  message Error {
+  }
+  message Success {
+    int32 last_active_account_count = 1;
+    map<int32, .com.ankama.dofus.server.game.protocol.guild.hall.GuildBoost> guild_boosts = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.hall.GuildShopOpenResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.guild.hall.GuildShopOpenResponse.Error error = 3;
+  }
+}
+
+message ActivateGuildBoostResponse {
+  bool success = 2;
+}
+
+message BuyGuildBoostResponse {
+  message TimeRemaining {
+    string end_date = 1;
+  }
+  message MissingRight {
+  }
+  message UnexpectedError {
+  }
+  message Success {
+  }
+  int32 boost_id = 4;
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.UnexpectedError unexpected_error = 1;
+    .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.Success success = 2;
+    .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.MissingRight missing_right = 3;
+    .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.TimeRemaining time_remaining = 5;
+  }
+}
+
+message GuildBoost {
+  int32 price = 1;
+  .com.ankama.dofus.server.game.protocol.guild.hall.BoostState boost_state = 2;
+}
+
+message GuildShopOpenRequest {
+}
+
+message ActivateGuildBoostRequest {
+  int32 boost_id = 1;
+}
+
+message BoostState {
+  message Available {
+  }
+  message Purchased {
+    enum Status {
+      STATUS_NEW_MEMBER_RESTRICTION = 0;
+      STATUS_NOT_ACTIVE_AT_RESET = 1;
+      STATUS_CLAIMED_BY_ANOTHER_CHARACTER = 2;
+      STATUS_ALREADY_ACTIVE = 3;
+      STATUS_VALUE_4 = 4;
+      STATUS_AVAILABLE = 5;
+    }
+    .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Purchased.Status activation_state = 1;
+    string expiration_date = 2;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Purchased purchased = 1;
+    .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Available available = 2;
+  }
+}

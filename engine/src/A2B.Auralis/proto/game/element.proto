@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.element;
+
+option csharp_namespace = "Dofus.Game";
+
+message PurchasableDialogEvent {
+  enum PurchasableDialogAction {
+    PURCHASABLE_DIALOG_ACTION_BUY = 0;
+    PURCHASABLE_DIALOG_ACTION_SELL = 1;
+  }
+  int64 house_id = 1;
+  bool second_hand = 2;
+  int32 purchasable_instance_id = 3;
+  .com.ankama.dofus.server.game.protocol.element.PurchasableDialogEvent.PurchasableDialogAction action_value = 4;
+  int64 price = 5;
+}
+
+message LockableCodeResultEvent {
+  enum LockableResult {
+    LOCKABLE_RESULT_UNLOCKED = 0;
+    LOCKABLE_RESULT_CODE_ERROR = 1;
+    LOCKABLE_RESULT_UNLOCK_FORBIDDEN = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.element.LockableCodeResultEvent.LockableResult result = 1;
+}
+
+message LockableStateUpdateHouseDoorEvent {
+  bool is_locked = 1;
+  int32 instance_id = 2;
+  int32 house_id = 3;
+  bool unknown4 = 4;
+}
+
+message LockableShowCodeDialogEvent {
+  enum LockableCodeDialogAction {
+    LOCKABLE_CODE_DIALOG_ACTION_CHANGE = 0;
+    LOCKABLE_CODE_DIALOG_ACTION_USE = 1;
+  }
+  .com.ankama.dofus.server.game.protocol.element.LockableShowCodeDialogEvent.LockableCodeDialogAction action_value = 1;
+  int32 code_size = 2;
+}
+
+message LockableUseCodeRequest {
+  string code = 1;
+}
+
+message LockableChangeCodeRequest {
+  string code = 1;
+}

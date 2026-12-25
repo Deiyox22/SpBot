@@ -1,0 +1,608 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.exchange;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message ExchangeObjectMoveToTabRequest {
+  int32 destination_tab = 1;
+  int32 object_uid = 2;
+  int32 quantity = 3;
+}
+
+message ExchangeReadyRequest {
+  int32 step = 2;
+  bool ready = 3;
+}
+
+message ExchangeCrafterJobLevelUpEvent {
+  int32 crafter_job_level = 2;
+}
+
+message DecraftResultEvent {
+  message DecraftedItem {
+    message Rune {
+      int32 unknown1 = 1;
+      int32 unknown2 = 2;
+      int32 unknown3 = 3;
+    }
+    repeated .com.ankama.dofus.server.game.protocol.exchange.DecraftResultEvent.DecraftedItem.Rune runes = 1;
+    float bonus_min = 2;
+    int32 object_uid = 5;
+    float bonus_max = 7;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.exchange.DecraftResultEvent.DecraftedItem results = 1;
+}
+
+message ExchangeAcceptRequest {
+}
+
+message ExchangeBidHouseItemAddedEvent {
+  enum Unnamed_csmf {
+    UNNAMED_CSMF_VALUE_0 = 0;
+    UNNAMED_CSMF_VALUE_1 = 1;
+  }
+  int64 unsold_delay = 1;
+  int64 price = 3;
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeBidHouseItemAddedEvent.Unnamed_csmf unknown4 = 4;
+  .com.ankama.dofus.server.game.protocol.exchange.BidItem item = 5;
+}
+
+message ExchangeBuyRequest {
+  int32 object_gid = 1;
+  int32 quantity = 2;
+}
+
+message ExchangeObjectModifyPricedRequest {
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ObjectPriceModification object_price_modifications = 1;
+}
+
+message ExchangeWeightEvent {
+  int32 max_weight = 1;
+  int32 weight = 2;
+}
+
+message ExchangeBidHouseGenericItemRemovedEvent {
+  int32 object_gid = 2;
+}
+
+message BidItem {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 1;
+  int32 item_id = 2;
+  int32 quantity = 3;
+  int32 object_uid = 4;
+}
+
+message ExchangeObjectsSellRequest {
+  message ExchangeObject {
+    int32 quantity = 2;
+    int32 object_uid = 4;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ExchangeObjectsSellRequest.ExchangeObject objects = 1;
+}
+
+message ExchangeCraftCountRequest {
+  int32 quantity = 1;
+}
+
+message ExchangeBidHouseItemRemovedEvent {
+  repeated int64 unknown1 = 1;
+  int32 sell_id = 2;
+}
+
+message ExchangeObjectMoveAndSetReadyResponse {
+  bool unknown1 = 1;
+}
+
+message ExchangeObjectMovePricedRequest {
+  int32 object_uid = 1;
+  int32 quantity = 2;
+  int64 price = 3;
+}
+
+message ExchangeBidHouseOfflineSoldItemsEvent {
+  message OfflineSale {
+    int64 unknown1 = 1;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ExchangeBidHouseOfflineSoldItemsEvent.OfflineSale bid_house_items = 1;
+}
+
+message ExchangeBidHouseBuyRequest {
+  int32 object_uid = 1;
+  int64 price = 2;
+  int32 quantity = 3;
+}
+
+message ExchangeKamaModifiedEvent {
+  int64 quantity = 1;
+  bool remote = 2;
+}
+
+message ExchangeObjectMoveRequest {
+  int32 object_uid = 1;
+  int32 quantity = 2;
+}
+
+message ExchangeBidHouseTypeRequest {
+  int32 type_id = 1;
+  bool follow = 2;
+}
+
+message SellingConditions {
+  float tax_modification_percentage = 1;
+  int32 max_item_level = 2;
+  repeated int32 allowed_types = 3;
+  int32 max_item_per_account = 4;
+  int32 npc_actor_id = 5;
+  float tax_percentage = 6;
+  int32 bid_id = 7;
+  int32 unsold_delay = 8;
+  repeated int32 quantities = 9;
+}
+
+message ExchangeObjectsModifiedEvent {
+  enum Unnamed_csnh {
+    UNNAMED_CSNH_VALUE_0 = 0;
+    UNNAMED_CSNH_VALUE_1 = 1;
+    UNNAMED_CSNH_VALUE_2 = 2;
+    UNNAMED_CSNH_VALUE_3 = 3;
+    UNNAMED_CSNH_VALUE_4 = 4;
+    UNNAMED_CSNH_VALUE_5 = 5;
+  }
+  bool remote = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 2;
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeObjectsModifiedEvent.Unnamed_csnh unknown3 = 3;
+}
+
+message ExchangeBidHouseBuyResultEvent {
+  int32 unknown1 = 1;
+  bool bought = 2;
+  int32 unknown3 = 3;
+}
+
+message ExchangeObjectTransferListToInventoryRequest {
+  repeated int32 objects_uids = 1;
+}
+
+message ExchangeBoughtEvent {
+  repeated string unknown1 = 1;
+}
+
+message ExchangeBidHouseInListRemovedEvent {
+  int32 object_gid = 1;
+  int32 object_uid = 2;
+  int32 object_type = 3;
+}
+
+message ExchangeBidHouseInListUpdatedEvent {
+  repeated int64 prices = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 2;
+  int32 object_uid = 3;
+  int32 object_gid = 4;
+  int32 object_type = 5;
+}
+
+message ExchangeObjectTransferListFromInventoryRequest {
+  repeated int32 objects_uids = 1;
+}
+
+message ExchangeBidBuyerStartedEvent {
+  .com.ankama.dofus.server.game.protocol.exchange.SellingConditions selling_conditions = 1;
+}
+
+message ExchangeObjectMoveResponse {
+  bool is_success = 1;
+}
+
+message ExchangeTaxCollectorGetEvent {
+  .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
+  int64 caller_id = 2;
+  string caller_name = 3;
+  int32 pods = 4;
+  .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 5;
+  string collector_name = 6;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectGidWithQuantity objects = 7;
+  string user_name = 8;
+}
+
+message RecycleResultEvent {
+  int32 field_2 = 2;
+  int32 field_3 = 3;
+}
+
+message ExchangeObjectTransferAllToInventoryRequest {
+}
+
+message ExchangeBidHouseInListAddedEvent {
+  int32 object_uid = 1;
+  repeated int64 prices = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 3;
+  int32 object_type = 4;
+  int32 object_gid = 5;
+}
+
+message ExchangeBidHouseSellerPricesUpdatedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ExchangePriceModifiedItem exchange_price_modified_items = 1;
+}
+
+message ExchangeStartedEvent {
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 1;
+}
+
+message ExchangeMultiCraftCrafterCanUseHisResourcesEvent {
+  bool allowed = 1;
+}
+
+message ExchangeRecycleTradeStartedEvent {
+  int32 percent_to_player = 1;
+  repeated int32 adjacent_subareas_not_possessed = 2;
+  int32 percent_to_prism = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object_item_inventories = 4;
+  repeated int32 adjacent_subareas_possessed = 5;
+}
+
+message ExchangeObjectModifiedInBagEvent {
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object = 1;
+  bool remote = 2;
+}
+
+message ExchangePriceModifiedItem {
+  int32 unknown1 = 1;
+  int64 unknown3 = 3;
+  int32 unknown4 = 4;
+  int32 unknown5 = 5;
+  int32 unknown6 = 6;
+  int32 unknown7 = 7;
+}
+
+message ExchangeBidSellerStartedEvent {
+  message ItemToSellInBid {
+    int32 unsold_delay = 1;
+    int64 price = 3;
+    .com.ankama.dofus.server.game.protocol.exchange.BidItem item = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.SellingConditions selling_conditions = 1;
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ExchangeBidSellerStartedEvent.ItemToSellInBid items = 2;
+}
+
+message ExchangeObjectsRemovedEvent {
+  bool remote = 1;
+  repeated int32 bid_items_uids = 3;
+}
+
+message ExchangeItemAutoCraftStoppedEvent {
+  enum ExchangeReplayStopReason {
+    EXCHANGE_REPLAY_STOP_REASON_OK = 0;
+    EXCHANGE_REPLAY_STOP_REASON_USER = 1;
+    EXCHANGE_REPLAY_STOP_REASON_MISSING_RESSOURCE = 2;
+    EXCHANGE_REPLAY_STOP_REASON_IMPOSSIBLE_MODIFICATION = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeItemAutoCraftStoppedEvent.ExchangeReplayStopReason reason = 1;
+}
+
+message ExchangeObjectRemovedEvent {
+  bool remote = 1;
+  int32 bid_item_uid = 2;
+}
+
+message ExchangeTaxCollectorEquipmentRequest {
+  string tax_collector_uid = 2;
+}
+
+message ExchangeObjectPutInBagEvent {
+  bool remote = 1;
+  .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory object = 2;
+}
+
+message ExchangeCraftResultEvent {
+  enum CraftResult {
+    CRAFT_RESULT_IMPOSSIBLE = 0;
+    CRAFT_RESULT_FAILED = 1;
+    CRAFT_RESULT_SUCCESS = 2;
+    CRAFT_RESULT_NEUTRAL = 3;
+    CRAFT_RESULT_FORBIDDEN = 4;
+  }
+  message ExchangeCraftResultWithObjectDescription {
+    enum MagicPoolStatus {
+      MAGIC_POOL_STATUS_NO_CHANGE = 0;
+      MAGIC_POOL_STATUS_INCREASE = 1;
+      MAGIC_POOL_STATUS_LOSS = 2;
+    }
+    .com.ankama.dofus.server.game.protocol.common.ObjectItem object = 1;
+    .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.ExchangeCraftResultWithObjectDescription.MagicPoolStatus magic_pool_status_value = 2;
+    float fm_power = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.CraftResult result = 3;
+  oneof complement {
+    int32 object_gid = 1;
+    .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.ExchangeCraftResultWithObjectDescription object = 2;
+  }
+}
+
+message ExchangeMultiCraftSetCrafterCanUseHisResourcesRequest {
+  bool allow = 1;
+}
+
+message ExchangeObjectTransferExistingToInventoryRequest {
+}
+
+message ExchangeRequestedTradeEvent {
+  int64 target_id = 1;
+  int64 source_id = 2;
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 4;
+}
+
+message ExchangeBidHouseUnsoldItemsEvent {
+  int32 unsold_items_count = 1;
+}
+
+message ExchangeObjectUseInWorkshopRequest {
+  int32 object_uid = 1;
+  int32 quantity = 2;
+}
+
+message ExchangeCraftStartedEvent {
+  enum Unnamed_cspe {
+    UNNAMED_CSPE_VALUE_0 = 0;
+    UNNAMED_CSPE_VALUE_1 = 1;
+    UNNAMED_CSPE_VALUE_2 = 2;
+    UNNAMED_CSPE_VALUE_3 = 3;
+    UNNAMED_CSPE_VALUE_4 = 4;
+    UNNAMED_CSPE_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftStartedEvent.Unnamed_cspe unknown2 = 2;
+  int32 skill_id = 3;
+}
+
+message ExchangeMultiCraftOkEvent {
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType role = 2;
+  int64 other_id = 3;
+  int64 initiator_id = 4;
+}
+
+message ExchangeObjectTransferTypeFromInventoryRequest {
+  int32 object_type = 1;
+}
+
+message ExchangeNpcShopStartedEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.ItemMinimalInformation objects = 1;
+  int32 unknown2 = 2;
+  int32 token_id = 3;
+  int64 npc_seller_id = 4;
+}
+
+message ExchangeReplayStopRequest {
+  int64 unknown1 = 1;
+}
+
+message ObjectPriceModification {
+  int32 object_uid = 2;
+  int32 quantity = 3;
+  int64 price = 4;
+}
+
+message ExchangeMoveKamaRequest {
+  int64 quantity = 2;
+}
+
+message ExchangeFocusedReadyRequest {
+  bool ready = 1;
+  int32 step = 2;
+  int32 focus_action_id = 3;
+}
+
+message ExchangeSellRequest {
+  int32 object_uid = 1;
+  int32 quantity = 2;
+}
+
+message ExchangeCraftPaymentModificationRequest {
+  int64 amount = 1;
+  int64 unknown2 = 2;
+}
+
+message ExchangeStartedWithStorageEvent {
+  int32 storage_max_slot = 1;
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 2;
+}
+
+message ExchangeCraftPaymentModifiedEvent {
+  int64 kamas = 1;
+}
+
+message ExchangeReadyEvent {
+  bool ready = 1;
+  int64 character_id = 3;
+}
+
+message ExchangeObjectsAddedEvent {
+  float fm_power = 1;
+  bool remote = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 4;
+}
+
+message ExchangeRestrictedEvent {
+}
+
+message ExchangeTypesExchangerDescriptionForUserEvent {
+  int32 object_type = 1;
+  repeated int32 type_descriptions = 2;
+}
+
+message ExchangeTaxCollectorRequest {
+  int32 unknown1 = 1;
+  string tax_collector_uuid = 2;
+}
+
+message ExchangeErrorEvent {
+  enum ExchangeError {
+    EXCHANGE_ERROR_VALUE_0 = 0;
+    EXCHANGE_ERROR_CHARACTER_OCCUPIED = 1;
+    EXCHANGE_ERROR_JOB_NOT_EQUIPPED = 2;
+    EXCHANGE_ERROR_NOT_NEAR_CRAFT_TABLE = 3;
+    EXCHANGE_ERROR_CHARACTER_OVERLOADED = 4;
+    EXCHANGE_ERROR_CHARACTER_NOT_SUBSCRIBER = 5;
+    EXCHANGE_ERROR_CHARACTER_GUEST = 6;
+    EXCHANGE_ERROR_BID_SEARCH_ERROR = 8;
+    EXCHANGE_ERROR_SELL_ERROR = 9;
+    EXCHANGE_ERROR_BUY_ERROR = 10;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeErrorEvent.ExchangeError error_type = 1;
+}
+
+message ExchangeBidPriceEvent {
+  message BidPriceForSeller {
+    bool all_identical = 1;
+    repeated int64 minimal_prices = 2;
+  }
+  int32 object_gid = 1;
+  int64 average_price = 2;
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeBidPriceEvent.BidPriceForSeller bid_price_for_seller_value = 3;
+}
+
+message ExchangeStartedWithPodsEvent {
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 1;
+  int64 first_character_id = 2;
+  int64 second_character_id = 3;
+  int32 source_max_pods = 4;
+  int32 target_current_pods = 5;
+  int32 target_max_pods = 6;
+  int32 source_current_pods = 7;
+}
+
+message ExchangeSetCraftRecipeRequest {
+  int32 object_gid = 1;
+  int32 unknown2 = 2;
+}
+
+message ExchangeCraftCountModifiedEvent {
+  int32 count = 1;
+}
+
+message ExchangeBidHouseGenericItemAddedEvent {
+  enum Unnamed_csqn {
+    UNNAMED_CSQN_VALUE_0 = 0;
+    UNNAMED_CSQN_VALUE_1 = 1;
+    UNNAMED_CSQN_VALUE_2 = 2;
+    UNNAMED_CSQN_VALUE_3 = 3;
+    UNNAMED_CSQN_VALUE_4 = 4;
+    UNNAMED_CSQN_VALUE_5 = 5;
+  }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeBidHouseGenericItemAddedEvent.Unnamed_csqn unknown1 = 1;
+  int32 object_gid = 2;
+}
+
+message ExchangeMoneyMovementLimitEvent {
+  int64 limit = 1;
+}
+
+message ExchangeObjectTransferListWithQuantityToInventoryRequest {
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity objects = 3;
+}
+
+message ExchangePlayerRequest {
+  int64 target_id = 1;
+}
+
+message ExchangeSmithMagicUseRuneRequest {
+  int32 object_uid = 1;
+  bool field_2 = 2;
+  int32 unknown3 = 3;
+  bool is_item_from_bag = 4;
+  int32 field_5 = 5;
+}
+
+message ExchangeBidHouseSearchRequest {
+  int32 object_gid = 1;
+  bool follow = 2;
+}
+
+message JobBookSubscribeRequest {
+  repeated int32 jobs_ids = 1;
+}
+
+message ExchangeBidHousePriceRequest {
+  int32 object_gid = 1;
+}
+
+message ExchangeMountsPaddockRemoveEvent {
+  bool unknown1 = 1;
+}
+
+message ExchangeSoldEvent {
+}
+
+message ExchangeMultiCraftCrafterStartedEvent {
+  int32 skill_id = 1;
+}
+
+message ExchangeMultiCraftCustomerStartedEvent {
+  int32 skill_id = 1;
+  int32 job_level = 2;
+}
+
+message ExchangePlayerMultiCraftRequest {
+  int64 target_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 2;
+  int32 skill_id = 3;
+}
+
+message ExchangeStartedWithMultiTabStorageEvent {
+  int32 tab_number = 1;
+  int32 max_slots = 4;
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType exchange_type = 5;
+  .com.ankama.dofus.server.game.protocol.common.ExchangeType unknown6 = 6;
+}
+
+message ExchangeBidHouseListRequest {
+  int32 object_gid = 1;
+  bool follow = 2;
+}
+
+message ExchangeTaxCollectorEquipmentStartedEvent {
+  .com.ankama.dofus.server.game.protocol.common.TaxCollectorInformation tax_collector_information = 1;
+}
+
+message ExchangeObjectTransferAllFromInventoryRequest {
+}
+
+message ExchangePodsModifiedEvent {
+  int32 current_pods = 1;
+  int32 max_pods = 2;
+  bool remote = 4;
+}
+
+message ExchangeObjectRemovedFromBagEvent {
+  bool remote = 1;
+  int32 object_uid = 2;
+}
+
+message ExchangeNpcTradeStartedEvent {
+  int64 npc_id = 1;
+}
+
+message ExchangeObjectTransferExistingFromInventoryRequest {
+}
+
+message ExchangeRunesTradeStartedEvent {
+}
+
+message ExchangeLeaveEvent {
+  .com.ankama.dofus.server.game.protocol.common.DialogType dialog_type = 1;
+  bool success = 2;
+}
+
+message ExchangeTypesItemsExchangerDescriptionForUserEvent {
+  message BidExchangerObject {
+    int32 unknown1 = 1;
+    repeated int64 prices = 2;
+    int32 unknown3 = 3;
+    repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect effects = 4;
+    int32 unknown5 = 5;
+  }
+  int32 unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.exchange.ExchangeTypesItemsExchangerDescriptionForUserEvent.BidExchangerObject item_descriptions = 2;
+  int32 object_gid = 3;
+}

@@ -1,0 +1,46 @@
+0 Coup de poing g1 [attack] AP3: 6 à 7 dommages Neutre
+350 Sort 350 g2 [attack] AP2: 8 à 10 dommages du meilleur élément
+364 Boomerang Perfide g1 [attack] AP3: 21 à 23 vol Terre ; 21 à 23 vol Feu ; 21 à 23 vol Eau ; 21 à 23 vol Air ; 100 Force (2 t.) ; 100 Intelligence (2 t.) ; 100 Chance (2 t.) ; 100 Agilité (2 t.)
+366 Marteau de Moon g2 [attack] AP3: 19 à 23 dommages Air ; -2 Portée (2 t.)
+367 Sort 367 g3 [for bosses: summon] AP4: Invoque : 7220
+368 Sort 368 g3 [for bosses: push] AP3: Repousse de 4 case
+369 Foudroiement de Grunob g3 [attack] AP3: 21 à 26 dommages Feu ; Soins reçus x125% (1 t.)
+370 Sort 370 g3 [for bosses: summon] AP3: Invoque : 246 ; Invoque : 2630
+373 Sort 373 g3 [for bosses: summon] AP4: Invoque : 262 ; Invoque : 1108
+413 Sort 413 g1 [not used] AP2: État Chercheur d'âmes (5 t.) ; État Capture d'âme lancée petite pierre (5 t.) ; État Capture d'âme lancée moyenne pierre (5 t.) ; État Capture d'âme lancée grande pierre (5 t.) ; État Capture d'âme lancée énorme pierre (5 t.) ; État Capture d'âme lancée gigantesque pierre (5 t.) ; 21722
+414 Sort 414 g1 [not used] AP4: État Apprivoisement (4 t.) ; 25% Bonus XP monture (4 t.)
+3506 Sort 3506 g3 [not used] AP2: 300 Puissance (armes) (3 t.)
+9348 Sort 9348 g1 [not used] AP3: État Nécronyx
+12734 Absorption g3 [attack] AP3: 20 à 24 vol Feu ; -150 Puissance (1 t.)
+12804 Sort 12804 g3 [not used] AP1: Rembourse 1 PA
+12805 Souffle Enflammé g2 [attack] AP4: 38 à 42 dommages Feu ; -20% Critique (1 t.)
+12904 Sournoiserie g3 [attack] AP3: 28 à 31 dommages Feu ; Repousse de 3 case
+12936 Sort 12936 g2 [not used] AP3: Invoque un double du lanceur
+13018 Sort 13018 g1 [for bosses: summon] AP3: Invoque : 5903
+13131 Tannée g1 [attack] AP3: 27 à 30 dommages Air ; -3 PM (1 t.)
+13187 Sort 13187 g2 [for bosses: heal] AP5: Soin : 100% des PV max ; État Insoignable (4 t.)
+13347 Sort 13347 g2 [for bosses: summon] AP3: Invoque : 5840
+13411 Sort 13411 g1 [not used] AP2: 2 PM (2 t.) ; 40 Fuite (2 t.)
+13444 Sort 13444 g3 [for bosses: summon] AP2: Invoque : 3112
+13683 Traversée g3 [attack] AP3: Téléporte sur la case ciblée ; 30 à 33 dommages Terre ; 30 à 33 dommages Feu ; 30 à 33 dommages Eau ; 30 à 33 dommages Air
+13755 Traque g3 [attack] AP3: Avance de 5 case ; 31 à 35 dommages Feu
+13819 Sort 13819 g3 [not used] AP3: Bouclier : 200% du niveau (2 t.) ; Bouclier : 125% du niveau (2 t.) ; État Intaclable (1 t.)
+13826 Vapor g1 [attack] AP3: 29 à 33 dommages Feu ; Repousse de 2 case
+14594 Extinction g2 [attack] AP5: 32 à 35 dommages Feu ; 32 à 35 dommages Feu (1 t.)
+16740 Sort 16740 g1 [for bosses: heal] AP2: 16742 ; 16742 ; 16742 ; 16742 ; 16742 ; 16742 ; Soin : 8% des PV max
+17295 Sort 17295 g1 [for bosses: summon] AP?: no effect in the client's tables
+18646 Sort 18646 g1 [not used] AP1: 21434 ; État Maîtrise des Invocations ; 18647 ; 18647 ; 21435 ; Enlève l'état Maîtrise des Invocations ; Enlève les effets du sort 0 ; Enlève les effets du sort 0 ; Enlève les effets du sort 0 ; Rembourse 1 PA
+23801 Sort 23801 g3 [for bosses: summon] AP?: no effect in the client's tables
+24011 Mantiscroc g2 [attack] AP3: 18 à 22 dommages Terre
+24015 Kannibulle g3 [attack] AP3: 19 à 23 dommages Eau ; -30 Dommage Critiques (1 t.)
+25861 Chœur Strident g1 [attack] AP5: 40 à 44 dommages Feu ; 40 à 44 soins Feu
+30220 Sort 30220 g2 [attack] AP4: 36 à 39 dommages Feu ; Soins reçus x80% (1 t.)
+30514 Sort 30514 g5 [attack] AP4: 127 à 138 dommages du meilleur élément
+31129 Sort 31129 g2 [for bosses: summon] AP4: Invoque : 8077
+32426 Flèche de Recul g3 [attack] AP3: 25 à 28 dommages Air ; Repousse de 2 case
+32431 Pluie de Flèches g1 [attack] AP3: 21 à 23 dommages Air
+32445 Flèche Explosive g3 [attack] AP4: 30 à 34 dommages Feu
+32448 Flèche Tyrannique g1 [attack] AP4: 28 à 32 dommages Feu
+32450 Flèche Fulminante g1 [not used] AP4: 26 à 29 dommages Feu
+32469 Sort 32469 g2 [not used] AP2: 0 : ligne de vue désactivée (1 t.) ; 15% Critique (1 t.)
+32473 Sort 32473 g1 [not used] AP2: Pose un piège

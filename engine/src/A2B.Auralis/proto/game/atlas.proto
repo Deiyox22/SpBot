@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.atlas;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum CompassType {
+  COMPASS_TYPE_SIMPLE = 0;
+  COMPASS_TYPE_SPOUSE = 1;
+  COMPASS_TYPE_PARTY = 2;
+  COMPASS_TYPE_PVP_SEEK = 3;
+  COMPASS_TYPE_QUEST = 4;
+}
+
+message CompassResetEvent {
+  .com.ankama.dofus.server.game.protocol.atlas.CompassType type = 1;
+}
+
+message CompassUpdateEvent {
+  message PartyMember {
+    bool active = 2;
+    int64 member_id = 3;
+  }
+  message PvpSeek {
+    int64 target_id = 1;
+    string target_name = 2;
+  }
+  .com.ankama.dofus.server.game.protocol.atlas.CompassType type = 2;
+  .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 4;
+  oneof complement {
+    .com.ankama.dofus.server.game.protocol.atlas.CompassUpdateEvent.PvpSeek pvp_seek = 1;
+    .com.ankama.dofus.server.game.protocol.atlas.CompassUpdateEvent.PartyMember party_member = 5;
+  }
+}

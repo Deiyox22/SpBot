@@ -1,0 +1,329 @@
+{
+ "source": "SpellStates.d2o: states that keep a fighter from being damaged (all, in melee, at range)",
+ "states": {
+  "56": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "269": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "298": {
+   "name": "Djim",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "299": {
+   "name": "Ultram",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "365": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "375": {
+   "name": "Invulnérable à Distance",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "376": {
+   "name": "Invulnérable en Mêlée",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "388": {
+   "name": "Cauchemar",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "399": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "555": {
+   "name": "Défense des Rois",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "567": {
+   "name": "Indéplaçable et invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "575": {
+   "name": "Aurore",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "576": {
+   "name": "Zénith",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "577": {
+   "name": "Crépuscule",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "659": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "805": {
+   "name": "Eochim",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "807": {
+   "name": "Pyrochim",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "935": {
+   "name": "Invulnérabilité glaciale",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "1277": {
+   "name": "Protégé d'Ixchélonia",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "2608": {
+   "name": "Invulnérabilité à distance du Bonraphin",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2609": {
+   "name": "Colère Bontarienne 1",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2610": {
+   "name": "Colère Bontarienne 2",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2611": {
+   "name": "Colère Bontarienne 3",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2612": {
+   "name": "Colère Bontarienne 4",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2613": {
+   "name": "Colère Bontarienne 5",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2614": {
+   "name": "Colère Bontarienne 6",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2615": {
+   "name": "Colère Bontarienne 7",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2616": {
+   "name": "Colère Bontarienne 8",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2617": {
+   "name": "Colère Bontarienne 9",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2618": {
+   "name": "Colère Bontarienne 10",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "2619": {
+   "name": "Invulnérabilité en mêlée du Brâklotin",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2620": {
+   "name": "Haine Brâkmarienne 1",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2621": {
+   "name": "Haine Brâkmarienne 2",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2622": {
+   "name": "Haine Brâkmarienne 3",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2623": {
+   "name": "Haine Brâkmarienne 4",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2624": {
+   "name": "Haine Brâkmarienne 5",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2625": {
+   "name": "Haine Brâkmarienne 6",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2626": {
+   "name": "Haine Brâkmarienne 7",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2627": {
+   "name": "Haine Brâkmarienne 8",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2628": {
+   "name": "Haine Brâkmarienne 9",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "2629": {
+   "name": "Haine Brâkmarienne 10",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "3083": {
+   "name": "invu coffre",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "3505": {
+   "name": "Jardin Zen",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "3697": {
+   "name": "Lances combat reliquaire",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "6298": {
+   "name": "Endormi",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "6338": {
+   "name": "Réveillé",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "6530": {
+   "name": "Qilby - Phase 1",
+   "invulnerable": [
+    "melee"
+   ]
+  },
+  "6531": {
+   "name": "Qilby - Phase 2",
+   "invulnerable": [
+    "range"
+   ]
+  },
+  "6637": {
+   "name": "Cachot Libre",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "6638": {
+   "name": "playerStill inStartJail",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "6649": {
+   "name": "Notic le Prespic",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "7161": {
+   "name": "Invulnérable",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "7172": {
+   "name": "Scale 200 - Invulnérable hors ligne",
+   "invulnerable": [
+    "all"
+   ]
+  },
+  "7187": {
+   "name": "Vents d'Émeraude",
+   "invulnerable": [
+    "range"
+   ]
+  }
+ }
+}

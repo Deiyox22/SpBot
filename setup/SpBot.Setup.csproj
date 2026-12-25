@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Installer-SpBot.exe: one exe holding the package (dist\SpBot.zip, built by Creer-paquet.ps1). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Installer-SpBot</AssemblyName>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>CA1416</NoWarn>
+    <NuGetAudit>false</NuGetAudit>
+    <Payload Condition="'$(Payload)' == ''">..\dist\SpBot.zip</Payload>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The certificate, as the app makes it: one place to fix. -->
+    <Compile Include="..\app\shared\ZiaCertificate.cs;..\app\shared\HostsFile.cs" />
+    <EmbeddedResource Include="$(Payload)" LogicalName="payload.zip" Condition="Exists('$(Payload)')" />
+  </ItemGroup>
+
+</Project>

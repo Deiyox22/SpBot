@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.guild.member;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message GuildMemberOnlineStatusEvent {
+  bool online = 2;
+  int64 member_id = 3;
+}
+
+message GuildMemberWarnOnConnectionStopRequest {
+}
+
+message GuildLeftEvent {
+}
+
+message GuildJoinedEvent {
+  int32 rank_id = 1;
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 2;
+}
+
+message GuildMemberParametersChangeRequest {
+  int32 rank_id = 2;
+  int64 member_id = 3;
+}
+
+message GuildMembershipEvent {
+  enum Unnamed_crqq {
+    UNNAMED_CRQQ_VALUE_0 = 0;
+    UNNAMED_CRQQ_VALUE_1 = 1;
+    UNNAMED_CRQQ_VALUE_2 = 2;
+    UNNAMED_CRQQ_VALUE_3 = 3;
+    UNNAMED_CRQQ_VALUE_4 = 4;
+    UNNAMED_CRQQ_VALUE_5 = 5;
+    UNNAMED_CRQQ_VALUE_6 = 6;
+    UNNAMED_CRQQ_VALUE_7 = 7;
+    UNNAMED_CRQQ_VALUE_8 = 8;
+  }
+  .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 1;
+  .com.ankama.dofus.server.game.protocol.guild.member.GuildMembershipEvent.Unnamed_crqq unknown2 = 2;
+  int32 rank_id = 3;
+  int32 tokens = 4;
+  int32 field_5 = 5;
+}
+
+message GuildMembersEvent {
+  repeated .com.ankama.dofus.server.game.protocol.common.Character members = 1;
+}
+
+message GuildMemberUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.common.Character member = 2;
+}
+
+message GuildMemberLeaveEvent {
+  bool kicked = 1;
+  int64 player_id = 2;
+}
+
+message GuildMemberWarnOnConnectionStartRequest {
+}

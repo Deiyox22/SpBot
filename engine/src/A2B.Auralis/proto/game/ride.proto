@@ -1,0 +1,488 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.ride;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+enum RideAbility {
+  RIDE_ABILITY_CHAMELEON = 0;
+  RIDE_ABILITY_REPRODUCER = 1;
+  RIDE_ABILITY_WISE = 2;
+  RIDE_ABILITY_TOUGH = 3;
+  RIDE_ABILITY_LOVER = 4;
+  RIDE_ABILITY_GROWER = 5;
+}
+
+enum PaddockGauge {
+  PADDOCK_GAUGE_SLAPPER = 0;
+  PADDOCK_GAUGE_PATTER = 1;
+  PADDOCK_GAUGE_BLASTER = 2;
+  PADDOCK_GAUGE_DRINKING_TROUGH = 3;
+  PADDOCK_GAUGE_DRAGO_BUTT = 4;
+  PADDOCK_GAUGE_FEEDER = 5;
+}
+
+enum RideGauge {
+  RIDE_GAUGE_LOVE = 0;
+  RIDE_GAUGE_MATURITY = 1;
+  RIDE_GAUGE_STAMINA = 2;
+}
+
+enum BreedingLine {
+  BREEDING_LINE_PADDOCK = 0;
+  BREEDING_LINE_STABLE = 1;
+}
+
+enum OpenPaddockState {
+  OPEN_PADDOCK_STATE_FULL_ACCESS = 0;
+  OPEN_PADDOCK_STATE_GAUGE_ONLY = 1;
+}
+
+message BreedRideResponse {
+  enum Error {
+    ERROR_FULL_GAUGES = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_SAME_SEX_BREEDING = 4;
+    ERROR_STERILE_PARENTS = 5;
+    ERROR_INTER_SPECIES_BREEDING = 6;
+    ERROR_NEED_DISTINCT_PARENT = 7;
+    ERROR_VALUE_8 = 8;
+    ERROR_MISSING_FILL_GAUGES = 9;
+  }
+  message Success {
+    bool field_1 = 1;
+    int32 coins = 2;
+    int64 experience = 3;
+    map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> babies = 4;
+    map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> updated_rides = 5;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.BreedRideResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.ride.BreedRideResponse.Error error = 2;
+  }
+}
+
+message ApplyPaddockGaugeBoostResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_MISSING_ITEM = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_NO_CHANGE = 3;
+    ERROR_VALUE_4 = 4;
+    ERROR_VALUE_5 = 5;
+    ERROR_FUEL_LIMIT_REACHED = 6;
+  }
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGaugeValue paddock_gauge_values = 2;
+    map<int32, .com.ankama.dofus.server.game.protocol.ride.PaddockBoostConsumptionResult> paddock_boost_consumption_results = 5;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.ApplyPaddockGaugeBoostResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.ApplyPaddockGaugeBoostResponse.Success success = 2;
+  }
+}
+
+message GetRidesAsItemResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+    RESULT_VALUE_4 = 4;
+    RESULT_VALUE_5 = 5;
+  }
+  map<string, .com.ankama.dofus.server.game.protocol.ride.GetRidesAsItemResponse.Result> results = 1;
+}
+
+message MoveRidesRequest {
+  .com.ankama.dofus.server.game.protocol.ride.BreedingLine destination = 1;
+  repeated string ride_ids = 2;
+}
+
+message ExtractRidesResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+  }
+  message Success {
+    repeated string ride_ids = 1;
+    map<int32, int32> resources = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.ExtractRidesResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.ExtractRidesResponse.Success success = 2;
+  }
+}
+
+message Paddock {
+  map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> rides = 2;
+  repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGaugeValue gauge_values = 3;
+  repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGauge active_gauges = 4;
+}
+
+message RideRenameRequest {
+  string ride_id = 1;
+  string name = 2;
+  .com.ankama.dofus.server.game.protocol.ride.BreedingLine source = 4;
+}
+
+message PaddockAccessibilityUpdateEvent {
+  map<int32, bool> accessible_paddocks = 1;
+}
+
+message PaddockCloseRequest {
+}
+
+message MoveRidesToClosedPaddockResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_FULL_TARGET_PADDOCK = 4;
+    ERROR_VALUE_5 = 5;
+    ERROR_VALUE_6 = 6;
+    ERROR_VALUE_7 = 7;
+  }
+  enum MovementResult {
+    MOVEMENT_RESULT_SUCCESS = 0;
+    MOVEMENT_RESULT_FULL_TARGET_PADDOCK = 1;
+    MOVEMENT_RESULT_VALUE_2 = 2;
+  }
+  message MovementResults {
+    map<string, .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.MovementResult> ride_results = 1;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.MovementResults movement_results = 2;
+  }
+}
+
+message PaddockStateUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.ride.OpenPaddockState open_paddock_state = 1;
+}
+
+message ActivatePaddockGaugeResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+  }
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGauge deactivated_gauges = 1;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.ActivatePaddockGaugeResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.ActivatePaddockGaugeResponse.Success success = 3;
+  }
+}
+
+message Ride {
+  message GaugeValue {
+    .com.ankama.dofus.server.game.protocol.ride.RideGauge unknown2 = 2;
+    int32 unknown3 = 3;
+  }
+  message Parents {
+    int32 second_parent = 1;
+    int32 first_parent = 2;
+  }
+  int32 level = 1;
+  bool is_sterile = 2;
+  repeated .com.ankama.dofus.server.game.protocol.ride.RideAbility abilities = 3;
+  int32 serenity = 4;
+  int32 experience = 5;
+  string name = 6;
+  bool is_male = 7;
+  repeated .com.ankama.dofus.server.game.protocol.ride.Ride.GaugeValue gauge_values = 8;
+  bool is_senile = 9;
+  repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effects = 10;
+  int32 object_gid = 11;
+  .com.ankama.dofus.server.game.protocol.ride.Ride.Parents parents = 12;
+}
+
+message SimulatePaddockGaugeBoostRequest {
+  map<int32, int32> item_quantities = 2;
+}
+
+message PaddockUpdateEvent {
+  .com.ankama.dofus.server.game.protocol.ride.Paddock paddock = 1;
+}
+
+message BreedRideSimulationResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_VALUE_4 = 4;
+    ERROR_VALUE_5 = 5;
+    ERROR_VALUE_6 = 6;
+    ERROR_VALUE_7 = 7;
+    ERROR_VALUE_8 = 8;
+  }
+  message Success {
+    int32 target_token = 1;
+    int32 child_quantity = 2;
+    repeated .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.ModelProbability model_probabilities = 3;
+    .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.ExperienceSimulation experience_simulation = 4;
+    repeated .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.AbilityProbability makina_ability_probabilities = 5;
+    repeated .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.AbilityProbability almanax_ability_probabilities = 6;
+    bool is_preview_object_useful = 7;
+  }
+  message AbilityProbability {
+    float unknown1 = 1;
+    .com.ankama.dofus.server.game.protocol.ride.RideAbility unknown2 = 2;
+  }
+  message ModelProbability {
+    float unknown1 = 1;
+    int32 unknown2 = 2;
+    bool unknown3 = 3;
+    int32 unknown4 = 4;
+  }
+  message ExperienceSimulation {
+    int64 new_level_floor = 1;
+    int64 experience_to_gain = 2;
+    int32 new_level = 3;
+    int64 new_level_ceiling = 4;
+    int32 unknown5 = 5;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.Success success = 2;
+  }
+}
+
+message DeactivatePaddockGaugeResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+  }
+  .com.ankama.dofus.server.game.protocol.ride.DeactivatePaddockGaugeResponse.Result result = 1;
+}
+
+message PaddockAccessibilityResponse {
+  map<int32, bool> accessible_paddocks = 1;
+}
+
+message DeactivatePaddockGaugeRequest {
+  .com.ankama.dofus.server.game.protocol.ride.PaddockGauge gauge = 1;
+}
+
+message ExtractRidesRequest {
+  repeated string ride_ids = 1;
+}
+
+message PaddockGaugeValue {
+  .com.ankama.dofus.server.game.protocol.ride.PaddockGauge unknown1 = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+}
+
+message GetRideGeneralInfoResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.ride.GetRideGeneralInfoResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.GeneralRideInformation general_ride_information = 2;
+  }
+}
+
+message SimulatePaddockGaugeBoostResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_VALUE_4 = 4;
+    ERROR_VALUE_5 = 5;
+    ERROR_FUEL_LIMIT_REACHED = 6;
+  }
+  message Success {
+    repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGaugeValue paddock_gauge_values = 1;
+    map<int32, .com.ankama.dofus.server.game.protocol.ride.PaddockBoostConsumptionResult> paddock_boost_consumption_results = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.SimulatePaddockGaugeBoostResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.ride.SimulatePaddockGaugeBoostResponse.Error error = 2;
+  }
+}
+
+message PaddockAccessibilityRequest {
+}
+
+message PaddockOpenResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.ride.Paddock paddock = 2;
+    .com.ankama.dofus.server.game.protocol.ride.OpenPaddockState open_paddock_state = 3;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.PaddockOpenResponse.Success success = 1;
+    .com.ankama.dofus.server.game.protocol.ride.PaddockOpenResponse.Error error = 3;
+  }
+}
+
+message AddRidesFromItemRequest {
+  .com.ankama.dofus.server.game.protocol.ride.BreedingLine destination = 1;
+  repeated int32 object_uids = 2;
+}
+
+message RideAchievementObjectiveListEvent {
+  message Objectives {
+    repeated int32 unknown2 = 2;
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.ride.RideAchievementObjectiveListEvent.Objectives> objectiveses = 2;
+}
+
+message ApplyPaddockGaugeBoostRequest {
+  map<int32, int32> item_quantities = 1;
+}
+
+message GeneralRideInformation {
+  map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> rides = 1;
+  map<int32, int32> paddock_ride_counts = 2;
+}
+
+message RideAchievementObjectivesCompletedEvent {
+  repeated int32 completed_model_ids = 1;
+}
+
+message PaddockOpenedBySkillEvent {
+  int32 paddock_id = 2;
+}
+
+message PaddockOpenRequest {
+  message Here {
+  }
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.ride.PaddockOpenRequest.Here here = 1;
+    int32 paddock_index = 2;
+  }
+}
+
+message RideRefreshEvent {
+  .com.ankama.dofus.server.game.protocol.ride.GeneralRideInformation general_ride_information = 1;
+  .com.ankama.dofus.server.game.protocol.ride.Paddock paddock = 2;
+}
+
+message PaddockBoostConsumptionResult {
+  bool unknown1 = 1;
+  int32 unknown2 = 2;
+  int32 unknown3 = 3;
+}
+
+message CloneRidesResponse {
+  enum Error {
+    ERROR_RIDE_NOT_FOUND = 0;
+    ERROR_DIFFERENT_GENERATIONS = 1;
+    ERROR_INTER_SPECIES_RECYCLING = 2;
+    ERROR_SENILE_RECYCLING = 3;
+    ERROR_UNKNOWN = 4;
+    ERROR_VALUE_5 = 5;
+  }
+  message Success {
+    string ride_id = 1;
+    .com.ankama.dofus.server.game.protocol.ride.Ride ride = 2;
+  }
+  oneof result {
+    .com.ankama.dofus.server.game.protocol.ride.CloneRidesResponse.Error error = 1;
+    .com.ankama.dofus.server.game.protocol.ride.CloneRidesResponse.Success success = 2;
+  }
+}
+
+message PaddockCloseResponse {
+}
+
+message MoveRidesResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+    RESULT_VALUE_4 = 4;
+    RESULT_VALUE_5 = 5;
+  }
+  map<string, .com.ankama.dofus.server.game.protocol.ride.MoveRidesResponse.Result> ride_results = 1;
+}
+
+message BreedRideSimulationRequest {
+  string first_ride_id = 1;
+  string second_ride_id = 2;
+  int32 potion_object_uid = 4;
+}
+
+message ActivatePaddockGaugeRequest {
+  .com.ankama.dofus.server.game.protocol.ride.PaddockGauge gauge = 1;
+}
+
+message MoveRidesToClosedPaddockRequest {
+  repeated string ride_ids = 2;
+  int32 paddock_id = 3;
+  .com.ankama.dofus.server.game.protocol.ride.BreedingLine source = 4;
+}
+
+message AddRidesFromItemResponse {
+  enum Error {
+    ERROR_VALUE_0 = 0;
+    ERROR_VALUE_1 = 1;
+    ERROR_VALUE_2 = 2;
+    ERROR_VALUE_3 = 3;
+    ERROR_VALUE_4 = 4;
+    ERROR_VALUE_5 = 5;
+    ERROR_LOCKED_ITEM = 6;
+  }
+  message Success {
+    .com.ankama.dofus.server.game.protocol.ride.Ride ride = 1;
+    string unknown2 = 2;
+  }
+  map<int32, .com.ankama.dofus.server.game.protocol.ride.AddRidesFromItemResponse.Error> errors = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.ride.AddRidesFromItemResponse.Success> successes = 2;
+}
+
+message CloneRidesRequest {
+  string first_ride_id = 1;
+  bool keep_name = 2;
+  string second_ride_id = 3;
+}
+
+message RideRenameResponse {
+  enum Result {
+    RESULT_SUCCESS = 0;
+    RESULT_VALUE_1 = 1;
+    RESULT_VALUE_2 = 2;
+    RESULT_VALUE_3 = 3;
+    RESULT_INVALID_NAME = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.ride.RideRenameResponse.Result result = 1;
+}
+
+message PaddockClosedEvent {
+}
+
+message GetRidesAsItemRequest {
+  repeated string ride_ids = 2;
+  .com.ankama.dofus.server.game.protocol.ride.BreedingLine breeding_line = 3;
+}
+
+message GetRideGeneralInfoRequest {
+}
+
+message BreedRideRequest {
+  bool gender_choice = 1;
+  string second_ride_id = 2;
+  int32 potion_uid = 3;
+  string first_ride_id = 4;
+}

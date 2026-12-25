@@ -1,0 +1,132 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.alliance.information;
+
+option csharp_namespace = "Dofus.Game";
+
+import "game/common.proto";
+
+message AllianceEmblemModificationValidRequest {
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem alliance_emblem = 1;
+}
+
+message AllianceCreationStartedEvent {
+}
+
+message AllianceBulletinSetRequest {
+  string content = 1;
+}
+
+message AllianceCreationValidRequest {
+  string tag = 1;
+  string name = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem alliance_emblem = 3;
+}
+
+message AllianceModificationResultEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupOperationResult result = 1;
+}
+
+message AllianceFactsRequest {
+  string alliance_uuid = 2;
+}
+
+message AllianceMemberStopWarningOnConnectionRequest {
+}
+
+message AllianceCreationResultEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialGroupOperationResult result = 1;
+}
+
+message AllianceSummaryRequest {
+  enum DirectoryTextFilter {
+    DIRECTORY_TEXT_FILTER_ALLIANCE_SEARCH_DEFAULT_FILTER = 0;
+    DIRECTORY_TEXT_FILTER_ALLIANCE_SEARCH_NAME_FILTER = 1;
+    DIRECTORY_TEXT_FILTER_ALLIANCE_SEARCH_TAG_FILTER = 2;
+  }
+  enum AllianceSummarySort {
+    ALLIANCE_SUMMARY_SORT_SORT_BY_ALLIANCE_NAME = 0;
+    ALLIANCE_SUMMARY_SORT_SORT_BY_ALLIANCE_TAG = 1;
+    ALLIANCE_SUMMARY_SORT_SORT_BY_NB_TERRITORIES = 2;
+    ALLIANCE_SUMMARY_SORT_SORT_BY_ALLIANCE_NB_MEMBERS = 3;
+  }
+  bool hide_full_alliances = 1;
+  int32 min_desired_level = 2;
+  repeated int32 language_ids = 3;
+  bool hide_unmatched_expectations = 4;
+  .com.ankama.dofus.server.game.protocol.alliance.information.AllianceSummaryRequest.AllianceSummarySort sort_type = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type_filters = 6;
+  bool is_descending = 7;
+  .com.ankama.dofus.server.game.protocol.alliance.information.AllianceSummaryRequest.DirectoryTextFilter filter_type = 8;
+  repeated int32 tag_ids = 9;
+  int64 offset = 10;
+  string text_filer = 11;
+  int32 max_desired_level = 12;
+  int64 count = 13;
+}
+
+message AllianceFactsEvent {
+  repeated int32 controlled_subarea_ids = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character members = 2;
+  int64 leader_id = 3;
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
+  string leader_name = 5;
+}
+
+message AllianceSummaryEvent {
+  int64 total = 2;
+  int64 count = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliances = 4;
+  int64 offset = 5;
+}
+
+message AllianceMotdSetRequest {
+  string content = 1;
+}
+
+message AllianceBulletinSetErrorEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeError reason = 1;
+}
+
+message AllianceBulletinEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeInformation bulletin_info = 1;
+}
+
+message AllianceModificationStartedEvent {
+  bool unknown2 = 2;
+  bool modify_emblem = 3;
+  bool modify_name = 4;
+}
+
+message AllianceInsiderInformationRequest {
+}
+
+message AllianceMotdEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeInformation motd_info = 1;
+}
+
+message AllianceMemberStartWarningOnConnectionRequest {
+}
+
+message AllianceMotdSetErrorEvent {
+  .com.ankama.dofus.server.game.protocol.common.SocialNoticeError reason = 1;
+}
+
+message AllianceInsiderInformationEvent {
+  .com.ankama.dofus.server.game.protocol.common.AllianceInformation information = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.AllianceMemberInformation members = 4;
+  repeated .com.ankama.dofus.server.game.protocol.common.TaxCollectorInformation tax_collectors = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.PrismLocalizedInformation prisms = 6;
+}
+
+message AllianceModificationValidRequest {
+  string name = 1;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem alliance_emblem = 2;
+  .com.ankama.dofus.server.game.protocol.common.SocialEmblem unknown3 = 3;
+  string tag = 4;
+}
+
+message AllianceNameAndTagModificationValidRequest {
+  string name = 1;
+  string tag = 2;
+}
